@@ -193,6 +193,17 @@ export default function CategoryDetail() {
                       <Phone className="w-4 h-4" /> {res.phone}
                     </a>
                   )}
+                  {res.links && res.links.map((link, linkIdx) => (
+                    <a
+                      key={linkIdx}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium transition-colors"
+                    >
+                      {link.label} <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ))}
                   {res.url && (
                     <a
                       href={res.url}
@@ -200,7 +211,7 @@ export default function CategoryDetail() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium transition-colors"
                     >
-                      Visit <ExternalLink className="w-3.5 h-3.5" />
+                      {res.linkLabel || "Visit"} <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>

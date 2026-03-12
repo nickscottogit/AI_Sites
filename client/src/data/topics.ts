@@ -11,10 +11,17 @@ import {
 } from "lucide-react";
 import type { Category } from "@shared/schema";
 
+export interface ResourceLink {
+  label: string;
+  url: string;
+}
+
 export interface SubcategoryResource {
   name: string;
   description?: string;
   url?: string;
+  linkLabel?: string;
+  links?: ResourceLink[];
   phone?: string;
   address?: string;
 }
@@ -326,14 +333,12 @@ export const TOPICS: Topic[] = [
             phone: "410-228-1234",
           },
           {
-            name: "Uber",
-            description: "Rideshare app available in the Cambridge area",
-            url: "https://www.uber.com",
-          },
-          {
-            name: "Lyft",
-            description: "Rideshare app available in the Cambridge area",
-            url: "https://www.lyft.com",
+            name: "Uber / Lyft",
+            description: "Rideshare apps available in the Cambridge area",
+            links: [
+              { label: "Uber", url: "https://www.uber.com" },
+              { label: "Lyft", url: "https://www.lyft.com" },
+            ],
           },
         ],
       },
