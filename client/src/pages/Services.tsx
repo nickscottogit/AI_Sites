@@ -190,14 +190,11 @@ export default function Services() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h1
-              className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3"
+              className="font-display text-3xl md:text-4xl font-bold text-foreground mb-5"
               data-testid="text-page-title"
             >
-              What do you need help with?
+              What do you need?
             </h1>
-            <p className="text-lg text-muted-foreground mb-6">
-              Pick a topic below, or search for something specific.
-            </p>
 
             <div className="relative max-w-xl">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -269,35 +266,22 @@ export default function Services() {
                 >
                   <selectedTopic.icon className="w-7 h-7" strokeWidth={1.8} />
                 </div>
-                <div>
-                  <h2
-                    className="font-display text-2xl font-bold text-foreground"
-                    data-testid="text-topic-title"
-                  >
-                    {selectedTopic.name}
-                  </h2>
-                  <p className="text-muted-foreground text-base">
-                    {filteredServices.length} resource
-                    {filteredServices.length !== 1 ? "s" : ""} found
-                  </p>
-                </div>
+                <h2
+                  className="font-display text-2xl font-bold text-foreground"
+                  data-testid="text-topic-title"
+                >
+                  {selectedTopic.name}
+                </h2>
               </div>
             )}
 
             {searchQuery.trim() && (
-              <div className="mb-8">
-                <h2
-                  className="font-display text-2xl font-bold text-foreground"
-                  data-testid="text-search-results-title"
-                >
-                  Search results
-                </h2>
-                <p className="text-muted-foreground text-base mt-1">
-                  {filteredServices.length} result
-                  {filteredServices.length !== 1 ? "s" : ""} for &ldquo;
-                  {searchQuery}&rdquo;
-                </p>
-              </div>
+              <h2
+                className="font-display text-2xl font-bold text-foreground mb-8"
+                data-testid="text-search-results-title"
+              >
+                Results for &ldquo;{searchQuery}&rdquo;
+              </h2>
             )}
 
             {isLoading ? (
@@ -366,12 +350,9 @@ export default function Services() {
             ) : (
               <div className="text-center py-16 bg-card rounded-2xl border border-border border-dashed">
                 <Search className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-                <h3 className="font-display text-xl font-bold text-foreground mb-2">
-                  No results found
+                <h3 className="font-display text-xl font-bold text-foreground mb-4">
+                  Nothing here yet
                 </h3>
-                <p className="text-base text-muted-foreground mb-6">
-                  Try a different topic or search term.
-                </p>
                 <button
                   onClick={() => {
                     setSearchQuery("");
@@ -380,14 +361,14 @@ export default function Services() {
                   data-testid="button-clear-filters"
                   className="text-primary font-medium hover:underline text-base"
                 >
-                  Back to all topics
+                  Back to topics
                 </button>
               </div>
             )}
 
-            <div className="mt-10 p-6 bg-primary/5 rounded-2xl border border-primary/10 text-center">
-              <p className="text-base text-foreground font-medium mb-3">
-                Can't find what you're looking for?
+            <div className="mt-10 p-5 bg-primary/5 rounded-2xl border border-primary/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p className="text-base text-foreground font-medium">
+                Need something else?
               </p>
               <Link
                 href="/get-help"
