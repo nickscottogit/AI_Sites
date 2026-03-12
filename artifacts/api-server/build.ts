@@ -1,10 +1,13 @@
 import path from "path";
 import { fileURLToPath } from "url";
 import { build as esbuild } from "esbuild";
+import { build as viteBuild } from "vite";
 import { rm, readFile } from "fs/promises";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const rootDir = path.resolve(__dirname, "../..");
 
 // server deps to bundle to reduce openat(2) syscalls
 // which helps cold start times without risking some
@@ -39,23 +42,32 @@ const allowlist = [
 
 async function buildAll() {
   const distDir = path.resolve(__dirname, "dist");
+
+  // Change working directory to project root so PostCSS/Tailwind find their configs
+  process.chdir(rootDir);
+
   await rm(distDir, { recursive: true, force: true });
 
+  console.log("building client...");
+  await viteBuild({
+    configFile: path.resolve(rootDir, "vite.config.ts"),
+    build: {
+      outDir: path.resolve(distDir, "public"),
+      emptyOutDir: true,
+    },
+  });
+
   console.log("building server...");
-  const pkgPath = path.resolve(__dirname, "package.json");
+  const pkgPath = path.resolve(rootDir, "package.json");
   const pkg = JSON.parse(await readFile(pkgPath, "utf-8"));
   const allDeps = [
     ...Object.keys(pkg.dependencies || {}),
     ...Object.keys(pkg.devDependencies || {}),
   ];
-  const externals = allDeps.filter(
-    (dep) =>
-      !allowlist.includes(dep) &&
-      !(pkg.dependencies?.[dep]?.startsWith("workspace:")),
-  );
+  const externals = allDeps.filter((dep) => !allowlist.includes(dep));
 
   await esbuild({
-    entryPoints: [path.resolve(__dirname, "src/index.ts")],
+    entryPoints: [path.resolve(rootDir, "server/index.ts")],
     platform: "node",
     bundle: true,
     format: "cjs",
@@ -67,6 +79,8 @@ async function buildAll() {
     external: externals,
     logLevel: "info",
   });
+
+  console.log("build complete.");
 }
 
 buildAll().catch((err) => {
