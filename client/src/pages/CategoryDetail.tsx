@@ -1,84 +1,289 @@
+import { useState, useMemo } from "react";
 import { useParams, Link } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 import { useServices } from "@/hooks/use-services";
 import { CATEGORY_LABELS, type Category } from "@shared/schema";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import {
+  ArrowLeft,
+  ExternalLink,
+  Phone,
+  Mail,
+  Search,
+  HelpCircle,
+} from "lucide-react";
+import { getTopicById } from "@/data/topics";
+import type { Subcategory } from "@/data/topics";
 
 export default function CategoryDetail() {
   const params = useParams();
-  const categoryId = params.category as Category;
+  const topicId = params.category as string;
+  const topic = getTopicById(topicId);
   const { data: services, isLoading } = useServices();
+  const [activeSubcategory, setActiveSubcategory] = useState<string | null>(
+    null
+  );
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const isValidCategory = Object.keys(CATEGORY_LABELS).includes(categoryId);
-  const categoryServices = services?.filter(s => s.category === categoryId) || [];
-
-  if (!isValidCategory) {
+  if (!topic) {
     return (
       <Shell>
         <div className="py-20 text-center">
-          <h1 className="text-2xl font-bold mb-4">Category not found</h1>
-          <Link href="/services" className="text-primary hover:underline">Back to Services</Link>
+          <h1 className="text-2xl font-bold mb-4">Topic not found</h1>
+          <Link
+            href="/services"
+            className="text-primary hover:underline"
+            data-testid="link-back-services"
+          >
+            Back to Services
+          </Link>
         </div>
       </Shell>
     );
   }
 
+  const Icon = topic.icon;
+  const selectedSub = topic.subcategories.find(
+    (s) => s.id === activeSubcategory
+  );
+
+  const relatedServices = useMemo(() => {
+    if (!services) return [];
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      return services.filter(
+        (s) =>
+          (topic.categories.includes(s.category as Category) ||
+            topic.searchTerms.some(
+              (t) =>
+                s.description.toLowerCase().includes(t.toLowerCase()) ||
+                (s.tags &&
+                  s.tags.some((tag) =>
+                    tag.toLowerCase().includes(t.toLowerCase())
+                  ))
+            )) &&
+          (s.name.toLowerCase().includes(q) ||
+            s.description.toLowerCase().includes(q) ||
+            (s.tags && s.tags.some((tag) => tag.toLowerCase().includes(q))))
+      );
+    }
+
+    if (selectedSub) {
+      return services.filter((s) => {
+        return selectedSub.searchTerms.some(
+          (term) =>
+            s.name.toLowerCase().includes(term.toLowerCase()) ||
+            s.description.toLowerCase().includes(term.toLowerCase()) ||
+            (s.tags &&
+              s.tags.some((tag) =>
+                tag.toLowerCase().includes(term.toLowerCase())
+              ))
+        );
+      });
+    }
+
+    return services.filter((s) => {
+      const inCategory = topic.categories.includes(s.category as Category);
+      const matchesTags =
+        s.tags &&
+        s.tags.some((tag) =>
+          topic.searchTerms.some((term) =>
+            tag.toLowerCase().includes(term.toLowerCase())
+          )
+        );
+      return inCategory || matchesTags;
+    });
+  }, [services, topic, selectedSub, searchQuery]);
+
   return (
     <Shell>
-      <div className="bg-primary/5 border-b border-border py-12">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-8 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to Home
-          </Link>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6">
-            {CATEGORY_LABELS[categoryId]}
-          </h1>
-          <p className="text-lg text-muted-foreground mb-8">
-            Review the available resources below. If you can't find exactly what you need, use our intake form to get guided help.
-          </p>
-          <Link 
-            href={`/get-help?category=${categoryId}`}
-            className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold shadow-md shadow-primary/20 hover:-translate-y-0.5 transition-all"
+      <div className="bg-muted/30 border-b border-border py-10 md:py-12">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-6 transition-colors"
+            data-testid="link-back-services"
           >
-            Get Help with {CATEGORY_LABELS[categoryId]}
+            <ArrowLeft className="w-4 h-4" /> All topics
           </Link>
+
+          <div className="flex items-center gap-4 mb-4">
+            <div
+              className={`w-14 h-14 rounded-2xl ${topic.color} flex items-center justify-center shrink-0`}
+            >
+              <Icon className="w-7 h-7" strokeWidth={1.8} />
+            </div>
+            <h1
+              className="font-display text-3xl md:text-4xl font-bold text-foreground"
+              data-testid="text-topic-title"
+            >
+              {topic.name}
+            </h1>
+          </div>
+          <p className="text-lg text-muted-foreground max-w-2xl">
+            {topic.intro}
+          </p>
         </div>
       </div>
 
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16">
-        <h2 className="font-display text-2xl font-bold mb-8">Available Resources</h2>
-        
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
+        <div
+          className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10"
+          data-testid="subcategory-grid"
+        >
+          {topic.subcategories.map((sub) => (
+            <button
+              key={sub.id}
+              onClick={() => {
+                setActiveSubcategory(
+                  activeSubcategory === sub.id ? null : sub.id
+                );
+                setSearchQuery("");
+              }}
+              data-testid={`button-sub-${sub.id}`}
+              className={`text-left p-4 rounded-2xl border-2 transition-all ${
+                activeSubcategory === sub.id
+                  ? `${topic.borderColor} bg-card shadow-sm`
+                  : "border-border bg-card hover:border-muted-foreground/20"
+              }`}
+            >
+              <h3 className="font-display font-bold text-sm md:text-base text-foreground mb-1">
+                {sub.name}
+              </h3>
+              <p className="text-xs md:text-sm text-muted-foreground leading-snug">
+                {sub.description}
+              </p>
+            </button>
+          ))}
+        </div>
+
+        <div className="relative max-w-md mb-8">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <Search className="h-4 w-4 text-muted-foreground" />
+          </div>
+          <input
+            type="text"
+            placeholder={`Search ${topic.name.toLowerCase()} resources...`}
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              if (e.target.value.trim()) setActiveSubcategory(null);
+            }}
+            data-testid="input-topic-search"
+            className="block w-full pl-11 pr-4 py-2.5 rounded-xl border-2 border-border bg-card text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none text-sm"
+          />
+        </div>
+
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-display text-xl font-bold text-foreground">
+            {selectedSub
+              ? selectedSub.name
+              : searchQuery.trim()
+                ? `Results for "${searchQuery}"`
+                : "All resources"}
+          </h2>
+          {(selectedSub || searchQuery.trim()) && (
+            <button
+              onClick={() => {
+                setActiveSubcategory(null);
+                setSearchQuery("");
+              }}
+              className="text-sm text-primary font-medium hover:underline"
+              data-testid="button-show-all"
+            >
+              Show all
+            </button>
+          )}
+        </div>
+
         {isLoading ? (
           <div className="space-y-4">
-            {[1, 2].map(i => (
-              <div key={i} className="w-full h-32 bg-card rounded-2xl border border-border animate-pulse" />
+            {[1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="h-32 bg-card rounded-2xl border border-border animate-pulse"
+              />
             ))}
           </div>
-        ) : categoryServices.length > 0 ? (
-          <div className="space-y-6">
-            {categoryServices.map((service) => (
-              <div key={service.id} className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-                <h3 className="font-display font-bold text-xl text-foreground mb-2">{service.name}</h3>
-                <p className="text-muted-foreground mb-4">{service.description}</p>
-                {service.officialLink && (
-                  <a 
-                    href={service.officialLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
-                  >
-                    Go to official resource <ExternalLink className="w-4 h-4" />
-                  </a>
-                )}
+        ) : relatedServices.length > 0 ? (
+          <div className="space-y-4">
+            {relatedServices.map((service) => (
+              <div
+                key={service.id}
+                data-testid={`card-service-${service.id}`}
+                className="bg-card border border-border rounded-2xl p-5"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+                  <div>
+                    <h3 className="font-display font-bold text-lg text-foreground mb-1">
+                      {service.name}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                  {service.officialLink && (
+                    <a
+                      href={service.officialLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid={`link-official-${service.id}`}
+                      className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium transition-colors"
+                    >
+                      Visit <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-border/50">
+                  {service.phone && (
+                    <a
+                      href={`tel:${service.phone}`}
+                      className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
+                    >
+                      <Phone className="w-4 h-4" /> {service.phone}
+                    </a>
+                  )}
+                  {service.email && (
+                    <a
+                      href={`mailto:${service.email}`}
+                      className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
+                    >
+                      <Mail className="w-4 h-4" /> {service.email}
+                    </a>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="bg-card border border-border rounded-2xl p-8 text-center">
-            <p className="text-muted-foreground">No specific resources listed for this category yet.</p>
-            <p className="mt-2 font-medium">Please use the "Get Help" button above to submit a request.</p>
+          <div className="text-center py-12 bg-card rounded-2xl border border-border border-dashed">
+            <Search className="w-10 h-10 text-muted-foreground/30 mx-auto mb-3" />
+            <p className="font-display font-bold text-foreground mb-1">
+              No resources found
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Try a different subcategory or search term.
+            </p>
           </div>
         )}
+
+        <div className="mt-10 flex flex-col sm:flex-row gap-4">
+          <Link
+            href="/get-help"
+            data-testid="link-get-help"
+            className="flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-primary text-primary-foreground font-semibold text-base"
+          >
+            Get Help
+          </Link>
+          <Link
+            href="/get-help"
+            data-testid="link-not-sure"
+            className="flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-2xl border-2 border-border bg-card text-foreground font-semibold text-base hover:bg-muted transition-colors"
+          >
+            <HelpCircle className="w-5 h-5 text-muted-foreground" />
+            Not sure where to start?
+          </Link>
+        </div>
       </div>
     </Shell>
   );
