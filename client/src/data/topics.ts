@@ -326,9 +326,14 @@ export const TOPICS: Topic[] = [
             phone: "410-228-1234",
           },
           {
-            name: "Uber / Lyft",
-            description: "Rideshare apps available in the Cambridge area",
+            name: "Uber",
+            description: "Rideshare app available in the Cambridge area",
             url: "https://www.uber.com",
+          },
+          {
+            name: "Lyft",
+            description: "Rideshare app available in the Cambridge area",
+            url: "https://www.lyft.com",
           },
         ],
       },
