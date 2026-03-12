@@ -12,7 +12,8 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { getTopicById } from "@/data/topics";
-import type { Subcategory } from "@/data/topics";
+import type { Subcategory, SubcategoryResource } from "@/data/topics";
+import { MapPin } from "lucide-react";
 
 export default function CategoryDetail() {
   const params = useParams();
@@ -156,6 +157,57 @@ export default function CategoryDetail() {
             </button>
           ))}
         </div>
+
+        {selectedSub?.resources && selectedSub.resources.length > 0 && (
+          <div className="mb-10 space-y-3" data-testid="resource-list">
+            <h2 className="font-display text-lg font-bold text-foreground mb-3">
+              {selectedSub.name} — Quick Links
+            </h2>
+            {selectedSub.resources.map((res, idx) => (
+              <div
+                key={idx}
+                className="bg-card border border-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+                data-testid={`resource-${idx}`}
+              >
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-display font-bold text-foreground">
+                    {res.name}
+                  </h3>
+                  {res.description && (
+                    <p className="text-sm text-muted-foreground">
+                      {res.description}
+                    </p>
+                  )}
+                  {res.address && (
+                    <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
+                      <MapPin className="w-3.5 h-3.5 shrink-0" /> {res.address}
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  {res.phone && (
+                    <a
+                      href={`tel:${res.phone}`}
+                      className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
+                    >
+                      <Phone className="w-4 h-4" /> {res.phone}
+                    </a>
+                  )}
+                  {res.url && (
+                    <a
+                      href={res.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium transition-colors"
+                    >
+                      Visit <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="relative max-w-md mb-8">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">

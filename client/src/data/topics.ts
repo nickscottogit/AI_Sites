@@ -11,11 +11,20 @@ import {
 } from "lucide-react";
 import type { Category } from "@shared/schema";
 
+export interface SubcategoryResource {
+  name: string;
+  description?: string;
+  url?: string;
+  phone?: string;
+  address?: string;
+}
+
 export interface Subcategory {
   id: string;
   name: string;
   description: string;
   searchTerms: string[];
+  resources?: SubcategoryResource[];
 }
 
 export interface Topic {
@@ -293,7 +302,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "vehicle",
-    name: "Motor Vehicle",
+    name: "Motor Vehicle / Transportation",
     icon: Car,
     color: "bg-slate-100 text-slate-600 dark:bg-slate-900/30 dark:text-slate-400",
     borderColor: "border-slate-200 dark:border-slate-800",
@@ -303,23 +312,69 @@ export const TOPICS: Topic[] = [
       {
         id: "rides",
         name: "Rides & Transit",
-        description: "Public transit and ride programs",
-        searchTerms: ["ride", "bus", "transit", "transportation"],
+        description: "Local shuttles, taxis, and rideshare options",
+        searchTerms: ["ride", "bus", "transit", "transportation", "shuttle", "taxi", "uber", "lyft"],
+        resources: [
+          {
+            name: "BayRunner Shuttle",
+            description: "Local shuttle service for Dorchester County",
+            url: "https://www.bayrunner.com",
+          },
+          {
+            name: "Local Taxi",
+            description: "Cambridge taxi service",
+            phone: "410-228-1234",
+          },
+          {
+            name: "Uber / Lyft",
+            description: "Rideshare apps available in the Cambridge area",
+            url: "https://www.uber.com",
+          },
+        ],
       },
       {
-        id: "vehicle-issues",
-        name: "Vehicle Issues",
-        description: "Report abandoned vehicles or parking problems",
-        searchTerms: ["abandoned", "parking", "tow", "vehicle"],
+        id: "vehicle-legalities",
+        name: "Vehicle Legalities",
+        description: "MVA offices, tags, titles, and registration",
+        searchTerms: ["MVA", "tag", "title", "registration", "license", "vehicle"],
+        resources: [
+          {
+            name: "MVA Easton",
+            description: "Maryland Motor Vehicle Administration — Easton office",
+            url: "https://mva.maryland.gov",
+            address: "8253 Ocean Gateway, Easton, MD 21601",
+            phone: "410-819-4672",
+          },
+          {
+            name: "MVA Salisbury",
+            description: "Maryland Motor Vehicle Administration — Salisbury office",
+            url: "https://mva.maryland.gov",
+            address: "251 Tilghman Rd, Salisbury, MD 21804",
+            phone: "410-749-3595",
+          },
+          {
+            name: "Tag & Title Services",
+            description: "Local tag and title businesses for vehicle registration",
+            searchTerms: ["tag", "title", "registration"],
+          },
+        ],
       },
       {
         id: "senior-rides",
         name: "Senior Rides",
         description: "Transportation for seniors and people with disabilities",
-        searchTerms: ["senior", "disability", "medical", "appointment"],
+        searchTerms: ["senior", "disability", "medical", "appointment", "delmarva"],
+        resources: [
+          {
+            name: "Delmarva Community Services",
+            description: "Transportation programs for seniors and individuals with disabilities",
+            url: "https://www.dcsdct.org",
+            phone: "410-228-4290",
+          },
+        ],
       },
     ],
-    searchTerms: ["vehicle", "car", "transportation", "rides", "bus", "abandoned"],
+    searchTerms: ["vehicle", "car", "transportation", "rides", "bus", "MVA", "tag", "title"],
     categories: ["report-issue", "senior-services"] as Category[],
   },
 ];
