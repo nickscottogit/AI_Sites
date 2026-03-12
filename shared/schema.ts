@@ -1,18 +1,125 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, boolean, timestamp, pgEnum } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+// Enums
+export const categoryEnum = pgEnum("category", [
+  "bills-payments",
+  "permits-forms",
+  "report-issue",
+  "senior-services",
+  "food-basic-help",
+]);
+
+export const requestStatusEnum = pgEnum("request_status", [
+  "new",
+  "in-review",
+  "referred",
+  "waiting",
+  "closed",
+]);
+
+export const urgencyEnum = pgEnum("urgency", ["low", "medium", "high"]);
+
+export const preferredContactEnum = pgEnum("preferred_contact", [
+  "email",
+  "phone",
+  "either",
+]);
+
+// === TABLES ===
+
+export const requests = pgTable("requests", {
+  id: serial("id").primaryKey(),
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  streetNeighborhood: text("street_neighborhood"),
+  category: categoryEnum("category").notNull(),
+  description: text("description").notNull(),
+  preferredContact: preferredContactEnum("preferred_contact").notNull(),
+  wantsCallback: boolean("wants_callback").default(false),
+  urgencyLevel: urgencyEnum("urgency_level").notNull(),
+  consentGiven: boolean("consent_given").default(false),
+  // Internal admin fields
+  status: requestStatusEnum("status").default("new"),
+  assignedTo: text("assigned_to"),
+  internalNotes: text("internal_notes"),
+  followUpDate: text("follow_up_date"),
+  referralDestination: text("referral_destination"),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const services = pgTable("services", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  category: categoryEnum("category").notNull(),
+  description: text("description").notNull(),
+  whoItIsFor: text("who_it_is_for").notNull(),
+  whatYouNeed: text("what_you_need"),
+  officialLink: text("official_link"),
+  phone: text("phone"),
+  email: text("email"),
+  notes: text("notes"),
+  tags: text("tags").array(),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+// === SCHEMAS ===
+
+export const insertRequestSchema = createInsertSchema(requests).omit({
+  id: true,
+  status: true,
+  assignedTo: true,
+  internalNotes: true,
+  followUpDate: true,
+  referralDestination: true,
+  createdAt: true,
+});
+
+export const updateRequestSchema = z.object({
+  status: z.enum(["new", "in-review", "referred", "waiting", "closed"]).optional(),
+  assignedTo: z.string().optional(),
+  internalNotes: z.string().optional(),
+  followUpDate: z.string().optional(),
+  referralDestination: z.string().optional(),
+});
+
+export const insertServiceSchema = createInsertSchema(services).omit({
+  id: true,
+  createdAt: true,
+});
+
+// === TYPES ===
+
+export type Request = typeof requests.$inferSelect;
+export type InsertRequest = z.infer<typeof insertRequestSchema>;
+export type UpdateRequest = z.infer<typeof updateRequestSchema>;
+
+export type Service = typeof services.$inferSelect;
+export type InsertService = z.infer<typeof insertServiceSchema>;
+
+export type Category =
+  | "bills-payments"
+  | "permits-forms"
+  | "report-issue"
+  | "senior-services"
+  | "food-basic-help";
+
+export type RequestStatus = "new" | "in-review" | "referred" | "waiting" | "closed";
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  "bills-payments": "Bills & Payments",
+  "permits-forms": "Permits & Forms",
+  "report-issue": "Report a City Issue",
+  "senior-services": "Senior Services",
+  "food-basic-help": "Food & Basic Help",
+};
+
+export const STATUS_LABELS: Record<RequestStatus, string> = {
+  "new": "New",
+  "in-review": "In Review",
+  "referred": "Referred",
+  "waiting": "Waiting",
+  "closed": "Closed",
+};

@@ -1,16 +1,339 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
+import type { Server } from "http";
 import { storage } from "./storage";
+import { api } from "@shared/routes";
+import {
+  insertRequestSchema,
+  updateRequestSchema,
+  type InsertService,
+} from "@shared/schema";
+import { z } from "zod";
+
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "cambridge2024";
+
+function isAdmin(req: any): boolean {
+  return req.session?.isAdmin === true;
+}
+
+function requireAdmin(req: any, res: any, next: any) {
+  if (!isAdmin(req)) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+  next();
+}
+
+async function seedDatabase() {
+  const existingServices = await storage.getServices();
+  if (existingServices.length > 0) return;
+
+  const seedServices: InsertService[] = [
+    {
+      name: "Utility Bill Assistance",
+      category: "bills-payments",
+      description:
+        "Help for residents struggling to pay water, electric, or other utility bills. Assistance programs may cover partial or full bill relief.",
+      whoItIsFor: "Low-income residents or those facing hardship who need help covering utility costs.",
+      whatYouNeed: "Recent utility bill, proof of income, government-issued ID.",
+      officialLink: "https://www.mdhope.dhcd.maryland.gov/",
+      phone: "410-228-3130",
+      email: null,
+      notes: "Maryland HOPE and local programs may have income limits. Apply before service is shut off.",
+      tags: ["utility", "bill", "electric", "water", "assistance", "low-income"],
+    },
+    {
+      name: "Online Bill Payment (City of Cambridge)",
+      category: "bills-payments",
+      description:
+        "Pay your Cambridge city bills online, including water and sewer bills, directly through the city portal.",
+      whoItIsFor: "All Cambridge residents with a city utility or municipal bill.",
+      whatYouNeed: "Account number from your bill statement.",
+      officialLink: "https://www.ci.cambridge.md.us/",
+      phone: "410-228-4040",
+      email: null,
+      notes: "If you do not know your account number, call the City Finance Department.",
+      tags: ["payment", "online", "water", "sewer", "city bill"],
+    },
+    {
+      name: "Building Permit Applications",
+      category: "permits-forms",
+      description:
+        "Apply for construction, renovation, or repair permits for properties in Cambridge. Required for most structural work.",
+      whoItIsFor: "Homeowners, contractors, and businesses planning construction or renovation projects.",
+      whatYouNeed: "Property address, description of work, contractor license (if applicable), site plans for larger projects.",
+      officialLink: "https://www.ci.cambridge.md.us/departments/",
+      phone: "410-228-3337",
+      email: null,
+      notes: "Minor repairs may not require a permit. Call to confirm before starting work.",
+      tags: ["permit", "building", "construction", "renovation", "zoning"],
+    },
+    {
+      name: "City Forms & Ordinances",
+      category: "permits-forms",
+      description:
+        "Access Cambridge city forms, local ordinances, and official documents for residents and businesses.",
+      whoItIsFor: "Anyone needing official city forms or information about local codes and rules.",
+      whatYouNeed: "None required to view forms online.",
+      officialLink: "https://www.ci.cambridge.md.us/",
+      phone: "410-228-4040",
+      email: "info@ci.cambridge.md.us",
+      notes: "If you cannot find what you need online, call City Hall directly.",
+      tags: ["forms", "ordinances", "codes", "documents", "city hall"],
+    },
+    {
+      name: "Report a City Issue (311 or City Hall)",
+      category: "report-issue",
+      description:
+        "Report potholes, street light outages, abandoned vehicles, overgrown lots, illegal dumping, or other city maintenance issues.",
+      whoItIsFor: "Any Cambridge resident who spots a problem that needs city attention.",
+      whatYouNeed: "Location address or cross streets, description of the issue.",
+      officialLink: "https://www.ci.cambridge.md.us/",
+      phone: "410-228-4040",
+      email: "info@ci.cambridge.md.us",
+      notes: "For emergencies, call 911. For non-emergency police, call the Dorchester County Sheriff.",
+      tags: ["pothole", "street light", "abandoned vehicle", "dumping", "maintenance", "complaint"],
+    },
+    {
+      name: "Senior Meals Program",
+      category: "senior-services",
+      description:
+        "Hot meals delivered to homebound seniors or available at congregate sites in Dorchester County, including Cambridge.",
+      whoItIsFor: "Adults 60 and older living in Dorchester County.",
+      whatYouNeed: "Age verification, brief intake call to set up delivery or confirm site location.",
+      officialLink: "https://www.dorcounty.com/aging",
+      phone: "410-228-1700",
+      email: null,
+      notes: "Home-delivered meals available for those unable to travel. Small suggested donation, but no one turned away.",
+      tags: ["senior", "meals", "food", "homebound", "nutrition", "60+"],
+    },
+    {
+      name: "Senior Transportation Services",
+      category: "senior-services",
+      description:
+        "Rides to medical appointments, grocery stores, and other essential destinations for seniors in Dorchester County.",
+      whoItIsFor: "Seniors 60+ and individuals with disabilities who need transportation assistance.",
+      whatYouNeed: "Call ahead to schedule. Some services may require income verification.",
+      officialLink: "https://www.dorcounty.com/aging",
+      phone: "410-228-1700",
+      email: null,
+      notes: "Schedule rides at least 24-48 hours in advance. Medicaid transport also available for qualifying individuals.",
+      tags: ["senior", "transportation", "rides", "medical", "bus", "disability"],
+    },
+    {
+      name: "Food Assistance & Pantries",
+      category: "food-basic-help",
+      description:
+        "Find local food pantries, SNAP enrollment help, and emergency food assistance in Cambridge and Dorchester County.",
+      whoItIsFor: "Any resident facing food insecurity or needing help with groceries.",
+      whatYouNeed: "Some pantries require proof of address. SNAP requires income documentation.",
+      officialLink: "https://www.marylandsnap.com/",
+      phone: "410-228-5900",
+      email: null,
+      notes: "Dorchester County Department of Social Services can help with SNAP enrollment. Local churches also operate pantries.",
+      tags: ["food", "pantry", "SNAP", "groceries", "hunger", "basic needs"],
+    },
+  ];
+
+  for (const svc of seedServices) {
+    await storage.createService(svc);
+  }
+
+  console.log("Database seeded with sample services.");
+}
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // Seed on startup
+  await seedDatabase();
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  // === ADMIN AUTH ===
+
+  app.get(api.admin.me.path, (req, res) => {
+    res.json({ isAdmin: isAdmin(req) });
+  });
+
+  app.post(api.admin.login.path, (req, res) => {
+    const { password } = req.body;
+    if (password === ADMIN_PASSWORD) {
+      (req as any).session.isAdmin = true;
+      return res.json({ success: true });
+    }
+    return res.status(401).json({ message: "Invalid password" });
+  });
+
+  app.post(api.admin.logout.path, (req, res) => {
+    (req as any).session.destroy(() => {
+      res.json({ success: true });
+    });
+  });
+
+  // === SERVICES (Public) ===
+
+  app.get(api.services.list.path, async (req, res) => {
+    try {
+      const { category, search } = req.query as {
+        category?: string;
+        search?: string;
+      };
+      const result = await storage.getServices({ category, search });
+      res.json(result);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.get(api.services.get.path, async (req, res) => {
+    try {
+      const svc = await storage.getService(Number(req.params.id));
+      if (!svc) return res.status(404).json({ message: "Service not found" });
+      res.json(svc);
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // === REQUESTS ===
+
+  // Export CSV (must be before :id route)
+  app.get("/api/requests/export", requireAdmin, async (req, res) => {
+    try {
+      const allRequests = await storage.getRequests();
+      const headers = [
+        "ID",
+        "Date",
+        "Name",
+        "Email",
+        "Phone",
+        "Category",
+        "Description",
+        "Preferred Contact",
+        "Wants Callback",
+        "Urgency",
+        "Status",
+        "Assigned To",
+        "Follow Up Date",
+        "Referral",
+        "Notes",
+      ];
+      const rows = allRequests.map((r) => [
+        r.id,
+        r.createdAt?.toISOString() ?? "",
+        r.fullName,
+        r.email,
+        r.phone,
+        r.category,
+        `"${(r.description || "").replace(/"/g, '""')}"`,
+        r.preferredContact,
+        r.wantsCallback ? "Yes" : "No",
+        r.urgencyLevel,
+        r.status,
+        r.assignedTo ?? "",
+        r.followUpDate ?? "",
+        r.referralDestination ?? "",
+        `"${(r.internalNotes || "").replace(/"/g, '""')}"`,
+      ]);
+      const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      res.setHeader("Content-Type", "text/csv");
+      res.setHeader(
+        "Content-Disposition",
+        "attachment; filename=cambridge-requests.csv"
+      );
+      res.send(csv);
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Status lookup (public) - POST by name + phone
+  app.post("/api/requests/status-lookup", async (req, res) => {
+    try {
+      const { name, phone } = req.body as { name?: string; phone?: string };
+      if (!name || !phone) {
+        return res.status(400).json({ message: "Name and phone required" });
+      }
+      const all = await storage.getRequests({ search: phone });
+      const matched = all.filter(
+        (r) =>
+          r.fullName.toLowerCase().includes(name.toLowerCase()) &&
+          r.phone.includes(phone.trim())
+      );
+      if (matched.length === 0) {
+        return res.status(404).json({ message: "No record found" });
+      }
+      // Return only safe public fields
+      const safe = matched.map((r) => ({
+        id: r.id,
+        category: r.category,
+        status: r.status,
+        urgencyLevel: r.urgencyLevel,
+        description: r.description,
+        createdAt: r.createdAt,
+      }));
+      res.json(safe);
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // List requests (admin only)
+  app.get(api.requests.list.path, requireAdmin, async (req, res) => {
+    try {
+      const { category, status, search } = req.query as {
+        category?: string;
+        status?: string;
+        search?: string;
+      };
+      const result = await storage.getRequests({ category, status, search });
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Get single request (admin only)
+  app.get(api.requests.get.path, requireAdmin, async (req, res) => {
+    try {
+      const req_ = await storage.getRequest(Number(req.params.id));
+      if (!req_) return res.status(404).json({ message: "Request not found" });
+      res.json(req_);
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Submit intake form (public)
+  app.post(api.requests.create.path, async (req, res) => {
+    try {
+      const input = insertRequestSchema.parse(req.body);
+      const created = await storage.createRequest(input);
+      res.status(201).json(created);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join("."),
+        });
+      }
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Update request (admin only)
+  app.patch(api.requests.update.path, requireAdmin, async (req, res) => {
+    try {
+      const updates = updateRequestSchema.parse(req.body);
+      const updated = await storage.updateRequest(Number(req.params.id), updates);
+      res.json(updated);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
 
   return httpServer;
 }
