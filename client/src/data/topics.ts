@@ -33,14 +33,26 @@ export interface Topic {
 
 export const TOPICS: Topic[] = [
   {
-    id: "groceries",
-    name: "Groceries",
-    icon: ShoppingBasket,
+    id: "food",
+    name: "Food",
+    icon: UtensilsCrossed,
     color: "bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400",
     borderColor: "border-orange-200 dark:border-orange-800",
     hoverColor: "hover:bg-orange-50 dark:hover:bg-orange-900/20",
-    intro: "Help with groceries, food benefits, and pantry resources.",
+    intro: "Find help with groceries, meals, and food programs in Cambridge.",
     subcategories: [
+      {
+        id: "restaurants",
+        name: "Restaurants",
+        description: "Local dining and places to eat in Cambridge",
+        searchTerms: ["restaurant", "dining", "eat", "local"],
+      },
+      {
+        id: "groceries",
+        name: "Groceries",
+        description: "Affordable grocery options and community resources",
+        searchTerms: ["groceries", "affordable", "garden", "market", "store"],
+      },
       {
         id: "food-benefits",
         name: "Food Benefits",
@@ -54,16 +66,10 @@ export const TOPICS: Topic[] = [
         searchTerms: ["pantry", "emergency", "food bank", "hunger"],
       },
       {
-        id: "everyday-groceries",
-        name: "Everyday Groceries",
-        description: "Affordable grocery options and community resources",
-        searchTerms: ["groceries", "affordable", "garden", "market", "store"],
-      },
-      {
-        id: "senior-groceries",
-        name: "Senior Programs",
-        description: "Grocery and meal programs for adults 60+",
-        searchTerms: ["senior", "homebound", "60+", "nutrition", "delivery"],
+        id: "senior-meals",
+        name: "Senior Meals",
+        description: "Meal programs for adults 60+",
+        searchTerms: ["senior", "meals", "homebound", "60+", "nutrition", "congregate"],
       },
       {
         id: "kids-family-food",
@@ -72,39 +78,8 @@ export const TOPICS: Topic[] = [
         searchTerms: ["child", "children", "family", "school", "summer", "kids"],
       },
     ],
-    searchTerms: ["food", "pantry", "SNAP", "groceries", "hunger", "nutrition"],
+    searchTerms: ["food", "meal", "pantry", "SNAP", "groceries", "hunger", "nutrition", "restaurant"],
     categories: ["food-basic-help"] as Category[],
-  },
-  {
-    id: "restaurants",
-    name: "Restaurants",
-    icon: UtensilsCrossed,
-    color: "bg-red-100 text-red-500 dark:bg-red-900/30 dark:text-red-400",
-    borderColor: "border-red-200 dark:border-red-800",
-    hoverColor: "hover:bg-red-50 dark:hover:bg-red-900/20",
-    intro: "Local dining, meal programs, and places to eat in Cambridge.",
-    subcategories: [
-      {
-        id: "local-dining",
-        name: "Local Dining",
-        description: "Restaurants and eateries in Cambridge",
-        searchTerms: ["restaurant", "dining", "eat", "food", "local"],
-      },
-      {
-        id: "meal-programs",
-        name: "Meal Programs",
-        description: "Free and low-cost meal sites",
-        searchTerms: ["meal", "free", "congregate", "soup", "kitchen"],
-      },
-      {
-        id: "senior-meals",
-        name: "Senior Meals",
-        description: "Hot meals delivered or at community sites for 60+",
-        searchTerms: ["senior", "meals", "homebound", "60+", "delivered", "congregate"],
-      },
-    ],
-    searchTerms: ["restaurant", "meal", "dining", "eat", "senior meals"],
-    categories: ["food-basic-help", "senior-services"] as Category[],
   },
   {
     id: "water",
