@@ -318,7 +318,7 @@ export const TOPICS: Topic[] = [
           {
             name: "BayRunner Shuttle",
             description: "Local shuttle service for Dorchester County",
-            url: "https://www.bayrunner.com",
+            url: "https://bayrunnershuttle.com/",
           },
           {
             name: "Local Taxi",
