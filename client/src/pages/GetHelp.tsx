@@ -49,7 +49,7 @@ export default function GetHelp() {
     return (
       <Shell>
         <div className="flex-1 flex items-center justify-center py-20 px-4">
-          <div className="max-w-md w-full bg-card border border-border rounded-3xl p-8 md:p-12 text-center shadow-xl">
+          <div className="max-w-md w-full bg-card border border-border rounded-xl p-8 md:p-12 text-center shadow-sm">
             <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-10 h-10" />
             </div>
@@ -58,19 +58,19 @@ export default function GetHelp() {
               Thank you for reaching out. We have received your request and will direct it to the right person. 
               We'll be in touch using your preferred contact method.
             </p>
-            <div className="space-y-3">
+            <div className="space-y-4">
               <button 
                 onClick={() => {
                   form.reset();
                   setIsSubmitted(false);
                 }}
-                className="w-full py-3 px-4 rounded-xl border-2 border-border font-semibold hover:bg-muted transition-colors"
+                className="w-full py-4 px-8 rounded-lg border-2 border-border font-semibold hover:bg-muted transition-colors text-lg"
               >
                 Submit Another Request
               </button>
               <button 
                 onClick={() => setLocation("/")}
-                className="w-full py-3 px-4 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+                className="w-full py-4 px-8 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors text-lg"
               >
                 Return Home
               </button>
@@ -83,21 +83,21 @@ export default function GetHelp() {
 
   return (
     <Shell>
-      <div className="bg-primary/5 border-b border-border py-12">
+      <div className="bg-muted/40 border-b border-border py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-display text-4xl font-bold text-foreground mb-4">Get Help Form</h1>
+          <h1 className="font-display text-3xl font-bold text-foreground mb-4">Get Help Form</h1>
           <p className="text-lg text-muted-foreground">
             Fill out this simple form and we'll point you to the exact resource or person you need in Cambridge.
           </p>
         </div>
       </div>
 
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="bg-card border border-border rounded-3xl p-6 md:p-10 shadow-sm">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16">
+        <div className="bg-card border border-border rounded-xl p-8 max-w-2xl mx-auto shadow-sm">
           {error && (
-            <div className="mb-8 p-4 bg-destructive/10 border border-destructive/20 text-destructive rounded-xl flex items-start gap-3">
+            <div className="mb-8 p-4 bg-destructive/10 border border-destructive/20 text-destructive rounded-lg flex items-start gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-              <p className="text-sm font-medium">{error.message || "Something went wrong. Please try again."}</p>
+              <p className="text-base font-medium">{error.message || "Something went wrong. Please try again."}</p>
             </div>
           )}
 
@@ -108,41 +108,41 @@ export default function GetHelp() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-foreground">Full Name *</label>
+                  <label className="text-base font-semibold text-foreground">Full Name *</label>
                   <input 
                     {...form.register("fullName")}
-                    className="w-full p-3 rounded-xl border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                    className="w-full py-3 px-4 rounded-lg border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none text-base"
                     placeholder="Jane Doe"
                   />
-                  {form.formState.errors.fullName && <p className="text-destructive text-sm font-medium">{form.formState.errors.fullName.message}</p>}
+                  {form.formState.errors.fullName && <p className="text-destructive text-base font-medium">{form.formState.errors.fullName.message}</p>}
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-foreground">Phone Number *</label>
+                  <label className="text-base font-semibold text-foreground">Phone Number *</label>
                   <input 
                     {...form.register("phone")}
-                    className="w-full p-3 rounded-xl border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                    className="w-full py-3 px-4 rounded-lg border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none text-base"
                     placeholder="(410) 555-0123"
                   />
-                  {form.formState.errors.phone && <p className="text-destructive text-sm font-medium">{form.formState.errors.phone.message}</p>}
+                  {form.formState.errors.phone && <p className="text-destructive text-base font-medium">{form.formState.errors.phone.message}</p>}
                 </div>
 
                 <div className="space-y-2 md:col-span-2">
-                  <label className="text-sm font-bold text-foreground">Email Address *</label>
+                  <label className="text-base font-semibold text-foreground">Email Address *</label>
                   <input 
                     type="email"
                     {...form.register("email")}
-                    className="w-full p-3 rounded-xl border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                    className="w-full py-3 px-4 rounded-lg border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none text-base"
                     placeholder="jane@example.com"
                   />
-                  {form.formState.errors.email && <p className="text-destructive text-sm font-medium">{form.formState.errors.email.message}</p>}
+                  {form.formState.errors.email && <p className="text-destructive text-base font-medium">{form.formState.errors.email.message}</p>}
                 </div>
 
                 <div className="space-y-2 md:col-span-2">
-                  <label className="text-sm font-bold text-foreground">Street / Neighborhood <span className="text-muted-foreground font-normal">(Optional)</span></label>
+                  <label className="text-base font-semibold text-foreground">Street / Neighborhood <span className="text-muted-foreground font-normal">(Optional)</span></label>
                   <input 
                     {...form.register("streetNeighborhood")}
-                    className="w-full p-3 rounded-xl border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+                    className="w-full py-3 px-4 rounded-lg border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none text-base"
                     placeholder="e.g. West End, High Street"
                   />
                 </div>
@@ -154,37 +154,36 @@ export default function GetHelp() {
               <h2 className="font-display text-xl font-bold border-b border-border pb-2">How can we help?</h2>
               
               <div className="space-y-2">
-                <label className="text-sm font-bold text-foreground">What category fits best? *</label>
+                <label className="text-base font-semibold text-foreground">What category fits best? *</label>
                 <select 
                   {...form.register("category")}
-                  className="w-full p-3 rounded-xl border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none appearance-none"
+                  className="w-full py-3 px-4 rounded-lg border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none appearance-none text-base"
                 >
                   <option value="">-- Select a category --</option>
                   {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
                     <option key={key} value={key}>{label}</option>
                   ))}
                 </select>
-                {form.formState.errors.category && <p className="text-destructive text-sm font-medium">{form.formState.errors.category.message}</p>}
+                {form.formState.errors.category && <p className="text-destructive text-base font-medium">{form.formState.errors.category.message}</p>}
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-bold text-foreground">Describe what you need *</label>
+                <label className="text-base font-semibold text-foreground">Describe what you need *</label>
                 <textarea 
                   {...form.register("description")}
-                  rows={5}
-                  className="w-full p-3 rounded-xl border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none resize-none"
+                  className="w-full py-3 px-4 rounded-lg border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none resize-y min-h-[8rem] text-base"
                   placeholder="Tell us more about your situation so we can point you to the right place..."
                 />
-                {form.formState.errors.description && <p className="text-destructive text-sm font-medium">{form.formState.errors.description.message}</p>}
+                {form.formState.errors.description && <p className="text-destructive text-base font-medium">{form.formState.errors.description.message}</p>}
               </div>
 
               <div className="space-y-3">
-                <label className="text-sm font-bold text-foreground">How urgent is this?</label>
-                <div className="grid grid-cols-3 gap-3">
+                <label className="text-base font-semibold text-foreground">How urgent is this?</label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {(["low", "medium", "high"] as const).map((urgency) => (
                     <label 
                       key={urgency}
-                      className={`cursor-pointer text-center px-4 py-3 border-2 rounded-xl transition-all ${
+                      className={`cursor-pointer text-center px-4 py-3 border-2 rounded-lg transition-all text-base ${
                         form.watch("urgencyLevel") === urgency 
                           ? "border-primary bg-primary/5 text-primary font-bold" 
                           : "border-border text-muted-foreground hover:bg-muted font-medium"
@@ -204,10 +203,10 @@ export default function GetHelp() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-foreground">Preferred Contact Method</label>
+                  <label className="text-base font-semibold text-foreground">Preferred Contact Method</label>
                   <select 
                     {...form.register("preferredContact")}
-                    className="w-full p-3 rounded-xl border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none appearance-none"
+                    className="w-full py-3 px-4 rounded-lg border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none appearance-none text-base"
                   >
                     <option value="email">Email</option>
                     <option value="phone">Phone</option>
@@ -216,8 +215,8 @@ export default function GetHelp() {
                 </div>
 
                 <div className="space-y-3">
-                  <label className="text-sm font-bold text-foreground">Would you like a callback?</label>
-                  <label className="flex items-center gap-3 p-3 border-2 border-border rounded-xl cursor-pointer hover:bg-muted transition-colors">
+                  <label className="text-base font-semibold text-foreground">Would you like a callback?</label>
+                  <label className="flex items-center gap-3 p-3 border-2 border-border rounded-lg cursor-pointer hover:bg-muted transition-colors text-base">
                     <input 
                       type="checkbox" 
                       {...form.register("wantsCallback")}
@@ -228,7 +227,7 @@ export default function GetHelp() {
                 </div>
               </div>
 
-              <div className="p-4 bg-muted/50 rounded-xl border border-border mt-6">
+              <div className="p-4 bg-muted/50 rounded-lg border border-border mt-6">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input 
                     type="checkbox" 
@@ -239,14 +238,14 @@ export default function GetHelp() {
                     I understand that Cambridge Help Desk is a local guide, not an official city government service. I consent to my information being reviewed to help direct me to the right resources. *
                   </span>
                 </label>
-                {form.formState.errors.consentGiven && <p className="text-destructive text-sm font-medium mt-2 ml-8">{form.formState.errors.consentGiven.message}</p>}
+                {form.formState.errors.consentGiven && <p className="text-destructive text-base font-medium mt-2 ml-8">{form.formState.errors.consentGiven.message}</p>}
               </div>
             </div>
 
             <button 
               type="submit"
               disabled={isPending}
-              className="w-full py-4 px-6 rounded-xl bg-primary text-primary-foreground font-bold text-lg shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 disabled:opacity-70 disabled:transform-none disabled:cursor-not-allowed transition-all duration-200 flex justify-center items-center gap-2"
+              className="w-full py-4 px-8 rounded-xl bg-primary text-primary-foreground font-bold text-lg disabled:opacity-70 disabled:cursor-not-allowed transition-all flex justify-center items-center gap-2"
             >
               {isPending ? (
                 <><Loader2 className="w-6 h-6 animate-spin" /> Submitting...</>

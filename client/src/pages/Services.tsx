@@ -3,8 +3,7 @@ import { Link } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 import { useServices } from "@/hooks/use-services";
 import { CATEGORY_LABELS, type Category } from "@shared/schema";
-import { Search, ExternalLink, MapPin, Phone, Mail, FolderOpen } from "lucide-react";
-import { motion } from "framer-motion";
+import { Search, ExternalLink, Phone, Mail, FolderOpen } from "lucide-react";
 
 export default function Services() {
   const { data: services, isLoading } = useServices();
@@ -35,32 +34,32 @@ export default function Services() {
               Find official links, contact numbers, and resources for Cambridge residents.
             </p>
             
-            <div className="relative relative max-w-2xl">
+            <div className="relative max-w-2xl">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Search className="h-5 w-5 text-muted-foreground" />
+                <Search className="h-6 w-6 text-muted-foreground" />
               </div>
               <input
                 type="text"
                 placeholder="Search for permits, bills, reporting..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="block w-full pl-11 pr-4 py-4 rounded-2xl border-2 border-border bg-card text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all text-lg shadow-sm"
+                className="block w-full pl-12 pr-4 py-3 rounded-lg border-2 border-border bg-card text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none text-base min-h-[3rem]"
               />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex flex-col md:flex-row gap-8 items-start">
           {/* Sidebar Filters */}
-          <div className="w-full md:w-64 shrink-0 md:sticky md:top-24 space-y-2">
+          <div className="w-full md:w-64 shrink-0 md:sticky md:top-28 space-y-2">
             <h3 className="font-display font-semibold text-lg text-foreground mb-4 px-2">Categories</h3>
             <button
               onClick={() => setActiveCategory("all")}
-              className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+              className={`w-full text-left px-5 py-2.5 rounded-lg text-base font-medium transition-colors ${
                 activeCategory === "all" 
-                  ? "bg-primary text-primary-foreground shadow-md" 
+                  ? "bg-primary text-primary-foreground" 
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
@@ -70,9 +69,9 @@ export default function Services() {
               <button
                 key={key}
                 onClick={() => setActiveCategory(key as Category)}
-                className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                className={`w-full text-left px-5 py-2.5 rounded-lg text-base font-medium transition-colors ${
                   activeCategory === key 
-                    ? "bg-primary text-primary-foreground shadow-md" 
+                    ? "bg-primary text-primary-foreground" 
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
@@ -86,26 +85,23 @@ export default function Services() {
             {isLoading ? (
               <div className="space-y-6">
                 {[1, 2, 3].map(i => (
-                  <div key={i} className="w-full h-48 bg-card rounded-2xl border border-border animate-pulse" />
+                  <div key={i} className="w-full h-48 bg-card rounded-xl border border-border animate-pulse" />
                 ))}
               </div>
             ) : filteredServices.length > 0 ? (
               <div className="space-y-6">
-                {filteredServices.map((service, i) => (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
+                {filteredServices.map((service) => (
+                  <div
                     key={service.id}
-                    className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow"
+                    className="bg-card border border-border rounded-xl p-7"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
                       <div>
-                        <span className="inline-block px-3 py-1 rounded-full bg-muted text-muted-foreground text-xs font-semibold mb-3">
+                        <span className="inline-block px-3 py-1 rounded-full bg-muted text-muted-foreground text-sm font-semibold mb-3">
                           {CATEGORY_LABELS[service.category as Category]}
                         </span>
                         <h3 className="font-display font-bold text-xl text-foreground mb-2">{service.name}</h3>
-                        <p className="text-muted-foreground leading-relaxed">
+                        <p className="text-base text-muted-foreground leading-relaxed">
                           {service.description}
                         </p>
                       </div>
@@ -115,7 +111,7 @@ export default function Services() {
                           href={service.officialLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium transition-colors"
+                          className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary/80 text-base font-medium transition-colors"
                         >
                           Official Link <ExternalLink className="w-4 h-4" />
                         </a>
@@ -124,39 +120,39 @@ export default function Services() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-border/50">
                       <div>
-                        <h4 className="text-xs font-bold text-foreground uppercase tracking-wider mb-2">Who it's for</h4>
-                        <p className="text-sm text-muted-foreground">{service.whoItIsFor}</p>
+                        <h4 className="text-sm font-bold text-foreground uppercase tracking-wider mb-2">Who it's for</h4>
+                        <p className="text-base text-muted-foreground">{service.whoItIsFor}</p>
                       </div>
                       
                       {(service.phone || service.email) && (
                         <div>
-                          <h4 className="text-xs font-bold text-foreground uppercase tracking-wider mb-2">Contact</h4>
-                          <div className="space-y-1">
+                          <h4 className="text-sm font-bold text-foreground uppercase tracking-wider mb-2">Contact</h4>
+                          <div className="space-y-2">
                             {service.phone && (
-                              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <Phone className="w-4 h-4 text-primary" /> {service.phone}
+                              <div className="flex items-center gap-2 text-base text-muted-foreground">
+                                <Phone className="w-5 h-5 text-primary" /> {service.phone}
                               </div>
                             )}
                             {service.email && (
-                              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <Mail className="w-4 h-4 text-primary" /> {service.email}
+                              <div className="flex items-center gap-2 text-base text-muted-foreground">
+                                <Mail className="w-5 h-5 text-primary" /> {service.email}
                               </div>
                             )}
                           </div>
                         </div>
                       )}
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             ) : (
-              <div className="text-center py-20 bg-card rounded-2xl border border-border border-dashed">
+              <div className="text-center py-20 bg-card rounded-xl border border-border border-dashed">
                 <FolderOpen className="w-16 h-16 text-muted-foreground/30 mx-auto mb-4" />
                 <h3 className="font-display text-xl font-bold text-foreground mb-2">No services found</h3>
-                <p className="text-muted-foreground">Try adjusting your search or category filter.</p>
+                <p className="text-base text-muted-foreground">Try adjusting your search or category filter.</p>
                 <button 
                   onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
-                  className="mt-6 text-primary font-medium hover:underline"
+                  className="mt-6 text-primary font-medium hover:underline text-base"
                 >
                   Clear all filters
                 </button>
