@@ -191,14 +191,20 @@ export const TOPICS: Topic[] = [
       {
         id: "borrow-money",
         name: "Borrow Money",
-        description: "Emergency loans and financial assistance",
-        searchTerms: ["loan", "borrow", "emergency", "assistance", "hardship"],
+        description: "Business loans, Personal Loans, HELOCs, Mortgages, and Balance Transfers",
+        searchTerms: ["loan", "borrow", "emergency", "assistance", "hardship", "mortgage", "HELOC", "business"],
       },
       {
         id: "track-money",
         name: "Track Money / Pay Taxes",
         description: "Pay taxes, handle bookkeeping and monitor transactions",
         searchTerms: ["bill", "payment", "account", "online", "track", "tax", "taxes"],
+      },
+      {
+        id: "debt-credit",
+        name: "Get Out of Debt / Credit Repair",
+        description: "Debt Settlement, Balance Transfers, Grants, and more",
+        searchTerms: ["debt", "credit", "settlement", "repair", "grant", "balance transfer"],
       },
     ],
     searchTerms: ["bill", "payment", "assistance", "financial", "income", "money"],
