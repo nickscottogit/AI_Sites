@@ -217,17 +217,17 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "shelter",
-    name: "Shelter",
+    name: "Housing and Maintenance",
     icon: Home,
     color: "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400",
     borderColor: "border-amber-200 dark:border-amber-800",
     hoverColor: "hover:bg-amber-50 dark:hover:bg-amber-900/20",
-    intro: "Housing help, emergency shelter, and home repair resources.",
+    intro: "Housing help, emergency housing, and home repair resources.",
     subcategories: [
       {
         id: "emergency-shelter",
-        name: "Emergency Shelter",
-        description: "Immediate housing and shelter options",
+        name: "Emergency Housing",
+        description: "Immediate housing and emergency options",
         searchTerms: ["emergency", "shelter", "homeless", "crisis"],
       },
       {
