@@ -61,7 +61,21 @@ export const TOPICS: Topic[] = [
         id: "restaurants",
         name: "Restaurants",
         description: "Local dining and places to eat in Cambridge",
-        searchTerms: ["restaurant", "dining", "eat", "local"],
+        searchTerms: ["restaurant", "dining", "eat"],
+        resources: [
+          {
+            name: "Cambridge Dining Guide",
+            description: "Browse restaurants and eateries in Cambridge, MD",
+            url: "https://www.visitdorchester.org/eat-drink",
+            linkLabel: "Browse Restaurants",
+          },
+          {
+            name: "Cambridge Main Street",
+            description: "Downtown restaurants and cafes along Race Street and more",
+            url: "https://cambridgemainstreet.com",
+            linkLabel: "Visit",
+          },
+        ],
       },
       {
         id: "groceries",
@@ -133,7 +147,7 @@ export const TOPICS: Topic[] = [
         searchTerms: ["assistance", "low-income", "hardship", "relief"],
       },
     ],
-    searchTerms: ["water", "sewer", "utility", "bill"],
+    searchTerms: ["water", "sewer"],
     categories: ["bills-payments"] as Category[],
   },
   {
@@ -164,8 +178,8 @@ export const TOPICS: Topic[] = [
         searchTerms: ["repair", "building", "permit", "construction", "renovation"],
       },
     ],
-    searchTerms: ["housing", "shelter", "rent", "home", "building"],
-    categories: ["permits-forms", "food-basic-help"] as Category[],
+    searchTerms: ["housing", "shelter", "rent", "home"],
+    categories: ["permits-forms"] as Category[],
   },
   {
     id: "money",
@@ -207,8 +221,8 @@ export const TOPICS: Topic[] = [
         searchTerms: ["debt", "credit", "settlement", "repair", "grant", "balance transfer"],
       },
     ],
-    searchTerms: ["bill", "payment", "assistance", "financial", "income", "money"],
-    categories: ["bills-payments"] as Category[],
+    searchTerms: ["financial", "income", "money", "loan", "tax"],
+    categories: [] as Category[],
   },
   {
     id: "community",
@@ -257,7 +271,7 @@ export const TOPICS: Topic[] = [
       },
     ],
     searchTerms: ["community", "social", "group", "volunteer", "church", "event"],
-    categories: ["senior-services"] as Category[],
+    categories: [] as Category[],
   },
   {
     id: "clothes",
@@ -287,8 +301,8 @@ export const TOPICS: Topic[] = [
         searchTerms: ["coat", "winter", "school", "holiday", "drive"],
       },
     ],
-    searchTerms: ["clothes", "clothing", "basic needs", "donation"],
-    categories: ["food-basic-help"] as Category[],
+    searchTerms: ["clothes", "clothing", "donation"],
+    categories: [] as Category[],
   },
   {
     id: "energy",
@@ -332,7 +346,7 @@ export const TOPICS: Topic[] = [
         searchTerms: ["weatherization", "insulation", "efficiency", "upgrade"],
       },
     ],
-    searchTerms: ["electric", "utility", "energy", "power", "bill"],
+    searchTerms: ["electric", "energy", "power"],
     categories: ["bills-payments"] as Category[],
   },
   {
@@ -413,8 +427,8 @@ export const TOPICS: Topic[] = [
         ],
       },
     ],
-    searchTerms: ["vehicle", "car", "transportation", "rides", "bus", "MVA", "tag", "title"],
-    categories: ["report-issue", "senior-services"] as Category[],
+    searchTerms: ["vehicle", "car", "transportation", "rides", "MVA", "tag", "title"],
+    categories: ["senior-services"] as Category[],
   },
 ];
 

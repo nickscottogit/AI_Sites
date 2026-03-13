@@ -71,15 +71,16 @@ export default function CategoryDetail() {
 
     if (selectedSub) {
       return services.filter((s) => {
-        return selectedSub.searchTerms.some(
+        const inTopicCategory = topic.categories.includes(s.category as Category);
+        const matchesSubTerms = selectedSub.searchTerms.some(
           (term) =>
             s.name.toLowerCase().includes(term.toLowerCase()) ||
-            s.description.toLowerCase().includes(term.toLowerCase()) ||
             (s.tags &&
               s.tags.some((tag) =>
                 tag.toLowerCase().includes(term.toLowerCase())
               ))
         );
+        return inTopicCategory && matchesSubTerms;
       });
     }
 
@@ -92,7 +93,7 @@ export default function CategoryDetail() {
             tag.toLowerCase().includes(term.toLowerCase())
           )
         );
-      return inCategory || matchesTags;
+      return inCategory && matchesTags;
     });
   }, [services, topic, selectedSub, searchQuery]);
 
