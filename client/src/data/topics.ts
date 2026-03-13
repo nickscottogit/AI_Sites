@@ -579,16 +579,50 @@ export const TOPICS: Topic[] = [
     intro: "Schools, classes, tutoring, and learning resources in Cambridge.",
     subcategories: [
       {
-        id: "k12-schools",
-        name: "K–12 Schools",
-        description: "Public and private schools in the area",
-        searchTerms: ["school", "elementary", "middle", "high school", "K-12"],
+        id: "elementary-schools",
+        name: "Elementary Schools",
+        description: "Public elementary schools in Cambridge and Dorchester County",
+        searchTerms: ["elementary", "school", "K-5"],
+        resources: [
+          { name: "Choptank Elementary", address: "1103 Mace's Lane, Cambridge, MD 21613", phone: "410-228-4950" },
+          { name: "Maple Elementary", address: "5225 Egypt Road, Cambridge, MD 21613", phone: "410-228-8577" },
+          { name: "Sandy Hill Elementary", address: "1503 Glasgow Road, Cambridge, MD 21613", phone: "410-228-7978" },
+          { name: "Hurlock Elementary", address: "301 Charles Street, Hurlock, MD 21643", phone: "410-943-3303" },
+          { name: "Vienna Elementary", address: "4905 Ocean Gateway, Vienna, MD 21869", phone: "410-376-3151" },
+          { name: "Warwick Elementary", address: "155 Main Street, Secretary, MD 21664", phone: "410-943-8151" },
+        ],
+      },
+      {
+        id: "middle-schools",
+        name: "Middle Schools",
+        description: "Public middle schools in Dorchester County",
+        searchTerms: ["middle", "school"],
+        resources: [
+          { name: "Mace's Lane Middle School", address: "1101 Mace's Lane, Cambridge, MD 21613", phone: "410-228-2111" },
+          { name: "North Dorchester Middle School", address: "5745 Cloverdale Road, Hurlock, MD 21643", phone: "410-943-3322" },
+        ],
+      },
+      {
+        id: "high-schools",
+        name: "High Schools",
+        description: "Public high schools and career programs",
+        searchTerms: ["high school", "career", "technology"],
+        resources: [
+          { name: "Cambridge-South Dorchester High School", address: "2475 Cambridge Bypass, Cambridge, MD 21613", phone: "410-228-9224" },
+          { name: "North Dorchester High School", address: "5875 Cloverdale Road, Hurlock, MD 21643", phone: "410-943-4511" },
+          { name: "Dorchester Career and Technology Center", address: "2465 Cambridge Bypass, Cambridge, MD 21613", phone: "410-228-3457" },
+        ],
       },
       {
         id: "college-training",
         name: "College & Job Training",
         description: "Higher education and workforce development programs",
         searchTerms: ["college", "university", "training", "workforce", "GED", "certificate"],
+        resources: [
+          { name: "Chesapeake College — Cambridge Center", address: "416-418 Race Street, Cambridge, MD 21613", phone: "410-820-6058", url: "https://www.chesapeake.edu", linkLabel: "Visit" },
+          { name: "Chesapeake College — Main Campus", address: "1000 College Drive, Wye Mills, MD 21679", phone: "410-822-5400", url: "https://www.chesapeake.edu", linkLabel: "Visit" },
+          { name: "Dorchester County Public Schools", description: "District office for all public schools", address: "700 Glasgow Street, Cambridge, MD 21613", phone: "410-228-4747", url: "https://www.dcps.k12.md.us", linkLabel: "Visit" },
+        ],
       },
       {
         id: "tutoring",
