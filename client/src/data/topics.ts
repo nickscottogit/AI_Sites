@@ -8,6 +8,8 @@ import {
   Shirt,
   Zap,
   Car,
+  HeartPulse,
+  Sparkles,
 } from "lucide-react";
 import type { Category } from "@shared/schema";
 
@@ -491,6 +493,80 @@ export const TOPICS: Topic[] = [
     ],
     searchTerms: ["vehicle", "car", "transportation", "rides", "MVA", "tag", "title"],
     categories: ["senior-services"] as Category[],
+  },
+  {
+    id: "health",
+    name: "Health",
+    icon: HeartPulse,
+    color: "bg-rose-100 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400",
+    borderColor: "border-rose-200 dark:border-rose-800",
+    hoverColor: "hover:bg-rose-50 dark:hover:bg-rose-900/20",
+    intro: "Find doctors, dentists, fitness, and nutrition resources in Cambridge.",
+    subcategories: [
+      {
+        id: "doctors",
+        name: "Doctors",
+        description: "Primary care, specialists, and clinics",
+        searchTerms: ["doctor", "physician", "clinic", "medical", "healthcare"],
+      },
+      {
+        id: "dentists",
+        name: "Dentists",
+        description: "Dental care and oral health services",
+        searchTerms: ["dentist", "dental", "teeth", "oral"],
+      },
+      {
+        id: "fitness",
+        name: "Fitness",
+        description: "Gyms, recreation centers, and fitness programs",
+        searchTerms: ["gym", "fitness", "exercise", "recreation", "workout"],
+      },
+      {
+        id: "nutrition",
+        name: "Nutrition",
+        description: "Nutritionists, dietitians, and healthy eating resources",
+        searchTerms: ["nutrition", "diet", "dietitian", "healthy eating"],
+      },
+    ],
+    searchTerms: ["health", "doctor", "dentist", "fitness", "nutrition", "medical"],
+    categories: [] as Category[],
+  },
+  {
+    id: "beauty",
+    name: "Beauty & Self-Care",
+    icon: Sparkles,
+    color: "bg-fuchsia-100 text-fuchsia-600 dark:bg-fuchsia-900/30 dark:text-fuchsia-400",
+    borderColor: "border-fuchsia-200 dark:border-fuchsia-800",
+    hoverColor: "hover:bg-fuchsia-50 dark:hover:bg-fuchsia-900/20",
+    intro: "Hair, nails, skincare, and fashion resources in Cambridge.",
+    subcategories: [
+      {
+        id: "hair",
+        name: "Hair",
+        description: "Barbers, salons, and hair care services",
+        searchTerms: ["hair", "barber", "salon", "haircut", "stylist"],
+      },
+      {
+        id: "nails",
+        name: "Nails",
+        description: "Nail salons and manicure services",
+        searchTerms: ["nail", "manicure", "pedicure", "salon"],
+      },
+      {
+        id: "skin",
+        name: "Skin",
+        description: "Skincare, facials, and dermatology services",
+        searchTerms: ["skin", "facial", "dermatology", "skincare", "spa"],
+      },
+      {
+        id: "fashion-clothes",
+        name: "Fashion & Clothes",
+        description: "Clothing stores, thrift shops, and style resources",
+        searchTerms: ["clothing", "fashion", "thrift", "apparel", "boutique"],
+      },
+    ],
+    searchTerms: ["beauty", "hair", "nails", "skin", "fashion", "self-care"],
+    categories: [] as Category[],
   },
 ];
 
