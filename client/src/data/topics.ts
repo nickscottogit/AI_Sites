@@ -197,7 +197,7 @@ export const TOPICS: Topic[] = [
       {
         id: "track-money",
         name: "Track Money / Pay Taxes",
-        description: "Pay bills, manage accounts, and handle taxes",
+        description: "Pay taxes, handle bookkeeping and monitor transactions",
         searchTerms: ["bill", "payment", "account", "online", "track", "tax", "taxes"],
       },
     ],
