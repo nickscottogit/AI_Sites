@@ -125,6 +125,31 @@ export const TOPICS: Topic[] = [
         name: "Food Benefits",
         description: "SNAP, WIC, and other food assistance programs",
         searchTerms: ["SNAP", "WIC", "benefits", "food stamps", "EBT"],
+        resources: [
+          {
+            name: "SNAP (Food Stamps)",
+            description: "Apply for SNAP benefits through Dorchester County Dept. of Social Services",
+            address: "2737 Dorchester Square, Cambridge, MD 21613",
+            phone: "410-901-4100",
+            url: "https://mymdthink.maryland.gov",
+            linkLabel: "Apply Online",
+          },
+          {
+            name: "WIC — Mid-Shore Office",
+            description: "Nutrition assistance for pregnant women, infants, and children under 5",
+            address: "7 Cedar Street, Cambridge, MD 21613",
+            phone: "410-479-8060",
+            url: "https://wicclientportal.health.maryland.gov",
+            linkLabel: "WIC Portal",
+          },
+          {
+            name: "Maryland Hunger Solutions",
+            description: "Free help applying for SNAP and other food programs",
+            phone: "1-866-821-5552",
+            url: "https://www.mdhungersolutions.org",
+            linkLabel: "Visit",
+          },
+        ],
       },
       {
         id: "emergency-food",
