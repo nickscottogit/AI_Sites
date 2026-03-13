@@ -10,6 +10,7 @@ import {
   Car,
   HeartPulse,
   Sparkles,
+  GraduationCap,
 } from "lucide-react";
 import type { Category } from "@shared/schema";
 
@@ -566,6 +567,43 @@ export const TOPICS: Topic[] = [
       },
     ],
     searchTerms: ["beauty", "hair", "nails", "skin", "fashion", "self-care"],
+    categories: [] as Category[],
+  },
+  {
+    id: "education",
+    name: "Education",
+    icon: GraduationCap,
+    color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400",
+    borderColor: "border-indigo-200 dark:border-indigo-800",
+    hoverColor: "hover:bg-indigo-50 dark:hover:bg-indigo-900/20",
+    intro: "Schools, classes, tutoring, and learning resources in Cambridge.",
+    subcategories: [
+      {
+        id: "k12-schools",
+        name: "K–12 Schools",
+        description: "Public and private schools in the area",
+        searchTerms: ["school", "elementary", "middle", "high school", "K-12"],
+      },
+      {
+        id: "college-training",
+        name: "College & Job Training",
+        description: "Higher education and workforce development programs",
+        searchTerms: ["college", "university", "training", "workforce", "GED", "certificate"],
+      },
+      {
+        id: "tutoring",
+        name: "Tutoring & Literacy",
+        description: "Tutoring services, literacy programs, and homework help",
+        searchTerms: ["tutor", "literacy", "reading", "homework", "learning"],
+      },
+      {
+        id: "early-childhood",
+        name: "Early Childhood",
+        description: "Pre-K, Head Start, and childcare programs",
+        searchTerms: ["pre-k", "preschool", "head start", "childcare", "daycare"],
+      },
+    ],
+    searchTerms: ["education", "school", "college", "tutoring", "training", "learning"],
     categories: [] as Category[],
   },
 ];
