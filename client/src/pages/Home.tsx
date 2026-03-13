@@ -2,164 +2,275 @@ import { Link } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 import { CATEGORY_LABELS } from "@shared/schema";
 import { 
-  Receipt, 
-  FileText, 
-  AlertTriangle, 
-  Heart, 
-  ShoppingBag,
   Search,
   ClipboardList,
-  PhoneCall
+  PhoneCall,
+  Compass,
+  ArrowRight,
+  MapPin,
+  Anchor,
+  Waves,
+  Receipt,
+  FileText,
+  AlertTriangle,
+  Heart,
+  ShoppingBag
 } from "lucide-react";
+import lighthouseImg from "@assets/cambridge-lighthouse-hero.png";
+
+function WaveSVG({ className, delay = "0s", duration = "8s", opacity = 0.5 }: { className?: string; delay?: string; duration?: string; opacity?: number }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 1440 120"
+      preserveAspectRatio="none"
+      style={{ opacity }}
+    >
+      <path
+        d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z"
+        fill="currentColor"
+      >
+        <animate
+          attributeName="d"
+          values="
+            M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z;
+            M0,70 C240,30 480,90 720,50 C960,10 1200,80 1440,50 L1440,120 L0,120 Z;
+            M0,50 C240,80 480,40 720,70 C960,30 1200,90 1440,60 L1440,120 L0,120 Z;
+            M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z
+          "
+          dur={duration}
+          begin={delay}
+          repeatCount="indefinite"
+        />
+      </path>
+    </svg>
+  );
+}
+
+function AnimatedWaves() {
+  return (
+    <div className="absolute bottom-0 left-0 right-0 h-32 overflow-hidden pointer-events-none">
+      <WaveSVG
+        className="absolute bottom-0 w-full h-28 text-primary/20"
+        delay="0s"
+        duration="7s"
+        opacity={0.4}
+      />
+      <WaveSVG
+        className="absolute bottom-0 w-full h-24 text-primary/30"
+        delay="1s"
+        duration="9s"
+        opacity={0.5}
+      />
+      <WaveSVG
+        className="absolute bottom-0 w-full h-20 text-background"
+        delay="0.5s"
+        duration="6s"
+        opacity={1}
+      />
+    </div>
+  );
+}
+
+function FloatingParticle({ className }: { className?: string }) {
+  return (
+    <div className={`absolute rounded-full bg-white/10 pointer-events-none ${className}`} />
+  );
+}
 
 export default function Home() {
-  const categories = [
-    {
-      id: "bills-payments",
-      title: CATEGORY_LABELS["bills-payments"],
-      icon: Receipt,
-      description: "Help paying a city bill or setting up a payment plan."
-    },
-    {
-      id: "permits-forms",
-      title: CATEGORY_LABELS["permits-forms"],
-      icon: FileText,
-      description: "Find the right permit or form for your project."
-    },
-    {
-      id: "report-issue",
-      title: CATEGORY_LABELS["report-issue"],
-      icon: AlertTriangle,
-      description: "Report a pothole, broken light, or other city problem."
-    },
-    {
-      id: "senior-services",
-      title: CATEGORY_LABELS["senior-services"],
-      icon: Heart,
-      description: "Meals, rides, and services for older adults."
-    },
-    {
-      id: "food-basic-help",
-      title: CATEGORY_LABELS["food-basic-help"],
-      icon: ShoppingBag,
-      description: "Food pantries, SNAP help, and community resources."
-    }
+  const serviceCategories = [
+    { id: "bills-payments", title: CATEGORY_LABELS["bills-payments"], icon: Receipt, desc: "Help paying a city bill or setting up a payment plan." },
+    { id: "permits-forms", title: CATEGORY_LABELS["permits-forms"], icon: FileText, desc: "Find the right permit or form for your project." },
+    { id: "report-issue", title: CATEGORY_LABELS["report-issue"], icon: AlertTriangle, desc: "Report a pothole, broken light, or other city problem." },
+    { id: "senior-services", title: CATEGORY_LABELS["senior-services"], icon: Heart, desc: "Meals, rides, and services for older adults." },
+    { id: "food-basic-help", title: CATEGORY_LABELS["food-basic-help"], icon: ShoppingBag, desc: "Food pantries, SNAP help, and community resources." },
   ];
 
   return (
     <Shell>
-      {/* Hero Section */}
-      <section className="bg-background pt-16 pb-20 md:pt-20 md:pb-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-block px-4 py-2 bg-muted text-muted-foreground text-sm rounded-lg border border-border mb-8">
-            A local help guide for Cambridge, MD residents — not an official city website
+      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={lighthouseImg}
+            alt="Cambridge Maryland waterfront at sunset"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628]/80 via-[#0a1628]/60 to-[#0a1628]/90" />
+        </div>
+
+        <FloatingParticle className="w-2 h-2 top-[20%] left-[10%] animate-float-slow" />
+        <FloatingParticle className="w-3 h-3 top-[30%] right-[15%] animate-float-medium" />
+        <FloatingParticle className="w-1.5 h-1.5 top-[60%] left-[25%] animate-float-fast" />
+        <FloatingParticle className="w-2.5 h-2.5 top-[15%] right-[30%] animate-float-slow" />
+        <FloatingParticle className="w-2 h-2 top-[50%] left-[60%] animate-float-medium" />
+
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md text-white/90 text-sm rounded-full border border-white/20 mb-8 animate-fade-in-down">
+            <MapPin className="w-4 h-4" />
+            <span>A local help guide for Cambridge, MD residents</span>
           </div>
-          
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6">
-            One place to find help in Cambridge
+
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-fade-in-up" data-testid="hero-heading">
+            Your Neighbor on
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-blue-400">
+              the Choptank
+            </span>
           </h1>
-          
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-10">
-            Stop bouncing between websites, forms, and phone numbers. Find the right next step for bills, permits, city issues, senior services, and everyday local help — all in one place.
+
+          <p className="text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto mb-10 opacity-0 animate-fade-in-up-delay">
+            Stop bouncing between websites and phone numbers. Find the right next step for bills, permits, food, health, education, and everyday local help — all in one place.
           </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link 
-              href="/get-help" 
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-lg"
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 animate-fade-in-up-delay-2">
+            <Link
+              href="/get-help"
+              className="group w-full sm:w-auto px-8 py-4 rounded-xl bg-white text-[#1a3a5c] font-bold text-lg flex items-center justify-center gap-2 transition-all duration-300 hover:bg-white/90 hover:scale-105 hover:shadow-xl hover:shadow-white/10"
+              data-testid="hero-get-help"
             >
               Get Help
+              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link 
-              href="/services" 
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-card border-2 border-border text-foreground font-semibold text-lg"
+            <Link
+              href="/services"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-bold text-lg flex items-center justify-center gap-2 transition-all duration-300 hover:bg-white/20 hover:scale-105"
+              data-testid="hero-browse-services"
             >
+              <Compass className="w-5 h-5" />
               Browse Services
             </Link>
           </div>
         </div>
+
+        <AnimatedWaves />
       </section>
 
-      {/* How it works */}
-      <section className="py-16 bg-muted/40 border-y border-border">
+      <section className="py-20 bg-background relative">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-2xl font-bold text-foreground mb-2">How it works</h2>
-            <p className="text-muted-foreground text-lg">Three steps. No runaround.</p>
+          <div className="text-center mb-14">
+            <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wider mb-3">
+              <Anchor className="w-4 h-4" />
+              Simple & Straightforward
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
+              How It Works
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+              Three steps. No runaround. No bureaucracy.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-card border border-border rounded-xl p-8">
-              <div className="text-4xl font-bold text-primary/20 mb-2">1</div>
-              <Search className="w-10 h-10 text-primary mb-4" />
-              <h3 className="font-display font-bold text-xl text-foreground mb-2">Choose what you need help with</h3>
-              <p className="text-muted-foreground text-base leading-relaxed">
-                Pick the category that matches your situation.
-              </p>
-            </div>
-            
-            <div className="bg-card border border-border rounded-xl p-8">
-              <div className="text-4xl font-bold text-primary/20 mb-2">2</div>
-              <ClipboardList className="w-10 h-10 text-primary mb-4" />
-              <h3 className="font-display font-bold text-xl text-foreground mb-2">Answer a few simple questions</h3>
-              <p className="text-muted-foreground text-base leading-relaxed">
-                Fill out a short form. It takes about 2 minutes.
-              </p>
-            </div>
-            
-            <div className="bg-card border border-border rounded-xl p-8">
-              <div className="text-4xl font-bold text-primary/20 mb-2">3</div>
-              <PhoneCall className="w-10 h-10 text-primary mb-4" />
-              <h3 className="font-display font-bold text-xl text-foreground mb-2">We'll connect you to the right place</h3>
-              <p className="text-muted-foreground text-base leading-relaxed">
-                We'll send you the right contact, link, or next step.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            <div className="hidden md:block absolute top-16 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+
+            {[
+              { step: "1", icon: Search, title: "Choose your topic", desc: "Pick the category that matches your situation — from bills and permits to food and education." },
+              { step: "2", icon: ClipboardList, title: "Tell us what you need", desc: "Answer a few simple questions. It takes about 2 minutes." },
+              { step: "3", icon: PhoneCall, title: "Get your answer", desc: "We'll connect you with the right contact, link, or next step." },
+            ].map((item) => (
+              <div key={item.step} className="group relative bg-card border border-border rounded-2xl p-8 text-center transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1">
+                <div className="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-5 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-110">
+                  <item.icon className="w-6 h-6" />
+                </div>
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center shadow-md">
+                  {item.step}
+                </div>
+                <h3 className="font-display font-bold text-xl text-foreground mb-3">{item.title}</h3>
+                <p className="text-muted-foreground text-base leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-16 bg-background">
+      <section className="py-20 bg-muted/30 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 text-center sm:text-left">
-            <h2 className="font-display text-2xl font-bold text-foreground mb-2">What do you need help with?</h2>
+          <div className="text-center mb-14">
+            <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wider mb-3">
+              <Waves className="w-4 h-4" />
+              Popular Services
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
+              What do you need help with?
+            </h2>
             <p className="text-muted-foreground text-lg">Choose a category below or use the Get Help form for any situation.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {categories.map((cat) => (
-              <Link 
-                key={cat.id} 
+            {serviceCategories.map((cat) => (
+              <Link
+                key={cat.id}
                 href={`/services/${cat.id}`}
-                className="block bg-card border border-border rounded-xl p-7"
+                className="group relative bg-card border border-border rounded-2xl p-8 transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1 overflow-hidden"
+                data-testid={`service-card-${cat.id}`}
               >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-5">
-                  <cat.icon className="w-6 h-6" />
-                </div>
-                <h3 className="font-display font-bold text-xl text-foreground mb-3">{cat.title}</h3>
-                <p className="text-muted-foreground text-base leading-relaxed mb-5">
-                  {cat.description}
-                </p>
-                <div className="text-primary font-semibold text-base">
-                  Learn more →
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 transition-transform duration-500 group-hover:scale-150" />
+                <div className="relative">
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-5 transition-all duration-300 group-hover:bg-primary group-hover:text-white">
+                    <cat.icon className="w-7 h-7" />
+                  </div>
+                  <h3 className="font-display font-bold text-xl text-foreground mb-2">{cat.title}</h3>
+                  <p className="text-muted-foreground text-base leading-relaxed mb-4">{cat.desc}</p>
+                  <div className="flex items-center gap-1 text-primary font-semibold text-sm transition-all duration-300 group-hover:gap-2">
+                    Learn more <ArrowRight className="w-4 h-4" />
+                  </div>
                 </div>
               </Link>
             ))}
           </div>
 
-          <div className="w-full bg-primary/5 border border-primary/20 rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <span className="font-bold text-foreground text-base sm:text-lg">Not sure where to start? </span>
-              <span className="text-muted-foreground text-base sm:text-lg">Just fill out our short form and we'll figure out the right next step for you.</span>
-            </div>
-            <Link 
-              href="/get-help" 
-              className="shrink-0 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold text-base text-center w-full sm:w-auto"
+          <div className="text-center">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 text-primary font-semibold hover:underline"
+              data-testid="link-browse-all-services"
             >
-              Get Help
+              <Compass className="w-5 h-5" />
+              Browse all services and topics
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="relative py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1a3a5c] to-[#0d2137]" />
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" strokeWidth="0.5" />
+            </pattern>
+            <rect width="100" height="100" fill="url(#grid)" />
+          </svg>
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <Anchor className="w-10 h-10 text-sky-300 mx-auto mb-6" />
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            Not sure where to start?
+          </h2>
+          <p className="text-white/70 text-lg mb-8 max-w-2xl mx-auto">
+            Just tell us what's going on. Fill out a short form and we'll figure out the right next step for you — no stress, no confusion.
+          </p>
+          <Link
+            href="/get-help"
+            className="group inline-flex items-center gap-2 px-10 py-4 rounded-xl bg-white text-[#1a3a5c] font-bold text-lg transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-black/20"
+            data-testid="cta-get-help"
+          >
+            Get Help Now
+            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </section>
+
+      <section className="py-16 bg-background">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-muted-foreground text-sm mb-2">
+            Cambridge Help Desk is a community resource guide. It is <strong>not</strong> an official City of Cambridge or Dorchester County website.
+          </p>
+          <p className="text-muted-foreground/60 text-xs">
+            Information is provided as a convenience and may not always be current. Always verify with official sources.
+          </p>
         </div>
       </section>
     </Shell>
