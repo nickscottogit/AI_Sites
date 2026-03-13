@@ -110,7 +110,15 @@ export const TOPICS: Topic[] = [
         id: "water-bills",
         name: "Water Bills",
         description: "Pay or get help with water and sewer bills",
-        searchTerms: ["water", "sewer", "bill", "payment"],
+        searchTerms: ["water", "sewer", "bill", "payment", "city"],
+        resources: [
+          {
+            name: "Pay Your Cambridge City Bills",
+            description: "Pay water, sewer, and other city bills online",
+            url: "https://www.choosecambridge.com",
+            linkLabel: "Pay Online",
+          },
+        ],
       },
       {
         id: "water-quality",
@@ -289,7 +297,21 @@ export const TOPICS: Topic[] = [
         id: "electric-bills",
         name: "Electric Bills",
         description: "Pay or get help with electric bills",
-        searchTerms: ["electric", "power", "bill", "payment"],
+        searchTerms: ["electric", "power", "bill", "payment", "delmarva", "choptank"],
+        resources: [
+          {
+            name: "Delmarva Power",
+            description: "Electric utility serving the Delmarva Peninsula",
+            url: "https://www.delmarva.com",
+            phone: "1-800-375-7117",
+          },
+          {
+            name: "Choptank Electric Cooperative",
+            description: "Member-owned electric cooperative serving the Eastern Shore",
+            url: "https://www.choptankelectric.com",
+            phone: "1-877-892-0001",
+          },
+        ],
       },
       {
         id: "energy-assistance",
