@@ -177,28 +177,28 @@ export const TOPICS: Topic[] = [
     intro: "Bill assistance, financial help, and payment resources.",
     subcategories: [
       {
-        id: "borrow-money",
-        name: "Borrow Money",
-        description: "Emergency loans and financial assistance",
-        searchTerms: ["loan", "borrow", "emergency", "assistance", "hardship"],
-      },
-      {
         id: "save-money",
         name: "Save Money",
         description: "Programs to reduce bills and save on costs",
         searchTerms: ["save", "discount", "reduce", "relief", "low-income"],
       },
       {
-        id: "track-money",
-        name: "Track Money",
-        description: "Pay bills and manage your accounts",
-        searchTerms: ["bill", "payment", "account", "online", "track"],
-      },
-      {
         id: "make-money",
         name: "Make Money",
         description: "Job programs, training, and income opportunities",
         searchTerms: ["job", "work", "income", "employment", "training"],
+      },
+      {
+        id: "borrow-money",
+        name: "Borrow Money",
+        description: "Emergency loans and financial assistance",
+        searchTerms: ["loan", "borrow", "emergency", "assistance", "hardship"],
+      },
+      {
+        id: "track-money",
+        name: "Track Money / Pay Taxes",
+        description: "Pay bills, manage accounts, and handle taxes",
+        searchTerms: ["bill", "payment", "account", "online", "track", "tax", "taxes"],
       },
     ],
     searchTerms: ["bill", "payment", "assistance", "financial", "income", "money"],
