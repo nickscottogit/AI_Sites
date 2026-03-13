@@ -62,20 +62,6 @@ export const TOPICS: Topic[] = [
         name: "Restaurants",
         description: "Local dining and places to eat in Cambridge",
         searchTerms: ["restaurant", "dining", "eat"],
-        resources: [
-          {
-            name: "Cambridge Dining Guide",
-            description: "Browse restaurants and eateries in Cambridge, MD",
-            url: "https://www.visitdorchester.org/eat-drink",
-            linkLabel: "Browse Restaurants",
-          },
-          {
-            name: "Cambridge Main Street",
-            description: "Downtown restaurants and cafes along Race Street and more",
-            url: "https://cambridgemainstreet.com",
-            linkLabel: "Visit",
-          },
-        ],
       },
       {
         id: "groceries",
