@@ -112,6 +112,13 @@ export const TOPICS: Topic[] = [
         name: "Groceries",
         description: "Affordable grocery options and community resources",
         searchTerms: ["groceries", "affordable", "garden", "market", "store"],
+        resources: [
+          { name: "Aldi", address: "2804 Ocean Gateway, Cambridge, MD 21613" },
+          { name: "Walmart", address: "2775 Dorchester Square, Cambridge, MD 21613", phone: "410-221-0034" },
+          { name: "Food Lion", address: "770 Cambridge Marketplace, Cambridge, MD 21613", phone: "410-228-0714" },
+          { name: "Emily's Produce", address: "Cambridge, MD 21613" },
+          { name: "Simmons Center Market", address: "Cambridge, MD 21613" },
+        ],
       },
       {
         id: "food-benefits",
