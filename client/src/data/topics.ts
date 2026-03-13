@@ -363,9 +363,10 @@ export const TOPICS: Topic[] = [
             phone: "410-749-3595",
           },
           {
-            name: "Tag & Title Services",
-            description: "Local tag and title businesses for vehicle registration",
-            searchTerms: ["tag", "title", "registration"],
+            name: "59 Tags & Title Agency",
+            description: "Local tag and title business for vehicle registration",
+            address: "770 Cambridge Plaza, Cambridge, MD 21613",
+            phone: "443-225-6635",
           },
         ],
       },
