@@ -14,36 +14,36 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 35 30% 96%;
-  --foreground: 215 25% 18%;
+  --background: 0 0% 93%;
+  --foreground: 0 0% 15%;
 
-  --border: 35 20% 86%;
+  --border: 0 0% 82%;
 
-  --card: 0 0% 99%;
-  --card-foreground: 215 25% 18%;
-  --card-border: 35 25% 88%;
+  --card: 0 0% 97%;
+  --card-foreground: 0 0% 15%;
+  --card-border: 0 0% 85%;
 
-  --sidebar: 35 20% 95%;
-  --sidebar-foreground: 215 25% 18%;
-  --sidebar-border: 35 20% 86%;
+  --sidebar: 0 0% 92%;
+  --sidebar-foreground: 0 0% 15%;
+  --sidebar-border: 0 0% 82%;
   --sidebar-primary: 210 60% 42%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 35 20% 90%;
-  --sidebar-accent-foreground: 215 25% 18%;
+  --sidebar-accent: 0 0% 88%;
+  --sidebar-accent-foreground: 0 0% 15%;
   --sidebar-ring: 210 60% 42%;
 
-  --popover: 0 0% 99%;
-  --popover-foreground: 215 25% 18%;
-  --popover-border: 35 20% 86%;
+  --popover: 0 0% 97%;
+  --popover-foreground: 0 0% 15%;
+  --popover-border: 0 0% 82%;
 
   --primary: 210 60% 42%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 35 20% 92%;
-  --secondary-foreground: 215 25% 18%;
+  --secondary: 0 0% 88%;
+  --secondary-foreground: 0 0% 15%;
 
-  --muted: 35 15% 92%;
-  --muted-foreground: 215 20% 50%;
+  --muted: 0 0% 88%;
+  --muted-foreground: 0 0% 45%;
 
   --accent: 210 40% 90%;
   --accent-foreground: 210 60% 30%;
