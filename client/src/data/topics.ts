@@ -35,6 +35,7 @@ export interface Subcategory {
   description: string;
   searchTerms: string[];
   resources?: SubcategoryResource[];
+  subcategories?: Subcategory[];
 }
 
 export interface Topic {
@@ -307,24 +308,26 @@ export const TOPICS: Topic[] = [
         name: "Track Money / Pay Taxes",
         description: "Pay taxes, handle bookkeeping and monitor transactions",
         searchTerms: ["bill", "payment", "account", "online", "track", "tax", "taxes"],
-      },
-      {
-        id: "accountants",
-        name: "Accountants",
-        description: "Tax preparation, accounting, and professional financial services",
-        searchTerms: ["tax", "accounting", "accountant", "cpa", "h&r block", "tax prep"],
-        resources: [
-          { name: "H&R Block", address: "2751 Dorchester Square, Cambridge, MD", phone: "410-228-6565" },
-          { name: "Jackson Hewitt Tax Service", address: "120 Cedar Street, Cambridge, MD", phone: "410-901-9100" },
-          { name: "Mid Shore Tax & Accounting", address: "216 Dorchester Avenue #2, Cambridge, MD", phone: "410-221-0406" },
-          { name: "Robbins Adams & Co", address: "126 Market Square, Cambridge, MD", phone: "410-228-0565" },
-          { name: "Choptank Business Services", address: "208 Maryland Avenue, Cambridge, MD", phone: "410-228-2225" },
-          { name: "Brooks & Company CPA", address: "604 Church Street #1, Cambridge, MD", phone: "410-228-5595" },
-          { name: "Brohawn Sylvia", address: "311 Byrn Street, Cambridge, MD", phone: "410-228-2899" },
-          { name: "Mc Williams Financial Group", address: "301 Sunburst Highway, Cambridge, MD", phone: "410-221-5057" },
-          { name: "Schauber-Van Schaik Ins. Group", address: "108 Sunburst Highway, Cambridge, MD", phone: "410-228-3552" },
-          { name: "Simmons & Dodd, LLP", address: "402 Academy Street, Cambridge, MD", phone: "410-228-2200" },
-          { name: "Mcginnis John W", address: "109 Choptank Terrace, Cambridge, MD", phone: "410-228-0941" },
+        subcategories: [
+          {
+            id: "accountants",
+            name: "Accountants",
+            description: "Tax preparation, accounting, and professional financial services",
+            searchTerms: ["tax", "accounting", "accountant", "cpa", "h&r block", "tax prep"],
+            resources: [
+              { name: "H&R Block", address: "2751 Dorchester Square, Cambridge, MD", phone: "410-228-6565" },
+              { name: "Jackson Hewitt Tax Service", address: "120 Cedar Street, Cambridge, MD", phone: "410-901-9100" },
+              { name: "Mid Shore Tax & Accounting", address: "216 Dorchester Avenue #2, Cambridge, MD", phone: "410-221-0406" },
+              { name: "Robbins Adams & Co", address: "126 Market Square, Cambridge, MD", phone: "410-228-0565" },
+              { name: "Choptank Business Services", address: "208 Maryland Avenue, Cambridge, MD", phone: "410-228-2225" },
+              { name: "Brooks & Company CPA", address: "604 Church Street #1, Cambridge, MD", phone: "410-228-5595" },
+              { name: "Brohawn Sylvia", address: "311 Byrn Street, Cambridge, MD", phone: "410-228-2899" },
+              { name: "Mc Williams Financial Group", address: "301 Sunburst Highway, Cambridge, MD", phone: "410-221-5057" },
+              { name: "Schauber-Van Schaik Ins. Group", address: "108 Sunburst Highway, Cambridge, MD", phone: "410-228-3552" },
+              { name: "Simmons & Dodd, LLP", address: "402 Academy Street, Cambridge, MD", phone: "410-228-2200" },
+              { name: "Mcginnis John W", address: "109 Choptank Terrace, Cambridge, MD", phone: "410-228-0941" },
+            ],
+          },
         ],
       },
       {

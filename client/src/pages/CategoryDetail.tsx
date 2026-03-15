@@ -23,6 +23,9 @@ export default function CategoryDetail() {
   const [activeSubcategory, setActiveSubcategory] = useState<string | null>(
     null
   );
+  const [activeNestedSubcategory, setActiveNestedSubcategory] = useState<string | null>(
+    null
+  );
   const [searchQuery, setSearchQuery] = useState("");
 
   if (!topic) {
@@ -46,6 +49,13 @@ export default function CategoryDetail() {
   const selectedSub = topic.subcategories.find(
     (s) => s.id === activeSubcategory
   );
+  const selectedNestedSub = selectedSub?.subcategories?.find(
+    (s) => s.id === activeNestedSubcategory
+  );
+  
+  // For nested subcategories, get the current display list
+  const displaySubcategories = selectedSub?.subcategories || topic.subcategories;
+  const displayResources = selectedNestedSub?.resources || selectedSub?.resources;
 
   const relatedServices = useMemo(() => {
     if (!services) return [];
@@ -69,7 +79,22 @@ export default function CategoryDetail() {
       );
     }
 
-    if (selectedSub) {
+    if (selectedNestedSub) {
+      return services.filter((s) => {
+        const inTopicCategory = topic.categories.includes(s.category as Category);
+        const matchesSubTerms = selectedNestedSub.searchTerms.some(
+          (term) =>
+            s.name.toLowerCase().includes(term.toLowerCase()) ||
+            (s.tags &&
+              s.tags.some((tag) =>
+                tag.toLowerCase().includes(term.toLowerCase())
+              ))
+        );
+        return inTopicCategory && matchesSubTerms;
+      });
+    }
+
+    if (selectedSub && !selectedSub.subcategories) {
       return services.filter((s) => {
         const inTopicCategory = topic.categories.includes(s.category as Category);
         const matchesSubTerms = selectedSub.searchTerms.some(
@@ -129,22 +154,41 @@ export default function CategoryDetail() {
       </div>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
+        {selectedSub?.subcategories && (
+          <button
+            onClick={() => {
+              setActiveSubcategory(null);
+              setActiveNestedSubcategory(null);
+            }}
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-6 transition-colors"
+            data-testid="button-back-subcategory"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back
+          </button>
+        )}
+
         <div
           className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10"
           data-testid="subcategory-grid"
         >
-          {topic.subcategories.map((sub) => (
+          {displaySubcategories.map((sub) => (
             <button
               key={sub.id}
               onClick={() => {
-                setActiveSubcategory(
-                  activeSubcategory === sub.id ? null : sub.id
-                );
+                if (selectedSub?.subcategories) {
+                  setActiveNestedSubcategory(
+                    activeNestedSubcategory === sub.id ? null : sub.id
+                  );
+                } else {
+                  setActiveSubcategory(
+                    activeSubcategory === sub.id ? null : sub.id
+                  );
+                }
                 setSearchQuery("");
               }}
               data-testid={`button-sub-${sub.id}`}
               className={`text-left p-4 rounded-2xl border-2 transition-all ${
-                activeSubcategory === sub.id
+                (selectedSub?.subcategories ? activeNestedSubcategory : activeSubcategory) === sub.id
                   ? `${topic.borderColor} bg-card shadow-sm`
                   : "border-border bg-card hover:border-muted-foreground/20"
               }`}
@@ -159,12 +203,12 @@ export default function CategoryDetail() {
           ))}
         </div>
 
-        {selectedSub?.resources && selectedSub.resources.length > 0 && (
+        {displayResources && displayResources.length > 0 && (
           <div className="mb-10 space-y-3" data-testid="resource-list">
             <h2 className="font-display text-lg font-bold text-foreground mb-3">
-              {selectedSub.name} — Quick Links
+              {selectedNestedSub?.name || selectedSub?.name} — Quick Links
             </h2>
-            {selectedSub.resources.map((res, idx) => (
+            {displayResources.map((res, idx) => (
               <div
                 key={idx}
                 className="bg-card border border-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3"
