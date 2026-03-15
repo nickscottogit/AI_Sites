@@ -242,8 +242,26 @@ export const TOPICS: Topic[] = [
         description: "Home repair programs and building permits",
         searchTerms: ["repair", "building", "permit", "construction", "renovation"],
       },
+      {
+        id: "buy",
+        name: "Buy",
+        description: "Home buying programs, mortgages, and first-time buyer resources",
+        searchTerms: ["buy", "purchase", "mortgage", "home loan", "first-time buyer"],
+      },
+      {
+        id: "sell",
+        name: "Sell",
+        description: "Home selling resources and information",
+        searchTerms: ["sell", "seller", "listing", "real estate", "property"],
+      },
+      {
+        id: "rent",
+        name: "Rent",
+        description: "Renting resources and tenant information",
+        searchTerms: ["rent", "tenant", "lease", "landlord", "apartment"],
+      },
     ],
-    searchTerms: ["housing", "shelter", "rent", "home"],
+    searchTerms: ["housing", "shelter", "rent", "home", "buy", "sell"],
     categories: ["permits-forms"] as Category[],
   },
   {
