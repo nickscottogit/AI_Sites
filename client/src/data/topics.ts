@@ -633,6 +633,15 @@ export const TOPICS: Topic[] = [
         name: "Nails",
         description: "Nail salons and manicure services",
         searchTerms: ["nail", "manicure", "pedicure", "salon"],
+        resources: [
+          { name: "Fingerprints Nail Salon", address: "1721 Race St # 4, Cambridge, MD", phone: "" },
+          { name: "First Impression", address: "514 Race St, Cambridge, MD", phone: "" },
+          { name: "N & T Nails & Spa", address: "309 Sunburst Hwy #23, Cambridge, MD", phone: "" },
+          { name: "Nail Design", address: "708 Cambridge Plaza, Cambridge, MD", phone: "" },
+          { name: "Orchid Nails in Cambridge", address: "614 Sunburst Hwy, Cambridge, MD", phone: "" },
+          { name: "Thyda's Nails & BrowFrame101", address: "12 Washington St #3, Cambridge, MD", phone: "" },
+          { name: "Victoria Nails & Spa", address: "2757 Dorchester Square, Cambridge, MD", phone: "" },
+        ],
       },
       {
         id: "skin",
