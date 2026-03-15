@@ -563,6 +563,18 @@ export const TOPICS: Topic[] = [
         ],
       },
       {
+        id: "mechanics",
+        name: "Mechanics",
+        description: "Auto repair shops and mechanics in Cambridge",
+        searchTerms: ["mechanic", "repair", "auto", "service", "maintenance"],
+      },
+      {
+        id: "parts",
+        name: "Parts",
+        description: "Auto parts stores and suppliers",
+        searchTerms: ["parts", "auto parts", "accessories", "tires", "batteries"],
+      },
+      {
         id: "senior-rides",
         name: "Senior Rides",
         description: "Transportation for seniors and people with disabilities",
