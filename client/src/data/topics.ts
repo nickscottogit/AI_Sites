@@ -619,6 +619,13 @@ export const TOPICS: Topic[] = [
         name: "Nutrition",
         description: "Nutritionists, dietitians, and healthy eating resources",
         searchTerms: ["nutrition", "diet", "dietitian", "healthy eating"],
+        resources: [
+          { name: "Chesapeake Nutrition Company - Registered Dietitian Nutritionist in Maryland", address: "Cambridge, MD", phone: "240-448-6181" },
+          { name: "Good Day Wellness Care, Jenifer Kersmanc, Nutritionist", address: "Cambridge, MD", phone: "443-918-7188" },
+          { name: "Ingrid M. Ramos, MHA", address: "114 Riverside Dr, Cambridge, MD", phone: "410-228-4163" },
+          { name: "Lynne Harris, RD - Dietitian Nutritionist", address: "4720 Wrights Mill Road, Cambridge, MD", phone: "617-982-3658" },
+          { name: "Maryland Healthy Weighs", address: "124 Market Square, Cambridge, MD", phone: "443-205-4421" },
+        ],
       },
     ],
     searchTerms: ["health", "doctor", "dentist", "fitness", "nutrition", "medical"],
