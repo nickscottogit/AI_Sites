@@ -222,6 +222,23 @@ export const TOPICS: Topic[] = [
         name: "Water Quality",
         description: "Report water quality concerns or outages",
         searchTerms: ["quality", "outage", "report", "contamination"],
+        resources: [
+          {
+            name: "Cambridge City Water Reports",
+            description: "Download Cambridge's yearly water quality reports",
+            url: "https://www.choosecambridge.com/Archive.aspx?AMID=37",
+          },
+          {
+            name: "Dorchester County Water Quality Reports",
+            description: "Find official water quality reports for all Dorchester County water systems",
+            url: "https://mde.maryland.gov/programs/water/water_supply/consumerconfidencereports/pages/dorchester.aspx",
+          },
+          {
+            name: "Maryland Drinking Water Health Guide",
+            description: "State resources for drinking water safety and health information",
+            url: "https://health.maryland.gov/phpa/OEHFP/CHS/pages/drinkingwater.aspx",
+          },
+        ],
       },
       {
         id: "water-assistance",
