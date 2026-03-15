@@ -648,6 +648,18 @@ export const TOPICS: Topic[] = [
         name: "Skin",
         description: "Skincare, facials, and dermatology services",
         searchTerms: ["skin", "facial", "dermatology", "skincare", "spa"],
+        resources: [
+          { name: "Anne Arundel Dermatology - Easton", address: "4 Caulk Ln STE B, Easton, MD", phone: "240-221-5142" },
+          { name: "Easton Dermatology Associates", address: "403 Marvel Ct, Easton, MD", phone: "410-819-8867" },
+          { name: "Face the Day Skincare Studio", address: "Cambridge, MD", phone: "410-330-5407" },
+          { name: "Good Vibrations MedSpa", address: "450 Race St, Cambridge, MD", phone: "443-695-9649" },
+          { name: "King Dajour Body Spa", address: "216 Dorchester Ave Suite 1, Cambridge, MD", phone: "410-330-0422" },
+          { name: "Mr. Edgar Peithman", address: "Medical Arts Building, 100 Bramble St, Cambridge, MD", phone: "410-228-8106" },
+          { name: "Skin by Denise at Easton Advanced Aesthetics", address: "123 N Washington St, Cambridge, MD", phone: "443-647-8734" },
+          { name: "Skin Therapeutics", address: "127 N W St, Cambridge, MD", phone: "410-715-1707" },
+          { name: "Shore Dermatology", address: "Medical Arts Building, 100 Bramble St # 1, Cambridge, MD", phone: "410-228-8106" },
+          { name: "The Skin Route LLC", address: "Cambridge, MD", phone: "310-497-2197" },
+        ],
       },
       {
         id: "fashion-clothes",
