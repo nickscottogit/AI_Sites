@@ -225,24 +225,6 @@ export const TOPICS: Topic[] = [
     intro: "Housing help, emergency housing, and home repair resources.",
     subcategories: [
       {
-        id: "emergency-shelter",
-        name: "Emergency Housing",
-        description: "Immediate housing and emergency options",
-        searchTerms: ["emergency", "shelter", "homeless", "crisis"],
-      },
-      {
-        id: "rental-help",
-        name: "Rental Help",
-        description: "Rent assistance and affordable housing",
-        searchTerms: ["rent", "housing", "affordable", "landlord"],
-      },
-      {
-        id: "home-repair",
-        name: "Home Repair",
-        description: "Home repair programs and building permits",
-        searchTerms: ["repair", "building", "permit", "construction", "renovation"],
-      },
-      {
         id: "buy",
         name: "Buy",
         description: "Home buying programs, mortgages, and first-time buyer resources",
@@ -259,6 +241,24 @@ export const TOPICS: Topic[] = [
         name: "Rent",
         description: "Renting resources and tenant information",
         searchTerms: ["rent", "tenant", "lease", "landlord", "apartment"],
+      },
+      {
+        id: "emergency-shelter",
+        name: "Emergency Housing",
+        description: "Immediate housing and emergency options",
+        searchTerms: ["emergency", "shelter", "homeless", "crisis"],
+      },
+      {
+        id: "rental-help",
+        name: "Rental Help",
+        description: "Rent assistance and affordable housing",
+        searchTerms: ["rent", "housing", "affordable", "landlord"],
+      },
+      {
+        id: "home-repair",
+        name: "Home Repair",
+        description: "Home repair programs and building permits",
+        searchTerms: ["repair", "building", "permit", "construction", "renovation"],
       },
     ],
     searchTerms: ["housing", "shelter", "rent", "home", "buy", "sell"],
