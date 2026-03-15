@@ -606,6 +606,13 @@ export const TOPICS: Topic[] = [
         name: "Fitness",
         description: "Gyms, recreation centers, and fitness programs",
         searchTerms: ["gym", "fitness", "exercise", "recreation", "workout"],
+        resources: [
+          { name: "Five Fold Fitness", address: "Cambridge, MD", phone: "410-989-2025" },
+          { name: "Foundation Fitness of Cambridge", address: "Cambridge, MD", phone: "410-901-3013" },
+          { name: "Heirloom Athletics", address: "Cambridge, MD", phone: "410-463-1619" },
+          { name: "Pauline F. & W. David Robbins Family YMCA", address: "201 Talbot Ave, Cambridge, MD", phone: "410-221-0505" },
+          { name: "Powerhouse Gym", address: "Cambridge, MD", phone: "410-901-3013" },
+        ],
       },
       {
         id: "nutrition",
