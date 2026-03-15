@@ -307,6 +307,12 @@ export const TOPICS: Topic[] = [
         name: "Track Money / Pay Taxes",
         description: "Pay taxes, handle bookkeeping and monitor transactions",
         searchTerms: ["bill", "payment", "account", "online", "track", "tax", "taxes"],
+      },
+      {
+        id: "accountants",
+        name: "Accountants",
+        description: "Tax preparation, accounting, and professional financial services",
+        searchTerms: ["tax", "accounting", "accountant", "cpa", "h&r block", "tax prep"],
         resources: [
           { name: "H&R Block", address: "2751 Dorchester Square, Cambridge, MD", phone: "410-228-6565" },
           { name: "Jackson Hewitt Tax Service", address: "120 Cedar Street, Cambridge, MD", phone: "410-901-9100" },
