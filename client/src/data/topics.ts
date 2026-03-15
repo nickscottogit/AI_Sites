@@ -105,6 +105,7 @@ export const TOPICS: Topic[] = [
           { name: "Pizza Hut", address: "602 A Sunburst Hwy, Cambridge, MD", phone: "" },
           { name: "Thaitalian Infusion Cuisine", address: "530 Poplar St, Cambridge, MD", phone: "" },
           { name: "Denny's", address: "781 Sunburst Hwy, Cambridge, MD", phone: "" },
+          { name: "Jersey Mike's Subs", address: "2711 Ocean Gateway, Cambridge, MD", phone: "410-221-1300" },
         ],
       },
       {
