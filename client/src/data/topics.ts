@@ -567,12 +567,28 @@ export const TOPICS: Topic[] = [
         name: "Mechanics",
         description: "Auto repair shops and mechanics in Cambridge",
         searchTerms: ["mechanic", "repair", "auto", "service", "maintenance"],
+        resources: [
+          { name: "Bob North Services Station", address: "206 Cedar St, Cambridge, MD", phone: "410-228-1688" },
+          { name: "Cambridge Auto Body", address: "2829 Gypsy Hill Rd, Cambridge, MD", phone: "410-228-3764" },
+          { name: "Elliotts Automotive Center", address: "713 Leonard Ln, Cambridge, MD", phone: "410-228-1577" },
+        ],
       },
       {
         id: "parts",
         name: "Parts",
         description: "Auto parts stores and suppliers",
         searchTerms: ["parts", "auto parts", "accessories", "tires", "batteries"],
+        resources: [
+          { name: "Advance Auto Parts", address: "2735 Dorchester Square, Cambridge, MD", phone: "410-228-8060" },
+          { name: "AutoZone Auto Parts", address: "600 Sunburst Hwy, Cambridge, MD", phone: "443-515-6014" },
+          { name: "Bay Area Point S Tire and Auto Service", address: "401 Sunburst Hwy, Cambridge, MD", phone: "410-415-1833" },
+          { name: "Cambridge Auto Recyclers", address: "2057 Church Creek Rd, Cambridge, MD", phone: "410-228-4034" },
+          { name: "Heckler Motor Parts", address: "10 E Cedar St # 1, Cambridge, MD", phone: "410-228-4373" },
+          { name: "Mr. Tire Auto Service Centers", address: "2837 Gypsy Hill Rd, Cambridge, MD", phone: "410-901-9412" },
+          { name: "NAPA Auto Parts", address: "10 Cedar St, Cambridge, MD", phone: "410-228-4374" },
+          { name: "Parts Wholesale Inc", address: "500 Roslyn Ave, Cambridge, MD", phone: "410-228-7800" },
+          { name: "Threesome auto salvage", address: "5137 Cordtown Rd, Cambridge, MD", phone: "410-228-0907" },
+        ],
       },
       {
         id: "senior-rides",
