@@ -670,7 +670,6 @@ export const TOPICS: Topic[] = [
           { name: "Bay Country Shop", address: "2709 Ocean Gateway, Cambridge, MD", phone: "410-221-0700" },
           { name: "Black Swan Emporium", address: "452 Race St, Cambridge, MD", phone: "410-924-7064" },
           { name: "Butterfly Boutique", address: "510 Poplar St, Cambridge, MD", phone: "443-477-5413" },
-          { name: "Cambridge Marketplace", address: "Cambridge Plaza, Cambridge, MD", phone: "" },
           { name: "Charmed by Chloe Permanent Jewelry", address: "2709 Ocean Gateway, Cambridge, MD", phone: "410-310-5504" },
           { name: "Goodwill Retail Store and Donation Center", address: "732 Cambridge Marketplace Blvd, Cambridge, MD", phone: "443-225-5471" },
           { name: "Hibbett", address: "2747 Dorchester Square, Cambridge, MD", phone: "410-221-5099" },
