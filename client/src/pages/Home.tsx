@@ -142,7 +142,7 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
   }, [mouse]);
 
   useEffect(() => {
-    const gravity = 0.8;
+    const gravity = 1.8;
 
     const tick = () => {
       if (phase.current === "flying") {
