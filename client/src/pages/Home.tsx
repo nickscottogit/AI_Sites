@@ -1,3 +1,4 @@
+import { useRef, useEffect, useCallback, useState } from "react";
 import { Link } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 
@@ -82,24 +83,99 @@ function BoatWaves() {
   );
 }
 
-function FloatingText({ text, className = "", baseDelay = 0 }: { text: string; className?: string; baseDelay?: number }) {
+function useMousePosition(containerRef: React.RefObject<HTMLElement | null>) {
+  const [mouse, setMouse] = useState({ x: -1000, y: -1000 });
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const handleMove = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect();
+      setMouse({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    };
+    const handleLeave = () => setMouse({ x: -1000, y: -1000 });
+    el.addEventListener("mousemove", handleMove);
+    el.addEventListener("mouseleave", handleLeave);
+    return () => {
+      el.removeEventListener("mousemove", handleMove);
+      el.removeEventListener("mouseleave", handleLeave);
+    };
+  }, [containerRef]);
+  return mouse;
+}
+
+function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass = "" }: {
+  word: string; mouse: { x: number; y: number }; baseDelay: number; index: number; total: number; className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const parent = el.closest("section")?.getBoundingClientRect();
+    if (!parent) return;
+    const elCenterX = rect.left - parent.left + rect.width / 2;
+    const elCenterY = rect.top - parent.top + rect.height / 2;
+    const dx = elCenterX - mouse.x;
+    const dy = elCenterY - mouse.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const radius = 120;
+    if (dist < radius && dist > 0) {
+      const force = (1 - dist / radius) * 18;
+      setOffset({ x: (dx / dist) * force, y: (dy / dist) * force });
+    } else {
+      setOffset((prev) => ({
+        x: prev.x * 0.9,
+        y: prev.y * 0.9,
+      }));
+    }
+  }, [mouse]);
+
+  return (
+    <span
+      ref={ref}
+      className={`inline-block transition-transform duration-150 ease-out ${extraClass}`}
+      style={{
+        animation: `letter-bob 4s ease-in-out infinite`,
+        animationDelay: `${baseDelay + (index / total) * 1.5}s`,
+        transform: `translate(${offset.x}px, ${offset.y}px)`,
+      }}
+    >
+      {word}
+    </span>
+  );
+}
+
+function FloatingText({ text, className = "", baseDelay = 0, mouse }: {
+  text: string; className?: string; baseDelay?: number; mouse: { x: number; y: number };
+}) {
   const words = text.split(" ");
-  const totalWords = words.length;
   return (
     <span className={`inline-flex flex-wrap justify-center gap-x-[0.3em] ${className}`}>
       {words.map((word, i) => (
-        <span
-          key={i}
-          className="inline-block"
-          style={{
-            animation: `letter-bob 4s ease-in-out infinite`,
-            animationDelay: `${baseDelay + (i / totalWords) * 1.5}s`,
-          }}
-        >
-          {word}
-        </span>
+        <RepelWord key={i} word={word} mouse={mouse} baseDelay={baseDelay} index={i} total={words.length} />
       ))}
     </span>
+  );
+}
+
+function Windmill({ side }: { side: "left" | "right" }) {
+  return (
+    <div className={`absolute top-1/2 -translate-y-1/2 z-10 pointer-events-none hidden lg:block ${side === "left" ? "left-8" : "right-8"}`}>
+      <svg width="60" height="160" viewBox="0 0 60 160" className="drop-shadow-lg">
+        <line x1="30" y1="80" x2="30" y2="158" stroke="rgba(255,255,255,0.4)" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="30" cy="80" r="4" fill="rgba(255,255,255,0.6)" />
+        <g className="origin-center animate-spin-slow" style={{ transformOrigin: "30px 80px" }}>
+          <line x1="30" y1="80" x2="30" y2="25" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="30,25 24,30 30,80" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
+          <line x1="30" y1="80" x2="77" y2="107" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="77,107 72,100 30,80" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
+          <line x1="30" y1="80" x2="-17" y2="107" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="-17,107 -12,100 30,80" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
+        </g>
+      </svg>
+    </div>
   );
 }
 
@@ -130,6 +206,9 @@ function WaterOverlay() {
 }
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
+  const mouse = useMousePosition(heroRef);
+
   const quickLinks = [
     { icon: Droplets, label: "Pay Your Water Bill", href: "/services/water", color: "text-blue-500" },
     { icon: Construction, label: "Home Repair Help", href: "/services/home-repair", color: "text-amber-600" },
@@ -143,7 +222,7 @@ export default function Home() {
 
   return (
     <Shell>
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={lighthouseImg}
@@ -155,6 +234,9 @@ export default function Home() {
 
         <WaterOverlay />
 
+        <Windmill side="left" />
+        <Windmill side="right" />
+
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20">
           <div
             className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md text-white/90 text-sm rounded-full border border-white/20 mb-8 animate-fade-in-down"
@@ -165,30 +247,29 @@ export default function Home() {
           </div>
 
           <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight" data-testid="hero-heading">
-            <FloatingText text="Your Neighbor on" baseDelay={0} />
+            <FloatingText text="Your Neighbor on" baseDelay={0} mouse={mouse} />
             <span className="flex flex-wrap justify-center gap-x-[0.3em]">
               {["the", "Choptank"].map((word, i) => (
-                <span
+                <RepelWord
                   key={i}
-                  className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-blue-400"
-                  style={{
-                    animation: `letter-bob 4s ease-in-out infinite`,
-                    animationDelay: `${0.3 + (i / 2) * 1.5}s`,
-                  }}
-                >
-                  {word}
-                </span>
+                  word={word}
+                  mouse={mouse}
+                  baseDelay={0.3}
+                  index={i}
+                  total={2}
+                  className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-blue-400"
+                />
               ))}
             </span>
           </h1>
 
           <p className="font-display text-xl md:text-2xl text-white font-semibold mb-3">
-            <FloatingText text="Access your city, all in one place" baseDelay={0.5} />
+            <FloatingText text="Access your city, all in one place" baseDelay={0.5} mouse={mouse} />
           </p>
           <p className="text-base md:text-lg text-white/75 leading-relaxed max-w-2xl mx-auto mb-10">
-            <FloatingText text="Whether you need to pay a bill, find out what's happening," baseDelay={0.2} />
+            <FloatingText text="Whether you need to pay a bill, find out what's happening," baseDelay={0.2} mouse={mouse} />
             <br className="hidden sm:block" />
-            <FloatingText text="or connect with local support, we're here to help." baseDelay={0.6} />
+            <FloatingText text="or connect with local support, we're here to help." baseDelay={0.6} mouse={mouse} />
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

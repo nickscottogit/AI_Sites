@@ -189,6 +189,7 @@ export default {
         "wave-swell-1": "wave-swell-1 14s ease-in-out infinite",
         "wave-swell-2": "wave-swell-2 10s ease-in-out infinite",
         "wave-swell-3": "wave-swell-3 12s ease-in-out infinite",
+        "spin-slow": "spin 12s linear infinite",
       },
     },
   },
