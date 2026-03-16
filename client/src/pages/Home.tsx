@@ -107,12 +107,13 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
   word: string; mouse: { x: number; y: number }; baseDelay: number; index: number; total: number; className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const yPos = useRef(0);
-  const yVel = useRef(0);
-  const rotation = useRef(0);
+  const pos = useRef({ x: 0, y: 0 });
+  const vel = useRef({ x: 0, y: 0 });
+  const rot = useRef(0);
   const rotVel = useRef(0);
   const animFrame = useRef<number>(0);
-  const [style, setStyle] = useState({ y: 0, rot: 0 });
+  const [style, setStyle] = useState({ x: 0, y: 0, rot: 0, phase: "idle" as "idle" | "flying" | "returning" });
+  const phase = useRef<"idle" | "flying" | "returning">("idle");
   const triggered = useRef(false);
 
   useEffect(() => {
@@ -123,45 +124,46 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
     const parent = el.closest("section")?.getBoundingClientRect();
     if (!parent) return;
 
-    const elCenterX = rect.left - parent.left + rect.width / 2;
-    const elCenterY = rect.top - parent.top + rect.height / 2 - yPos.current;
+    const elCenterX = rect.left - parent.left + rect.width / 2 - pos.current.x;
+    const elCenterY = rect.top - parent.top + rect.height / 2 - pos.current.y;
     const dx = elCenterX - mouse.x;
     const dy = elCenterY - mouse.y;
     const dist = Math.sqrt(dx * dx + dy * dy);
     const radius = 180;
 
-    if (dist < radius && dist > 0 && !triggered.current) {
+    if (dist < radius && dist > 0 && !triggered.current && phase.current === "idle") {
       triggered.current = true;
+      phase.current = "flying";
       const proximity = 1 - dist / radius;
-      const launchForce = -(30 + proximity * 50 + Math.random() * 25);
-      yVel.current = launchForce;
-      rotVel.current = (Math.random() - 0.5) * 20;
-
-      setTimeout(() => { triggered.current = false; }, 600);
+      vel.current.y = -(40 + proximity * 60 + Math.random() * 30);
+      vel.current.x = (Math.random() - 0.5) * 60;
+      rotVel.current = (Math.random() - 0.5) * 25;
     }
   }, [mouse]);
 
   useEffect(() => {
-    const gravity = 1.2;
-    const groundSpring = 0.15;
-    const damping = 0.88;
+    const gravity = 0.8;
 
     const tick = () => {
-      yVel.current += gravity;
-      yVel.current -= yPos.current * groundSpring;
-      yVel.current *= damping;
-      yPos.current += yVel.current;
+      if (phase.current === "flying") {
+        vel.current.y += gravity;
+        vel.current.x *= 0.99;
+        pos.current.x += vel.current.x;
+        pos.current.y += vel.current.y;
+        rotVel.current *= 0.97;
+        rot.current += rotVel.current;
 
-      rotVel.current *= 0.92;
-      rotation.current += rotVel.current;
-      rotation.current *= 0.95;
-
-      if (Math.abs(yPos.current) > 0.3 || Math.abs(yVel.current) > 0.3 || Math.abs(rotation.current) > 0.3) {
-        setStyle({ y: yPos.current, rot: rotation.current });
-      } else if (yPos.current !== 0) {
-        yPos.current = 0;
-        rotation.current = 0;
-        setStyle({ y: 0, rot: 0 });
+        if (pos.current.y >= 0 && vel.current.y > 0) {
+          pos.current = { x: 0, y: 0 };
+          vel.current = { x: 0, y: 0 };
+          rot.current = 0;
+          rotVel.current = 0;
+          phase.current = "idle";
+          triggered.current = false;
+          setStyle({ x: 0, y: 0, rot: 0, phase: "idle" });
+        } else {
+          setStyle({ x: pos.current.x, y: pos.current.y, rot: rot.current, phase: "flying" });
+        }
       }
 
       animFrame.current = requestAnimationFrame(tick);
@@ -176,8 +178,9 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
       ref={ref}
       className="inline-block"
       style={{
-        transform: `translateY(${style.y}px) rotate(${style.rot}deg)`,
+        transform: `translate(${style.x}px, ${style.y}px) rotate(${style.rot}deg)`,
         willChange: "transform",
+        opacity: style.phase === "flying" ? 0.85 : 1,
       }}
     >
       <span
