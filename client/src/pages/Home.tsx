@@ -107,37 +107,69 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
   word: string; mouse: { x: number; y: number }; baseDelay: number; index: number; total: number; className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const pos = useRef({ x: 0, y: 0 });
+  const vel = useRef({ x: 0, y: 0 });
+  const animFrame = useRef<number>(0);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const lastMouse = useRef({ x: -1000, y: -1000 });
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
     const rect = el.getBoundingClientRect();
     const parent = el.closest("section")?.getBoundingClientRect();
     if (!parent) return;
-    const elCenterX = rect.left - parent.left + rect.width / 2;
-    const elCenterY = rect.top - parent.top + rect.height / 2;
+
+    const elCenterX = rect.left - parent.left + rect.width / 2 - pos.current.x;
+    const elCenterY = rect.top - parent.top + rect.height / 2 - pos.current.y;
     const dx = elCenterX - mouse.x;
     const dy = elCenterY - mouse.y;
     const dist = Math.sqrt(dx * dx + dy * dy);
-    const radius = 250;
+    const radius = 200;
+
     if (dist < radius && dist > 0) {
-      const force = (1 - dist / radius) * 80;
-      setOffset({ x: (dx / dist) * force, y: (dy / dist) * force });
-    } else {
-      setOffset((prev) => ({
-        x: prev.x * 0.85,
-        y: prev.y * 0.85,
-      }));
+      const strength = Math.pow(1 - dist / radius, 2) * 45;
+      vel.current.x += (dx / dist) * strength;
+      vel.current.y += (dy / dist) * strength;
     }
+
+    lastMouse.current = { ...mouse };
   }, [mouse]);
+
+  useEffect(() => {
+    const spring = 0.08;
+    const damping = 0.82;
+
+    const tick = () => {
+      vel.current.x -= pos.current.x * spring;
+      vel.current.y -= pos.current.y * spring;
+
+      vel.current.x *= damping;
+      vel.current.y *= damping;
+
+      pos.current.x += vel.current.x;
+      pos.current.y += vel.current.y;
+
+      if (Math.abs(pos.current.x) > 0.1 || Math.abs(pos.current.y) > 0.1 ||
+          Math.abs(vel.current.x) > 0.1 || Math.abs(vel.current.y) > 0.1) {
+        setOffset({ x: pos.current.x, y: pos.current.y });
+      }
+
+      animFrame.current = requestAnimationFrame(tick);
+    };
+
+    animFrame.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animFrame.current);
+  }, []);
 
   return (
     <span
       ref={ref}
-      className="inline-block transition-transform duration-200 ease-out"
+      className="inline-block"
       style={{
         transform: `translate(${offset.x}px, ${offset.y}px)`,
+        willChange: "transform",
       }}
     >
       <span
