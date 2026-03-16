@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Landmark, Mail, MapPin, Bug, Trophy } from "lucide-react";
+import { Landmark, Mail, MapPin, Bug, Trophy, Tag } from "lucide-react";
 
 export function Footer() {
   return (
@@ -38,6 +38,12 @@ export function Footer() {
               <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link></li>
               <li><Link href="/services" className="text-sm text-muted-foreground hover:text-primary transition-colors">Browse Services</Link></li>
               <li><Link href="/calendar" className="text-sm text-muted-foreground hover:text-primary transition-colors">Events Calendar</Link></li>
+              <li>
+                <Link href="/deals" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-deals">
+                  <Tag className="w-3.5 h-3.5" />
+                  Deals & Alerts
+                </Link>
+              </li>
               <li><Link href="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">Get Help Form</Link></li>
               <li><Link href="/status" className="text-sm text-muted-foreground hover:text-primary transition-colors">Check Status</Link></li>
               <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact Us</Link></li>

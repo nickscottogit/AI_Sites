@@ -30,6 +30,7 @@ A resident-first web app for Cambridge, Maryland that helps residents find the r
 | `/submit-business` | Public business submission form |
 | `/my-saved` | Pinned/saved items (localStorage) |
 | `/survey` | Community survey (4-step) |
+| `/deals` | Deal/promotion alert subscription service |
 | `/report-bug` | Bug report form (gamified) |
 | `/bug-leaderboard` | Bug hunters leaderboard |
 | `/admin` | Admin login |
@@ -72,6 +73,7 @@ client/src/
 │   ├── SubmitBusiness.tsx    # Business submission form
 │   ├── MySaved.tsx           # Pinned items page
 │   ├── Survey.tsx            # Community survey
+│   ├── Deals.tsx             # Deal alert subscriptions
 │   ├── ReportBug.tsx         # Bug report form
 │   ├── BugLeaderboard.tsx    # Bug leaderboard
 │   └── admin/
@@ -110,6 +112,10 @@ shared/
 - `GET /api/business-submissions/approved` — List approved submissions
 - `POST /api/survey` — Submit survey response
 - `GET /api/survey/results` — Get survey aggregate results
+- `POST /api/deals/subscribe` — Subscribe to deal alerts (prevents duplicates)
+- `POST /api/deals/lookup` — Look up subscription by email or phone
+- `GET /api/deals/manage/:token` — Get subscription by management token
+- `PATCH /api/deals/manage/:token` — Update subscription (categories, active status)
 - `POST /api/bugs` — Submit a bug report
 - `GET /api/bugs/leaderboard` — Bug hunters leaderboard
 - `GET /api/admin/me` — Check if current session is admin
@@ -133,6 +139,7 @@ shared/
 - `bug_reports` — Bug reports with severity and points
 - `events` — Community events (seeded with Cambridge events)
 - `event_reminders` — Event reminder signups (email/text)
+- `deal_subscribers` — Deal alert subscriptions (name, email/phone, categories[], active, lookupToken)
 
 ## Environment Variables
 

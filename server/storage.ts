@@ -7,6 +7,7 @@ import {
   bugReports,
   events,
   eventReminders,
+  dealSubscribers,
   type Request,
   type InsertRequest,
   type UpdateRequest,
@@ -22,6 +23,9 @@ import {
   type InsertEvent,
   type EventReminder,
   type InsertEventReminder,
+  type DealSubscriber,
+  type InsertDealSubscriber,
+  type UpdateDealSubscriber,
 } from "@shared/schema";
 import { eq, ilike, or, and, gte, lte } from "drizzle-orm";
 
@@ -56,6 +60,12 @@ export interface IStorage {
   createEvent(event: InsertEvent): Promise<Event>;
   // Event Reminders
   createEventReminder(reminder: InsertEventReminder): Promise<EventReminder>;
+  // Deal Subscribers
+  createDealSubscriber(sub: InsertDealSubscriber & { lookupToken: string }): Promise<DealSubscriber>;
+  getDealSubscriberByToken(token: string): Promise<DealSubscriber | undefined>;
+  getDealSubscriberByEmail(email: string): Promise<DealSubscriber | undefined>;
+  getDealSubscriberByPhone(phone: string): Promise<DealSubscriber | undefined>;
+  updateDealSubscriber(id: number, updates: UpdateDealSubscriber): Promise<DealSubscriber>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -275,6 +285,44 @@ export class DatabaseStorage implements IStorage {
   async createEventReminder(reminder: InsertEventReminder): Promise<EventReminder> {
     const [created] = await db.insert(eventReminders).values(reminder).returning();
     return created;
+  }
+
+  async createDealSubscriber(sub: InsertDealSubscriber & { lookupToken: string }): Promise<DealSubscriber> {
+    const [created] = await db.insert(dealSubscribers).values({
+      name: sub.name,
+      email: sub.email || null,
+      phone: sub.phone || null,
+      preferredContact: sub.preferredContact,
+      categories: sub.categories,
+      lookupToken: sub.lookupToken,
+    }).returning();
+    return created;
+  }
+
+  async getDealSubscriberByToken(token: string): Promise<DealSubscriber | undefined> {
+    const [sub] = await db.select().from(dealSubscribers).where(eq(dealSubscribers.lookupToken, token));
+    return sub;
+  }
+
+  async getDealSubscriberByEmail(email: string): Promise<DealSubscriber | undefined> {
+    const [sub] = await db.select().from(dealSubscribers).where(eq(dealSubscribers.email, email));
+    return sub;
+  }
+
+  async getDealSubscriberByPhone(phone: string): Promise<DealSubscriber | undefined> {
+    const [sub] = await db.select().from(dealSubscribers).where(eq(dealSubscribers.phone, phone));
+    return sub;
+  }
+
+  async updateDealSubscriber(id: number, updates: UpdateDealSubscriber): Promise<DealSubscriber> {
+    const updateValues: Record<string, unknown> = {};
+    if (updates.categories !== undefined) updateValues.categories = updates.categories;
+    if (updates.active !== undefined) updateValues.active = updates.active;
+    if (updates.preferredContact !== undefined) updateValues.preferredContact = updates.preferredContact;
+    if (updates.email !== undefined) updateValues.email = updates.email || null;
+    if (updates.phone !== undefined) updateValues.phone = updates.phone || null;
+    const [updated] = await db.update(dealSubscribers).set(updateValues).where(eq(dealSubscribers.id, id)).returning();
+    return updated;
   }
 }
 

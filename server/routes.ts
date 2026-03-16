@@ -11,9 +11,12 @@ import {
   insertBugReportSchema,
   insertEventSchema,
   insertEventReminderSchema,
+  insertDealSubscriberSchema,
+  updateDealSubscriberSchema,
   type InsertService,
   type InsertEvent,
 } from "@shared/schema";
+import crypto from "crypto";
 import { z } from "zod";
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "cambridge2024";
@@ -713,6 +716,81 @@ export async function registerRoutes(
       const parsed = insertBugReportSchema.parse(req.body);
       const created = await storage.createBugReport(parsed);
       res.status(201).json(created);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // === DEAL SUBSCRIPTIONS ===
+
+  app.post("/api/deals/subscribe", async (req, res) => {
+    try {
+      const parsed = insertDealSubscriberSchema.parse(req.body);
+      if (parsed.email) {
+        const existing = await storage.getDealSubscriberByEmail(parsed.email);
+        if (existing) {
+          return res.status(409).json({ message: "A subscription already exists for that email. Use 'Manage Existing Subscription' to update your preferences." });
+        }
+      }
+      const lookupToken = crypto.randomBytes(16).toString("hex");
+      const created = await storage.createDealSubscriber({ ...parsed, lookupToken });
+      res.status(201).json({ subscriber: created, token: created.lookupToken });
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/deals/lookup", async (req, res) => {
+    try {
+      const { email, phone } = req.body as { email?: string; phone?: string };
+      if (!email && !phone) {
+        return res.status(400).json({ message: "Email or phone is required" });
+      }
+      let sub;
+      if (email) {
+        sub = await storage.getDealSubscriberByEmail(email);
+      } else if (phone) {
+        sub = await storage.getDealSubscriberByPhone(phone);
+      }
+      if (!sub) {
+        return res.status(404).json({ message: "No subscription found. Try subscribing instead!" });
+      }
+      res.json(sub);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.get("/api/deals/manage/:token", async (req, res) => {
+    try {
+      const sub = await storage.getDealSubscriberByToken(req.params.token);
+      if (!sub) {
+        return res.status(404).json({ message: "Subscription not found" });
+      }
+      res.json(sub);
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.patch("/api/deals/manage/:token", async (req, res) => {
+    try {
+      const sub = await storage.getDealSubscriberByToken(req.params.token);
+      if (!sub) {
+        return res.status(404).json({ message: "Subscription not found" });
+      }
+      const updates = updateDealSubscriberSchema.parse(req.body);
+      const updated = await storage.updateDealSubscriber(sub.id, updates);
+      res.json(updated);
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({ message: err.errors[0].message });

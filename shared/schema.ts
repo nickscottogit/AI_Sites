@@ -132,6 +132,31 @@ export const eventReminders = pgTable("event_reminders", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const dealSubscribers = pgTable("deal_subscribers", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email"),
+  phone: text("phone"),
+  preferredContact: text("preferred_contact").notNull(),
+  categories: text("categories").array().notNull(),
+  active: boolean("active").default(true),
+  lookupToken: text("lookup_token").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const DEAL_CATEGORIES = {
+  "restaurants": { label: "Restaurants & Dining", emoji: "🍽️", desc: "Local restaurant specials, happy hours, and new menu items" },
+  "shopping": { label: "Shopping & Retail", emoji: "🛍️", desc: "Sales, discounts, and new arrivals at local stores" },
+  "groceries": { label: "Groceries & Markets", emoji: "🥬", desc: "Grocery deals, farmers market specials, and bulk buys" },
+  "health": { label: "Health & Wellness", emoji: "💆", desc: "Gym deals, wellness offers, and health screenings" },
+  "entertainment": { label: "Entertainment & Events", emoji: "🎭", desc: "Show tickets, event discounts, and local fun" },
+  "home-services": { label: "Home Services", emoji: "🔧", desc: "Plumbing, electric, lawn care, and home repair deals" },
+  "automotive": { label: "Automotive", emoji: "🚗", desc: "Oil changes, tire deals, and auto repair specials" },
+  "beauty": { label: "Beauty & Personal Care", emoji: "💇", desc: "Salon specials, spa deals, and personal care discounts" },
+} as const;
+
+export type DealCategory = keyof typeof DEAL_CATEGORIES;
+
 // === SCHEMAS ===
 
 export const insertRequestSchema = createInsertSchema(requests).omit({
@@ -176,7 +201,34 @@ export const updateBusinessSubmissionSchema = z.object({
   adminNotes: z.string().optional(),
 });
 
+export const insertDealSubscriberSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email().optional().or(z.literal("")),
+  phone: z.string().optional().or(z.literal("")),
+  preferredContact: z.enum(["email", "text"]),
+  categories: z.array(z.string()).min(1, "Select at least one deal category"),
+}).refine(
+  (data) => {
+    if (data.preferredContact === "email") return !!data.email;
+    if (data.preferredContact === "text") return !!data.phone;
+    return false;
+  },
+  { message: "Please provide an email or phone number based on your contact preference" }
+);
+
+export const updateDealSubscriberSchema = z.object({
+  categories: z.array(z.string()).optional(),
+  active: z.boolean().optional(),
+  preferredContact: z.enum(["email", "text"]).optional(),
+  email: z.string().email().optional().or(z.literal("")),
+  phone: z.string().optional().or(z.literal("")),
+});
+
 // === TYPES ===
+
+export type DealSubscriber = typeof dealSubscribers.$inferSelect;
+export type InsertDealSubscriber = z.infer<typeof insertDealSubscriberSchema>;
+export type UpdateDealSubscriber = z.infer<typeof updateDealSubscriberSchema>;
 
 export type Request = typeof requests.$inferSelect;
 export type InsertRequest = z.infer<typeof insertRequestSchema>;
