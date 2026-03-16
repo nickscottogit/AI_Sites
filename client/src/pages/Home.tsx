@@ -3,8 +3,6 @@ import { Shell } from "@/components/layout/Shell";
 import { CATEGORY_LABELS } from "@shared/schema";
 import { 
   Search,
-  ClipboardList,
-  PhoneCall,
   Compass,
   ArrowRight,
   MapPin,
@@ -19,6 +17,12 @@ import {
   Trophy,
   Zap,
   Users,
+  CalendarDays,
+  Tag,
+  Store,
+  ClipboardCheck,
+  MessageSquareHeart,
+  Sparkles,
 } from "lucide-react";
 import lighthouseImg from "@assets/cambridge-lighthouse-hero.png";
 
@@ -153,35 +157,86 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wider mb-3">
-              <Anchor className="w-4 h-4" />
-              Simple & Straightforward
+              <Sparkles className="w-4 h-4" />
+              Everything in One Place
             </div>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
-              How It Works
+              What You Can Do Here
             </h2>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              Three steps. No runaround. No bureaucracy.
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Cambridge Help Desk puts local resources, events, deals, and community tools all under one roof. Here's what's waiting for you.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            <div className="hidden md:block absolute top-16 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { step: "1", icon: Search, title: "Choose your topic", desc: "Pick the category that matches your situation — from bills and permits to food and education." },
-              { step: "2", icon: ClipboardList, title: "Tell us what you need", desc: "Answer a few simple questions. It takes about 2 minutes." },
-              { step: "3", icon: PhoneCall, title: "Get your answer", desc: "We'll connect you with the right contact, link, or next step." },
+              {
+                icon: Search,
+                title: "Find Local Services",
+                desc: "Browse real contacts, links, and resources for bills, permits, food, senior services, and more.",
+                href: "/services",
+                color: "bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400",
+                borderHover: "hover:border-blue-300 dark:hover:border-blue-700",
+              },
+              {
+                icon: CalendarDays,
+                title: "Community Events",
+                desc: "See what's happening in Cambridge — city meetings, farmers markets, library programs, and park activities.",
+                href: "/calendar",
+                color: "bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400",
+                borderHover: "hover:border-violet-300 dark:hover:border-violet-700",
+              },
+              {
+                icon: Tag,
+                title: "Deals & Promotions",
+                desc: "Subscribe to local deal alerts from restaurants, shops, and service providers. Pick your categories.",
+                href: "/deals",
+                color: "bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400",
+                borderHover: "hover:border-amber-300 dark:hover:border-amber-700",
+              },
+              {
+                icon: ClipboardCheck,
+                title: "Request Help & Track It",
+                desc: "Submit a help request and track its progress. We'll point you to the right person or resource.",
+                href: "/get-help",
+                color: "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400",
+                borderHover: "hover:border-emerald-300 dark:hover:border-emerald-700",
+              },
+              {
+                icon: Store,
+                title: "Submit Your Business",
+                desc: "Own a local business? Add it to our directory so Cambridge residents can find you.",
+                href: "/submit-business",
+                color: "bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400",
+                borderHover: "hover:border-rose-300 dark:hover:border-rose-700",
+              },
+              {
+                icon: MessageSquareHeart,
+                title: "Shape Your Community",
+                desc: "Take our quick survey and tell us what Cambridge needs most. Your voice drives what comes next.",
+                href: "/survey",
+                color: "bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400",
+                borderHover: "hover:border-orange-300 dark:hover:border-orange-700",
+              },
             ].map((item) => (
-              <div key={item.step} className="group relative bg-card border border-border rounded-2xl p-8 text-center transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1">
-                <div className="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-5 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-110">
-                  <item.icon className="w-6 h-6" />
+              <Link
+                key={item.title}
+                href={item.href}
+                className={`group relative bg-card border border-border rounded-2xl p-7 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${item.borderHover} overflow-hidden`}
+                data-testid={`feature-card-${item.href.replace("/", "")}`}
+              >
+                <div className="absolute top-0 right-0 w-28 h-28 bg-primary/[0.03] rounded-full -translate-y-1/2 translate-x-1/2 transition-transform duration-500 group-hover:scale-150" />
+                <div className="relative">
+                  <div className={`w-12 h-12 rounded-xl ${item.color} flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110`}>
+                    <item.icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-display font-bold text-lg text-foreground mb-2">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-3">{item.desc}</p>
+                  <div className="flex items-center gap-1.5 text-primary font-semibold text-sm transition-all duration-300 group-hover:gap-2.5">
+                    Explore <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
                 </div>
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center shadow-md">
-                  {item.step}
-                </div>
-                <h3 className="font-display font-bold text-xl text-foreground mb-3">{item.title}</h3>
-                <p className="text-muted-foreground text-base leading-relaxed">{item.desc}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
