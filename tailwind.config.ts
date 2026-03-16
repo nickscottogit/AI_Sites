@@ -117,6 +117,18 @@ export default {
           "0%": { opacity: "0", transform: "translateY(20px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        "wave-drift-slow": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "wave-drift-medium": {
+          "0%": { transform: "translateX(-25%)" },
+          "100%": { transform: "translateX(-75%)" },
+        },
+        "wave-drift-fast": {
+          "0%": { transform: "translateX(-10%)" },
+          "100%": { transform: "translateX(-60%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -128,6 +140,9 @@ export default {
         "fade-in-up": "fade-in-up 0.8s ease-out forwards",
         "fade-in-up-delay": "fade-in-up 0.8s ease-out 0.2s forwards",
         "fade-in-up-delay-2": "fade-in-up 0.8s ease-out 0.4s forwards",
+        "wave-drift-slow": "wave-drift-slow 12s linear infinite",
+        "wave-drift-medium": "wave-drift-medium 8s linear infinite",
+        "wave-drift-fast": "wave-drift-fast 6s linear infinite",
       },
     },
   },
