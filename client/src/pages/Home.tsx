@@ -1,18 +1,12 @@
 import { Link } from "wouter";
 import { Shell } from "@/components/layout/Shell";
-import { CATEGORY_LABELS } from "@shared/schema";
+
 import { 
   Search,
   Compass,
   ArrowRight,
   MapPin,
   Anchor,
-  Waves,
-  Receipt,
-  FileText,
-  AlertTriangle,
-  Heart,
-  ShoppingBag,
   Bug,
   Trophy,
   Zap,
@@ -23,6 +17,15 @@ import {
   ClipboardCheck,
   MessageSquareHeart,
   Sparkles,
+  Droplets,
+  Construction,
+  UtensilsCrossed,
+  Stethoscope,
+  GraduationCap,
+  Car,
+  Phone,
+  ExternalLink,
+  ChevronRight,
 } from "lucide-react";
 import lighthouseImg from "@assets/cambridge-lighthouse-hero.png";
 
@@ -87,12 +90,15 @@ function FloatingParticle({ className }: { className?: string }) {
 }
 
 export default function Home() {
-  const serviceCategories = [
-    { id: "bills-payments", title: CATEGORY_LABELS["bills-payments"], icon: Receipt, desc: "Help paying a city bill or setting up a payment plan." },
-    { id: "permits-forms", title: CATEGORY_LABELS["permits-forms"], icon: FileText, desc: "Find the right permit or form for your project." },
-    { id: "report-issue", title: CATEGORY_LABELS["report-issue"], icon: AlertTriangle, desc: "Report a pothole, broken light, or other city problem." },
-    { id: "senior-services", title: CATEGORY_LABELS["senior-services"], icon: Heart, desc: "Meals, rides, and services for older adults." },
-    { id: "food-basic-help", title: CATEGORY_LABELS["food-basic-help"], icon: ShoppingBag, desc: "Food pantries, SNAP help, and community resources." },
+  const quickLinks = [
+    { icon: Droplets, label: "Pay Your Water Bill", href: "/services/water", color: "text-blue-500" },
+    { icon: Construction, label: "Home Repair Help", href: "/services/home-repair", color: "text-amber-600" },
+    { icon: UtensilsCrossed, label: "Food Pantry Locations", href: "/services/food", color: "text-emerald-500" },
+    { icon: Stethoscope, label: "Health & Medical Help", href: "/services/health", color: "text-rose-500" },
+    { icon: GraduationCap, label: "Schools & Education", href: "/services/education", color: "text-violet-500" },
+    { icon: Car, label: "Vehicle & Transportation", href: "/services/vehicle", color: "text-orange-500" },
+    { icon: Phone, label: "City Hall Directory", href: "/contact", color: "text-sky-500" },
+    { icon: CalendarDays, label: "Upcoming Events", href: "/calendar", color: "text-indigo-500" },
   ];
 
   return (
@@ -243,37 +249,33 @@ export default function Home() {
       </section>
 
       <section className="py-20 bg-muted/30 border-y border-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wider mb-3">
-              <Waves className="w-4 h-4" />
-              Popular Services
+              <Compass className="w-4 h-4" />
+              Jump Right In
             </div>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
-              What do you need help with?
+              Popular Quick Links
             </h2>
-            <p className="text-muted-foreground text-lg">Choose a category below or use the Get Help form for any situation.</p>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+              The things Cambridge residents ask about most — one click away.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {serviceCategories.map((cat) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+            {quickLinks.map((item) => (
               <Link
-                key={cat.id}
-                href={`/services/${cat.id}`}
-                className="group relative bg-card border border-border rounded-2xl p-8 transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1 overflow-hidden"
-                data-testid={`service-card-${cat.id}`}
+                key={item.label}
+                href={item.href}
+                className="group flex items-center gap-4 bg-card border border-border rounded-xl px-5 py-4 transition-all duration-200 hover:shadow-md hover:border-primary/30 hover:bg-primary/[0.02]"
+                data-testid={`quick-link-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 transition-transform duration-500 group-hover:scale-150" />
-                <div className="relative">
-                  <div className="w-14 h-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-5 transition-all duration-300 group-hover:bg-primary group-hover:text-white">
-                    <cat.icon className="w-7 h-7" />
-                  </div>
-                  <h3 className="font-display font-bold text-xl text-foreground mb-2">{cat.title}</h3>
-                  <p className="text-muted-foreground text-base leading-relaxed mb-4">{cat.desc}</p>
-                  <div className="flex items-center gap-1 text-primary font-semibold text-sm transition-all duration-300 group-hover:gap-2">
-                    Learn more <ArrowRight className="w-4 h-4" />
-                  </div>
+                <div className={`w-10 h-10 rounded-lg bg-muted flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 ${item.color}`}>
+                  <item.icon className="w-5 h-5" />
                 </div>
+                <span className="font-display font-semibold text-foreground text-base">{item.label}</span>
+                <ChevronRight className="w-4 h-4 text-muted-foreground ml-auto transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary" />
               </Link>
             ))}
           </div>
