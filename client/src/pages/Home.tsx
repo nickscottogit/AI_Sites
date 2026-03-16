@@ -29,92 +29,29 @@ import {
 } from "lucide-react";
 import lighthouseImg from "@assets/cambridge-lighthouse-hero.png";
 
-function WaveSVG({ className, delay = "0s", duration = "8s", opacity = 0.5, viewBox = "0 0 1440 200", paths }: { className?: string; delay?: string; duration?: string; opacity?: number; viewBox?: string; paths: string[] }) {
+function WaterOverlay() {
   return (
-    <svg
-      className={className}
-      viewBox={viewBox}
-      preserveAspectRatio="none"
-      style={{ opacity }}
-    >
-      <path
-        d={paths[0]}
-        fill="currentColor"
-      >
-        <animate
-          attributeName="d"
-          values={paths.join(";")}
-          dur={duration}
-          begin={delay}
-          repeatCount="indefinite"
-        />
-      </path>
-    </svg>
-  );
-}
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <div className="absolute inset-0 animate-water-shimmer-1" style={{
+        background: "repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.03) 40px, transparent 80px)",
+        backgroundSize: "100% 80px",
+      }} />
+      <div className="absolute inset-0 animate-water-shimmer-2" style={{
+        background: "repeating-linear-gradient(15deg, transparent, transparent 60px, rgba(135,206,250,0.04) 60px, transparent 120px)",
+        backgroundSize: "100% 120px",
+      }} />
+      <div className="absolute inset-0 animate-water-shimmer-3" style={{
+        background: "repeating-linear-gradient(-10deg, transparent, transparent 50px, rgba(255,255,255,0.025) 50px, transparent 100px)",
+        backgroundSize: "100% 100px",
+      }} />
 
-function AnimatedWaves() {
-  return (
-    <div className="absolute bottom-0 left-0 right-0 h-48 overflow-hidden pointer-events-none">
-      <WaveSVG
-        className="absolute bottom-0 w-[200%] h-44 text-sky-900/25 animate-wave-drift-slow"
-        delay="0s"
-        duration="3s"
-        opacity={0.35}
-        viewBox="0 0 2880 200"
-        paths={[
-          "M0,100 C180,160 360,40 540,100 C720,160 900,40 1080,100 C1260,160 1440,40 1620,100 C1800,160 1980,40 2160,100 C2340,160 2520,40 2700,100 L2880,100 L2880,200 L0,200 Z",
-          "M0,130 C180,50 360,150 540,70 C720,140 900,30 1080,120 C1260,50 1440,150 1620,80 C1800,140 1980,50 2160,130 C2340,60 2520,140 2700,90 L2880,90 L2880,200 L0,200 Z",
-          "M0,80 C180,140 360,60 540,130 C720,50 900,150 1080,80 C1260,140 1440,60 1620,120 C1800,50 1980,140 2160,80 C2340,140 2520,50 2700,110 L2880,110 L2880,200 L0,200 Z",
-          "M0,100 C180,160 360,40 540,100 C720,160 900,40 1080,100 C1260,160 1440,40 1620,100 C1800,160 1980,40 2160,100 C2340,160 2520,40 2700,100 L2880,100 L2880,200 L0,200 Z",
-        ]}
-      />
-      <WaveSVG
-        className="absolute bottom-0 w-[200%] h-40 text-sky-800/30 animate-wave-drift-medium"
-        delay="0.3s"
-        duration="2.5s"
-        opacity={0.45}
-        viewBox="0 0 2880 200"
-        paths={[
-          "M0,110 C200,50 400,150 600,80 C800,140 1000,50 1200,110 C1400,50 1600,140 1800,80 C2000,140 2200,60 2400,110 C2600,50 2880,130 2880,130 L2880,200 L0,200 Z",
-          "M0,70 C200,140 400,50 600,120 C800,50 1000,150 1200,70 C1400,140 1600,50 1800,120 C2000,60 2200,140 2400,70 C2600,140 2880,70 2880,70 L2880,200 L0,200 Z",
-          "M0,120 C200,60 400,130 600,60 C800,130 1000,60 1200,130 C1400,60 1600,130 1800,60 C2000,130 2200,50 2400,120 C2600,60 2880,110 2880,110 L2880,200 L0,200 Z",
-          "M0,110 C200,50 400,150 600,80 C800,140 1000,50 1200,110 C1400,50 1600,140 1800,80 C2000,140 2200,60 2400,110 C2600,50 2880,130 2880,130 L2880,200 L0,200 Z",
-        ]}
-      />
-      <WaveSVG
-        className="absolute bottom-0 w-[200%] h-36 text-primary/25 animate-wave-drift-fast"
-        delay="0.7s"
-        duration="2s"
-        opacity={0.5}
-        viewBox="0 0 2880 200"
-        paths={[
-          "M0,90 C160,150 320,50 480,110 C640,40 800,140 960,80 C1120,150 1280,40 1440,100 C1600,150 1760,50 1920,100 C2080,140 2240,50 2400,90 C2560,140 2720,60 2880,90 L2880,200 L0,200 Z",
-          "M0,130 C160,60 320,140 480,60 C640,140 800,50 960,120 C1120,50 1280,140 1440,70 C1600,130 1760,50 1920,120 C2080,50 2240,140 2400,80 C2560,50 2720,130 2880,80 L2880,200 L0,200 Z",
-          "M0,70 C160,130 320,60 480,130 C640,60 800,130 960,60 C1120,130 1280,60 1440,130 C1600,60 1760,130 1920,60 C2080,130 2240,60 2400,130 C2560,60 2720,130 2880,70 L2880,200 L0,200 Z",
-          "M0,90 C160,150 320,50 480,110 C640,40 800,140 960,80 C1120,150 1280,40 1440,100 C1600,150 1760,50 1920,100 C2080,140 2240,50 2400,90 C2560,140 2720,60 2880,90 L2880,200 L0,200 Z",
-        ]}
-      />
-      <WaveSVG
-        className="absolute bottom-0 w-[200%] h-32 text-background animate-wave-drift-medium"
-        delay="0.2s"
-        duration="2.8s"
-        opacity={1}
-        viewBox="0 0 2880 200"
-        paths={[
-          "M0,120 C240,70 480,140 720,80 C960,140 1200,60 1440,110 C1680,70 1920,140 2160,80 C2400,130 2640,70 2880,110 L2880,200 L0,200 Z",
-          "M0,80 C240,140 480,60 720,120 C960,60 1200,140 1440,80 C1680,130 1920,60 2160,120 C2400,60 2640,140 2880,80 L2880,200 L0,200 Z",
-          "M0,110 C240,60 480,130 720,70 C960,130 1200,70 1440,120 C1680,60 1920,130 2160,70 C2400,140 2640,60 2880,100 L2880,200 L0,200 Z",
-          "M0,120 C240,70 480,140 720,80 C960,140 1200,60 1440,110 C1680,70 1920,140 2160,80 C2400,130 2640,70 2880,110 L2880,200 L0,200 Z",
-        ]}
-      />
+      <div className="absolute inset-0 animate-caustics-1" style={{
+        background: "radial-gradient(ellipse 600px 200px at 20% 60%, rgba(135,206,250,0.06) 0%, transparent 70%), radial-gradient(ellipse 400px 150px at 70% 40%, rgba(135,206,250,0.05) 0%, transparent 70%)",
+      }} />
+      <div className="absolute inset-0 animate-caustics-2" style={{
+        background: "radial-gradient(ellipse 500px 180px at 50% 70%, rgba(173,216,230,0.05) 0%, transparent 70%), radial-gradient(ellipse 350px 120px at 30% 30%, rgba(135,206,250,0.04) 0%, transparent 70%)",
+      }} />
     </div>
-  );
-}
-
-function FloatingParticle({ className }: { className?: string }) {
-  return (
-    <div className={`absolute rounded-full bg-white/10 pointer-events-none ${className}`} />
   );
 }
 
@@ -133,22 +70,18 @@ export default function Home() {
   return (
     <Shell>
       <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
+        <div className="absolute inset-[-20px] animate-boat-rock">
           <img
             src={lighthouseImg}
             alt="Cambridge Maryland waterfront at sunset"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628]/80 via-[#0a1628]/60 to-[#0a1628]/90" />
         </div>
 
-        <FloatingParticle className="w-2 h-2 top-[20%] left-[10%] animate-float-slow" />
-        <FloatingParticle className="w-3 h-3 top-[30%] right-[15%] animate-float-medium" />
-        <FloatingParticle className="w-1.5 h-1.5 top-[60%] left-[25%] animate-float-fast" />
-        <FloatingParticle className="w-2.5 h-2.5 top-[15%] right-[30%] animate-float-slow" />
-        <FloatingParticle className="w-2 h-2 top-[50%] left-[60%] animate-float-medium" />
+        <WaterOverlay />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20 animate-boat-content">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md text-white/90 text-sm rounded-full border border-white/20 mb-8 animate-fade-in-down">
             <MapPin className="w-4 h-4" />
             <span>A local help guide for Cambridge, MD residents</span>
@@ -162,7 +95,7 @@ export default function Home() {
           </h1>
 
           <p className="font-display text-xl md:text-2xl text-white font-semibold mb-3 opacity-0 animate-fade-in-up-delay">
-            Your city, all in one place
+            Access your city, all in one place
           </p>
           <p className="text-base md:text-lg text-white/75 leading-relaxed max-w-2xl mx-auto mb-10 opacity-0 animate-fade-in-up-delay">
             Whether you need to pay a bill, find out what's happening, or connect with local support, we're here to help.
@@ -188,7 +121,6 @@ export default function Home() {
           </div>
         </div>
 
-        <AnimatedWaves />
       </section>
 
       <section className="py-20 bg-background relative">

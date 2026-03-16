@@ -14,8 +14,7 @@ export function Footer() {
               <span className="font-display font-bold text-xl text-foreground">Cambridge Help Desk</span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-              One place to find the right next step for local needs in Cambridge, Maryland.
-              Stop bouncing between websites and find the help you need.
+              Access your city, all in one place. Whether you need to pay a bill, find out what's happening, or connect with local support, we're here to help.
             </p>
             <div className="flex flex-col gap-2 mb-4">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
