@@ -5,6 +5,8 @@ import { api } from "@shared/routes";
 import {
   insertRequestSchema,
   updateRequestSchema,
+  insertBusinessSubmissionSchema,
+  updateBusinessSubmissionSchema,
   type InsertService,
 } from "@shared/schema";
 import { z } from "zod";
@@ -106,19 +108,6 @@ async function seedDatabase() {
       tags: ["senior", "meals", "food", "homebound", "nutrition", "60+"],
     },
     {
-      name: "Senior Transportation Services",
-      category: "senior-services",
-      description:
-        "Rides to medical appointments, grocery stores, and other essential destinations for seniors in Dorchester County.",
-      whoItIsFor: "Seniors 60+ and individuals with disabilities who need transportation assistance.",
-      whatYouNeed: "Call ahead to schedule. Some services may require income verification.",
-      officialLink: "https://www.dorcounty.com/aging",
-      phone: "410-228-1700",
-      email: null,
-      notes: "Schedule rides at least 24-48 hours in advance. Medicaid transport also available for qualifying individuals.",
-      tags: ["senior", "transportation", "rides", "medical", "bus", "disability"],
-    },
-    {
       name: "Food Assistance & Pantries",
       category: "food-basic-help",
       description:
@@ -144,7 +133,6 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // Seed on startup
   await seedDatabase();
 
   // === ADMIN AUTH ===
@@ -194,28 +182,70 @@ export async function registerRoutes(
     }
   });
 
+  // === BUSINESS SUBMISSIONS ===
+
+  // Public: submit a business
+  app.post(api.businessSubmissions.create.path, async (req, res) => {
+    try {
+      const input = insertBusinessSubmissionSchema.parse(req.body);
+      const created = await storage.createBusinessSubmission(input);
+      res.status(201).json(created);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join("."),
+        });
+      }
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Public: get approved submissions (for display in directory)
+  app.get(api.businessSubmissions.listApproved.path, async (req, res) => {
+    try {
+      const result = await storage.getApprovedBusinessSubmissions();
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Admin: list all submissions
+  app.get(api.businessSubmissions.list.path, requireAdmin, async (req, res) => {
+    try {
+      const { status } = req.query as { status?: string };
+      const result = await storage.getBusinessSubmissions(status);
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Admin: update (approve / reject / edit)
+  app.patch(api.businessSubmissions.update.path, requireAdmin, async (req, res) => {
+    try {
+      const updates = updateBusinessSubmissionSchema.parse(req.body);
+      const updated = await storage.updateBusinessSubmission(Number(req.params.id), updates);
+      res.json(updated);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
   // === REQUESTS ===
 
-  // Export CSV (must be before :id route)
   app.get("/api/requests/export", requireAdmin, async (req, res) => {
     try {
       const allRequests = await storage.getRequests();
       const headers = [
-        "ID",
-        "Date",
-        "Name",
-        "Email",
-        "Phone",
-        "Category",
-        "Description",
-        "Preferred Contact",
-        "Wants Callback",
-        "Urgency",
-        "Status",
-        "Assigned To",
-        "Follow Up Date",
-        "Referral",
-        "Notes",
+        "ID", "Date", "Name", "Email", "Phone", "Category", "Description",
+        "Preferred Contact", "Wants Callback", "Urgency", "Status",
+        "Assigned To", "Follow Up Date", "Referral", "Notes",
       ];
       const rows = allRequests.map((r) => [
         r.id,
@@ -236,17 +266,13 @@ export async function registerRoutes(
       ]);
       const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
       res.setHeader("Content-Type", "text/csv");
-      res.setHeader(
-        "Content-Disposition",
-        "attachment; filename=cambridge-requests.csv"
-      );
+      res.setHeader("Content-Disposition", "attachment; filename=cambridge-requests.csv");
       res.send(csv);
     } catch (err) {
       res.status(500).json({ message: "Internal server error" });
     }
   });
 
-  // Status lookup (public) - POST by name + phone
   app.post("/api/requests/status-lookup", async (req, res) => {
     try {
       const { name, phone } = req.body as { name?: string; phone?: string };
@@ -262,7 +288,6 @@ export async function registerRoutes(
       if (matched.length === 0) {
         return res.status(404).json({ message: "No record found" });
       }
-      // Return only safe public fields
       const safe = matched.map((r) => ({
         id: r.id,
         category: r.category,
@@ -277,7 +302,6 @@ export async function registerRoutes(
     }
   });
 
-  // List requests (admin only)
   app.get(api.requests.list.path, requireAdmin, async (req, res) => {
     try {
       const { category, status, search } = req.query as {
@@ -292,7 +316,6 @@ export async function registerRoutes(
     }
   });
 
-  // Get single request (admin only)
   app.get(api.requests.get.path, requireAdmin, async (req, res) => {
     try {
       const req_ = await storage.getRequest(Number(req.params.id));
@@ -303,7 +326,6 @@ export async function registerRoutes(
     }
   });
 
-  // Submit intake form (public)
   app.post(api.requests.create.path, async (req, res) => {
     try {
       const input = insertRequestSchema.parse(req.body);
@@ -321,7 +343,6 @@ export async function registerRoutes(
     }
   });
 
-  // Update request (admin only)
   app.patch(api.requests.update.path, requireAdmin, async (req, res) => {
     try {
       const updates = updateRequestSchema.parse(req.body);

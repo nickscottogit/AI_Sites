@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { insertRequestSchema, updateRequestSchema, insertServiceSchema } from "./schema";
+import { insertRequestSchema, updateRequestSchema, insertServiceSchema, insertBusinessSubmissionSchema, updateBusinessSubmissionSchema } from "./schema";
 
 export const errorSchemas = {
   validation: z.object({ message: z.string(), field: z.string().optional() }),
@@ -72,6 +72,42 @@ export const api = {
       },
     },
   },
+  businessSubmissions: {
+    create: {
+      method: "POST" as const,
+      path: "/api/business-submissions" as const,
+      input: insertBusinessSubmissionSchema,
+      responses: {
+        201: z.any(),
+        400: errorSchemas.validation,
+      },
+    },
+    list: {
+      method: "GET" as const,
+      path: "/api/business-submissions" as const,
+      responses: {
+        200: z.array(z.any()),
+        401: errorSchemas.unauthorized,
+      },
+    },
+    listApproved: {
+      method: "GET" as const,
+      path: "/api/business-submissions/approved" as const,
+      responses: {
+        200: z.array(z.any()),
+      },
+    },
+    update: {
+      method: "PATCH" as const,
+      path: "/api/business-submissions/:id" as const,
+      input: updateBusinessSubmissionSchema,
+      responses: {
+        200: z.any(),
+        401: errorSchemas.unauthorized,
+        404: errorSchemas.notFound,
+      },
+    },
+  },
   admin: {
     login: {
       method: "POST" as const,
@@ -115,3 +151,5 @@ export type CreateRequestInput = z.infer<typeof insertRequestSchema>;
 export type UpdateRequestInput = z.infer<typeof updateRequestSchema>;
 export type CreateServiceInput = z.infer<typeof insertServiceSchema>;
 export type AdminLoginInput = z.infer<typeof api.admin.login.input>;
+export type CreateBusinessSubmissionInput = z.infer<typeof insertBusinessSubmissionSchema>;
+export type UpdateBusinessSubmissionInput = z.infer<typeof updateBusinessSubmissionSchema>;

@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { useParams, Link } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 import { useServices } from "@/hooks/use-services";
+import { useApprovedSubmissions } from "@/hooks/use-submissions";
 import { CATEGORY_LABELS, type Category } from "@shared/schema";
 import {
   ArrowLeft,
@@ -10,6 +11,7 @@ import {
   Mail,
   Search,
   HelpCircle,
+  PlusCircle,
 } from "lucide-react";
 import { getTopicById } from "@/data/topics";
 import type { Subcategory, SubcategoryResource } from "@/data/topics";
@@ -20,6 +22,7 @@ export default function CategoryDetail() {
   const topicId = params.category as string;
   const topic = getTopicById(topicId);
   const { data: services, isLoading } = useServices();
+  const { data: approvedSubmissions } = useApprovedSubmissions();
   const [activeSubcategory, setActiveSubcategory] = useState<string | null>(
     null
   );
@@ -265,6 +268,51 @@ export default function CategoryDetail() {
           </div>
         )}
 
+        {/* Community-submitted approved businesses for current subcategory */}
+        {(() => {
+          const currentSubId = activeNestedSubcategory || activeSubcategory;
+          if (!currentSubId) return null;
+          const communityListings = (approvedSubmissions || []).filter(
+            (s) => s.topicId === topicId && s.subcategoryId === currentSubId
+          );
+          if (communityListings.length === 0) return null;
+          return (
+            <div className="mb-10 space-y-3" data-testid="community-submissions">
+              <h2 className="font-display text-lg font-bold text-foreground mb-3">
+                Community Additions
+              </h2>
+              {communityListings.map((sub) => (
+                <div
+                  key={sub.id}
+                  className="bg-card border border-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+                >
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-display font-bold text-foreground">{sub.businessName}</h3>
+                    {sub.description && <p className="text-sm text-muted-foreground">{sub.description}</p>}
+                    {sub.address && (
+                      <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
+                        <MapPin className="w-3.5 h-3.5 shrink-0" /> {sub.address}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    {sub.phone && (
+                      <a href={`tel:${sub.phone}`} className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline">
+                        <Phone className="w-4 h-4" /> {sub.phone}
+                      </a>
+                    )}
+                    {sub.website && (
+                      <a href={sub.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium transition-colors">
+                        Visit <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
+
         <div className="relative max-w-md mb-8">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
             <Search className="h-4 w-4 text-muted-foreground" />
@@ -391,6 +439,20 @@ export default function CategoryDetail() {
             <HelpCircle className="w-5 h-5 text-muted-foreground" />
             Not sure where to start?
           </Link>
+        </div>
+
+        <div className="mt-6 flex items-center justify-center gap-3 py-4 px-5 rounded-2xl bg-muted/40 border border-dashed border-border">
+          <PlusCircle className="w-5 h-5 text-muted-foreground shrink-0" />
+          <p className="text-sm text-muted-foreground">
+            Know a local business that should be listed here?{" "}
+            <Link
+              href="/submit-business"
+              data-testid="link-submit-business"
+              className="text-primary font-semibold hover:underline"
+            >
+              Submit it for review
+            </Link>
+          </p>
         </div>
       </div>
     </Shell>

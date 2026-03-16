@@ -2,11 +2,15 @@ import { db } from "./db";
 import {
   requests,
   services,
+  businessSubmissions,
   type Request,
   type InsertRequest,
   type UpdateRequest,
   type Service,
   type InsertService,
+  type BusinessSubmission,
+  type InsertBusinessSubmission,
+  type UpdateBusinessSubmission,
 } from "@shared/schema";
 import { eq, ilike, or, and } from "drizzle-orm";
 
@@ -24,6 +28,11 @@ export interface IStorage {
   getServices(filters?: { category?: string; search?: string }): Promise<Service[]>;
   getService(id: number): Promise<Service | undefined>;
   createService(service: InsertService): Promise<Service>;
+  // Business Submissions
+  getBusinessSubmissions(status?: string): Promise<BusinessSubmission[]>;
+  getApprovedBusinessSubmissions(): Promise<BusinessSubmission[]>;
+  createBusinessSubmission(submission: InsertBusinessSubmission): Promise<BusinessSubmission>;
+  updateBusinessSubmission(id: number, updates: UpdateBusinessSubmission): Promise<BusinessSubmission>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -119,6 +128,39 @@ export class DatabaseStorage implements IStorage {
   async createService(service: InsertService): Promise<Service> {
     const [created] = await db.insert(services).values(service).returning();
     return created;
+  }
+
+  async getBusinessSubmissions(status?: string): Promise<BusinessSubmission[]> {
+    if (status) {
+      return await db
+        .select()
+        .from(businessSubmissions)
+        .where(eq(businessSubmissions.status, status as any))
+        .orderBy(businessSubmissions.createdAt);
+    }
+    return await db.select().from(businessSubmissions).orderBy(businessSubmissions.createdAt);
+  }
+
+  async getApprovedBusinessSubmissions(): Promise<BusinessSubmission[]> {
+    return await db
+      .select()
+      .from(businessSubmissions)
+      .where(eq(businessSubmissions.status, "approved"))
+      .orderBy(businessSubmissions.businessName);
+  }
+
+  async createBusinessSubmission(submission: InsertBusinessSubmission): Promise<BusinessSubmission> {
+    const [created] = await db.insert(businessSubmissions).values(submission).returning();
+    return created;
+  }
+
+  async updateBusinessSubmission(id: number, updates: UpdateBusinessSubmission): Promise<BusinessSubmission> {
+    const [updated] = await db
+      .update(businessSubmissions)
+      .set(updates)
+      .where(eq(businessSubmissions.id, id))
+      .returning();
+    return updated;
   }
 }
 

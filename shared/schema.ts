@@ -27,6 +27,12 @@ export const preferredContactEnum = pgEnum("preferred_contact", [
   "either",
 ]);
 
+export const submissionStatusEnum = pgEnum("submission_status", [
+  "pending",
+  "approved",
+  "rejected",
+]);
+
 // === TABLES ===
 
 export const requests = pgTable("requests", {
@@ -41,7 +47,6 @@ export const requests = pgTable("requests", {
   wantsCallback: boolean("wants_callback").default(false),
   urgencyLevel: urgencyEnum("urgency_level").notNull(),
   consentGiven: boolean("consent_given").default(false),
-  // Internal admin fields
   status: requestStatusEnum("status").default("new"),
   assignedTo: text("assigned_to"),
   internalNotes: text("internal_notes"),
@@ -62,6 +67,22 @@ export const services = pgTable("services", {
   email: text("email"),
   notes: text("notes"),
   tags: text("tags").array(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const businessSubmissions = pgTable("business_submissions", {
+  id: serial("id").primaryKey(),
+  businessName: text("business_name").notNull(),
+  topicId: text("topic_id").notNull(),
+  subcategoryId: text("subcategory_id").notNull(),
+  address: text("address"),
+  phone: text("phone"),
+  website: text("website"),
+  description: text("description"),
+  contactName: text("contact_name").notNull(),
+  contactEmail: text("contact_email").notNull(),
+  status: submissionStatusEnum("status").default("pending"),
+  adminNotes: text("admin_notes"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -90,6 +111,25 @@ export const insertServiceSchema = createInsertSchema(services).omit({
   createdAt: true,
 });
 
+export const insertBusinessSubmissionSchema = createInsertSchema(businessSubmissions).omit({
+  id: true,
+  status: true,
+  adminNotes: true,
+  createdAt: true,
+});
+
+export const updateBusinessSubmissionSchema = z.object({
+  businessName: z.string().optional(),
+  topicId: z.string().optional(),
+  subcategoryId: z.string().optional(),
+  address: z.string().optional(),
+  phone: z.string().optional(),
+  website: z.string().optional(),
+  description: z.string().optional(),
+  status: z.enum(["pending", "approved", "rejected"]).optional(),
+  adminNotes: z.string().optional(),
+});
+
 // === TYPES ===
 
 export type Request = typeof requests.$inferSelect;
@@ -99,6 +139,10 @@ export type UpdateRequest = z.infer<typeof updateRequestSchema>;
 export type Service = typeof services.$inferSelect;
 export type InsertService = z.infer<typeof insertServiceSchema>;
 
+export type BusinessSubmission = typeof businessSubmissions.$inferSelect;
+export type InsertBusinessSubmission = z.infer<typeof insertBusinessSubmissionSchema>;
+export type UpdateBusinessSubmission = z.infer<typeof updateBusinessSubmissionSchema>;
+
 export type Category =
   | "bills-payments"
   | "permits-forms"
@@ -107,6 +151,7 @@ export type Category =
   | "food-basic-help";
 
 export type RequestStatus = "new" | "in-review" | "referred" | "waiting" | "closed";
+export type SubmissionStatus = "pending" | "approved" | "rejected";
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   "bills-payments": "Bills & Payments",

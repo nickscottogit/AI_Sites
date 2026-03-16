@@ -12,6 +12,7 @@ import CategoryDetail from "@/pages/CategoryDetail";
 import GetHelp from "@/pages/GetHelp";
 import Contact from "@/pages/Contact";
 import Status from "@/pages/Status";
+import SubmitBusiness from "@/pages/SubmitBusiness";
 import AdminLogin from "@/pages/admin/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
 
@@ -26,6 +27,7 @@ function Router() {
         <Route path="/get-help" component={GetHelp} />
         <Route path="/contact" component={Contact} />
         <Route path="/status" component={Status} />
+        <Route path="/submit-business" component={SubmitBusiness} />
         <Route path="/admin" component={AdminLogin} />
         <Route path="/admin/dashboard" component={AdminDashboard} />
         <Route component={NotFound} />
