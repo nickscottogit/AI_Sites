@@ -4,6 +4,7 @@ import {
   services,
   businessSubmissions,
   surveyResponses,
+  bugReports,
   type Request,
   type InsertRequest,
   type UpdateRequest,
@@ -13,6 +14,8 @@ import {
   type InsertBusinessSubmission,
   type UpdateBusinessSubmission,
   type SurveyResponse,
+  type BugReport,
+  type InsertBugReport,
 } from "@shared/schema";
 import { eq, ilike, or, and } from "drizzle-orm";
 
@@ -38,6 +41,9 @@ export interface IStorage {
   // Survey
   createSurveyResponse(answers: Record<string, unknown>): Promise<{ id: number; responseNumber: number }>;
   getSurveyResults(): Promise<{ totalResponses: number; results: Record<string, Record<string, number>> }>;
+  // Bug Reports
+  createBugReport(report: InsertBugReport): Promise<BugReport>;
+  getBugLeaderboard(): Promise<Array<{ name: string; email?: string; points: number; count: number }>>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -197,6 +203,31 @@ export class DatabaseStorage implements IStorage {
       }
     }
     return { totalResponses: all.length, results: totals };
+  }
+
+  async createBugReport(report: InsertBugReport): Promise<BugReport> {
+    const points = report.severity === "critical" ? 25 : report.severity === "medium" ? 15 : 10;
+    const [created] = await db.insert(bugReports).values({ ...report, points }).returning();
+    return created;
+  }
+
+  async getBugLeaderboard(): Promise<Array<{ name: string; email?: string; points: number; count: number }>> {
+    const all = await db.select().from(bugReports);
+    const grouped: Record<string, { name: string; email?: string; points: number; count: number }> = {};
+    for (const bug of all) {
+      const key = bug.reporterEmail || `anonymous_${bug.reporterName || "user"}`;
+      if (!grouped[key]) {
+        grouped[key] = {
+          name: bug.reporterName || "Anonymous Bug Hunter",
+          email: bug.reporterEmail,
+          points: 0,
+          count: 0,
+        };
+      }
+      grouped[key].points += bug.points || 10;
+      grouped[key].count += 1;
+    }
+    return Object.values(grouped).sort((a, b) => b.points - a.points);
   }
 }
 

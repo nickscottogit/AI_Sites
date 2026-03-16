@@ -8,6 +8,7 @@ import {
   insertBusinessSubmissionSchema,
   updateBusinessSubmissionSchema,
   insertSurveyResponseSchema,
+  insertBugReportSchema,
   type InsertService,
 } from "@shared/schema";
 import { z } from "zod";
@@ -357,7 +358,8 @@ export async function registerRoutes(
     }
   });
 
-  // Survey routes
+  // === SURVEY ===
+
   app.post("/api/survey", async (req, res) => {
     try {
       const parsed = insertSurveyResponseSchema.parse(req.body);
@@ -376,6 +378,32 @@ export async function registerRoutes(
     try {
       const results = await storage.getSurveyResults();
       res.json(results);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // === BUG REPORTS (Gamification) ===
+
+  app.post("/api/bugs", async (req, res) => {
+    try {
+      const parsed = insertBugReportSchema.parse(req.body);
+      const created = await storage.createBugReport(parsed);
+      res.status(201).json(created);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.get("/api/bugs/leaderboard", async (_req, res) => {
+    try {
+      const leaderboard = await storage.getBugLeaderboard();
+      res.json(leaderboard);
     } catch (err) {
       console.error(err);
       res.status(500).json({ message: "Internal server error" });

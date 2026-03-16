@@ -92,6 +92,19 @@ export const surveyResponses = pgTable("survey_responses", {
   submittedAt: timestamp("submitted_at").defaultNow(),
 });
 
+export const bugReports = pgTable("bug_reports", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  severity: text("severity").notNull(), // "low", "medium", "critical"
+  pageUrl: text("page_url"),
+  reporterEmail: text("reporter_email"),
+  reporterName: text("reporter_name"),
+  points: serial("points"),
+  status: text("status").default("new"), // "new", "acknowledged", "fixed"
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // === SCHEMAS ===
 
 export const insertRequestSchema = createInsertSchema(requests).omit({
@@ -157,6 +170,18 @@ export const insertSurveyResponseSchema = z.object({
   downtown_motivation: z.string(),
   dream: z.string().optional(),
 });
+
+export const insertBugReportSchema = z.object({
+  title: z.string().min(5, "Title must be at least 5 characters"),
+  description: z.string().min(20, "Description must be at least 20 characters"),
+  severity: z.enum(["low", "medium", "critical"]),
+  pageUrl: z.string().url().optional().or(z.literal("")),
+  reporterEmail: z.string().email().optional().or(z.literal("")),
+  reporterName: z.string().optional().or(z.literal("")),
+});
+
+export type BugReport = typeof bugReports.$inferSelect;
+export type InsertBugReport = z.infer<typeof insertBugReportSchema>;
 
 export type Category =
   | "bills-payments"
