@@ -107,11 +107,13 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
   word: string; mouse: { x: number; y: number }; baseDelay: number; index: number; total: number; className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const pos = useRef({ x: 0, y: 0 });
-  const vel = useRef({ x: 0, y: 0 });
+  const yPos = useRef(0);
+  const yVel = useRef(0);
+  const rotation = useRef(0);
+  const rotVel = useRef(0);
   const animFrame = useRef<number>(0);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const lastMouse = useRef({ x: -1000, y: -1000 });
+  const [style, setStyle] = useState({ y: 0, rot: 0 });
+  const triggered = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -121,39 +123,45 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
     const parent = el.closest("section")?.getBoundingClientRect();
     if (!parent) return;
 
-    const elCenterX = rect.left - parent.left + rect.width / 2 - pos.current.x;
-    const elCenterY = rect.top - parent.top + rect.height / 2 - pos.current.y;
+    const elCenterX = rect.left - parent.left + rect.width / 2;
+    const elCenterY = rect.top - parent.top + rect.height / 2 - yPos.current;
     const dx = elCenterX - mouse.x;
     const dy = elCenterY - mouse.y;
     const dist = Math.sqrt(dx * dx + dy * dy);
-    const radius = 200;
+    const radius = 180;
 
-    if (dist < radius && dist > 0) {
-      const strength = Math.pow(1 - dist / radius, 2) * 45;
-      vel.current.x += (dx / dist) * strength;
-      vel.current.y += (dy / dist) * strength;
+    if (dist < radius && dist > 0 && !triggered.current) {
+      triggered.current = true;
+      const proximity = 1 - dist / radius;
+      const launchForce = -(30 + proximity * 50 + Math.random() * 25);
+      yVel.current = launchForce;
+      rotVel.current = (Math.random() - 0.5) * 20;
+
+      setTimeout(() => { triggered.current = false; }, 600);
     }
-
-    lastMouse.current = { ...mouse };
   }, [mouse]);
 
   useEffect(() => {
-    const spring = 0.08;
-    const damping = 0.82;
+    const gravity = 1.2;
+    const groundSpring = 0.15;
+    const damping = 0.88;
 
     const tick = () => {
-      vel.current.x -= pos.current.x * spring;
-      vel.current.y -= pos.current.y * spring;
+      yVel.current += gravity;
+      yVel.current -= yPos.current * groundSpring;
+      yVel.current *= damping;
+      yPos.current += yVel.current;
 
-      vel.current.x *= damping;
-      vel.current.y *= damping;
+      rotVel.current *= 0.92;
+      rotation.current += rotVel.current;
+      rotation.current *= 0.95;
 
-      pos.current.x += vel.current.x;
-      pos.current.y += vel.current.y;
-
-      if (Math.abs(pos.current.x) > 0.1 || Math.abs(pos.current.y) > 0.1 ||
-          Math.abs(vel.current.x) > 0.1 || Math.abs(vel.current.y) > 0.1) {
-        setOffset({ x: pos.current.x, y: pos.current.y });
+      if (Math.abs(yPos.current) > 0.3 || Math.abs(yVel.current) > 0.3 || Math.abs(rotation.current) > 0.3) {
+        setStyle({ y: yPos.current, rot: rotation.current });
+      } else if (yPos.current !== 0) {
+        yPos.current = 0;
+        rotation.current = 0;
+        setStyle({ y: 0, rot: 0 });
       }
 
       animFrame.current = requestAnimationFrame(tick);
@@ -168,7 +176,7 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
       ref={ref}
       className="inline-block"
       style={{
-        transform: `translate(${offset.x}px, ${offset.y}px)`,
+        transform: `translateY(${style.y}px) rotate(${style.rot}deg)`,
         willChange: "transform",
       }}
     >
