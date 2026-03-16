@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Landmark, Mail, MapPin, Bug, Trophy } from "lucide-react";
+import { Mail, MapPin, Bug, Trophy } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,7 +9,15 @@ export function Footer() {
           <div className="max-w-md">
             <Link href="/" className="flex items-center gap-2.5 inline-flex mb-4">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Landmark className="h-4 w-4" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                  <path d="M9 21h6" />
+                  <path d="M10 21V10l-1 1" />
+                  <path d="M14 21V10l1 1" />
+                  <path d="M10 10h4" />
+                  <path d="M10 10l2-7 2 7" />
+                  <circle cx="12" cy="5" r="1.5" fill="currentColor" opacity="0.4" />
+                  <path d="M7 5h2M15 5h2" />
+                </svg>
               </div>
               <span className="font-display font-bold text-xl text-foreground">Cambridge Connect</span>
             </Link>
