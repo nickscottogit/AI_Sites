@@ -357,7 +357,7 @@ export default function Home() {
               What You Can Do Here
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Cambridge Help Desk puts local resources, events, deals, and community tools all under one roof. Here's what's waiting for you.
+              Cambridge Connect puts local resources, events, deals, and community tools all under one roof. Here's what's waiting for you.
             </p>
           </div>
 
@@ -603,7 +603,7 @@ export default function Home() {
       <section className="py-16 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-muted-foreground text-sm mb-2">
-            Cambridge Help Desk is a community resource guide. It is <strong>not</strong> an official City of Cambridge or Dorchester County website.
+            Cambridge Connect is a community resource guide. It is <strong>not</strong> an official City of Cambridge or Dorchester County website.
           </p>
           <p className="text-muted-foreground/60 text-xs">
             Information is provided as a convenience and may not always be current. Always verify with official sources.

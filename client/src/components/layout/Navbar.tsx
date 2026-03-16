@@ -26,7 +26,7 @@ export function Navbar() {
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Landmark className="h-5 w-5" />
             </div>
-            <span className="font-display font-bold text-xl text-foreground">Cambridge Help Desk</span>
+            <span className="font-display font-bold text-xl text-foreground">Cambridge Connect</span>
           </Link>
 
           {/* Desktop Nav */}

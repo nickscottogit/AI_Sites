@@ -40,7 +40,7 @@ export default function BugLeaderboard() {
               No bug hunters yet
             </h3>
             <p className="text-muted-foreground mb-6">
-              Be the first to find and report a bug. Help us improve Cambridge Help Desk!
+              Be the first to find and report a bug. Help us improve Cambridge Connect!
             </p>
             <Link
               href="/report-bug"

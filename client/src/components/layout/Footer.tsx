@@ -11,7 +11,7 @@ export function Footer() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <Landmark className="h-4 w-4" />
               </div>
-              <span className="font-display font-bold text-xl text-foreground">Cambridge Help Desk</span>
+              <span className="font-display font-bold text-xl text-foreground">Cambridge Connect</span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
               Access your city, all in one place. Whether you need to pay a bill, find out what's happening, or connect with local support, we're here to help.
@@ -77,7 +77,7 @@ export function Footer() {
             </ul>
             <div className="mt-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
               <p className="text-xs text-emerald-700 dark:text-emerald-300 font-medium leading-relaxed">
-                Found something off? Help us fix it and earn points. Every report makes Cambridge Help Desk better for everyone.
+                Found something off? Help us fix it and earn points. Every report makes Cambridge Connect better for everyone.
               </p>
             </div>
           </div>
@@ -85,7 +85,7 @@ export function Footer() {
         
         <div className="mt-12 pt-8 border-t border-border">
           <p className="text-sm text-muted-foreground md:text-left text-center">
-            © {new Date().getFullYear()} Cambridge Help Desk. All rights reserved.
+            © {new Date().getFullYear()} Cambridge Connect. All rights reserved.
           </p>
         </div>
       </div>

@@ -235,7 +235,7 @@ export default function GetHelp() {
                     className="w-5 h-5 mt-0.5 rounded border-border text-primary focus:ring-primary"
                   />
                   <span className="text-sm text-foreground font-medium leading-relaxed">
-                    I understand that Cambridge Help Desk is a local guide, not an official city government service. I consent to my information being reviewed to help direct me to the right resources. *
+                    I understand that Cambridge Connect is a local guide, not an official city government service. I consent to my information being reviewed to help direct me to the right resources. *
                   </span>
                 </label>
                 {form.formState.errors.consentGiven && <p className="text-destructive text-base font-medium mt-2 ml-8">{form.formState.errors.consentGiven.message}</p>}
