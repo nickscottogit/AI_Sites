@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Landmark } from "lucide-react";
+import { Menu, X, Landmark, Bookmark } from "lucide-react";
+import { usePinned } from "@/context/pinned-context";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
+  const { pinned } = usePinned();
+  const savedCount = pinned.length;
 
   const links = [
     { href: "/", label: "Home" },
@@ -26,7 +29,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -38,21 +41,54 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link 
-              href="/get-help" 
+
+            <Link
+              href="/my-saved"
+              data-testid="link-my-saved"
+              title="My Saved"
+              className={`relative inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-colors
+                ${location === "/my-saved"
+                  ? "bg-primary/10 border-primary/20 text-primary"
+                  : "border-border text-muted-foreground hover:text-primary hover:border-primary/30 hover:bg-primary/5"
+                }`}
+            >
+              <Bookmark className={`w-5 h-5 ${location === "/my-saved" ? "fill-current" : ""}`} />
+              {savedCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center leading-none">
+                  {savedCount > 99 ? "99+" : savedCount}
+                </span>
+              )}
+            </Link>
+
+            <Link
+              href="/get-help"
               className="px-6 py-3 rounded-xl bg-primary text-primary-foreground text-base font-semibold"
             >
               Get Help Now
             </Link>
           </nav>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-foreground hover:bg-muted rounded-lg transition-colors"
-          >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          {/* Mobile: saved icon + hamburger */}
+          <div className="flex md:hidden items-center gap-2">
+            <Link
+              href="/my-saved"
+              data-testid="link-my-saved-mobile"
+              className="relative p-2 text-muted-foreground hover:text-primary rounded-lg transition-colors"
+            >
+              <Bookmark className={`h-5 w-5 ${location === "/my-saved" ? "text-primary fill-current" : ""}`} />
+              {savedCount > 0 && (
+                <span className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-0.5 rounded-full bg-primary text-primary-foreground text-[9px] font-bold flex items-center justify-center leading-none">
+                  {savedCount > 99 ? "99+" : savedCount}
+                </span>
+              )}
+            </Link>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 text-foreground hover:bg-muted rounded-lg transition-colors"
+            >
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -74,6 +110,23 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/my-saved"
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center gap-2 px-3 py-3 rounded-lg text-lg font-medium ${
+                location === "/my-saved"
+                  ? "bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <Bookmark className="w-5 h-5" />
+              My Saved
+              {savedCount > 0 && (
+                <span className="ml-auto min-w-[22px] h-[22px] px-1.5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center">
+                  {savedCount}
+                </span>
+              )}
+            </Link>
             <div className="pt-4">
               <Link
                 href="/get-help"

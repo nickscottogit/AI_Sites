@@ -5,6 +5,7 @@ import { useServices } from "@/hooks/use-services";
 import { CATEGORY_LABELS, type Category } from "@shared/schema";
 import { Search, ExternalLink, Phone, Mail, ArrowLeft } from "lucide-react";
 import { TOPICS } from "@/data/topics";
+import { PinButton } from "@/components/PinButton";
 
 export default function Services() {
   const { data: services, isLoading } = useServices();
@@ -61,21 +62,33 @@ export default function Services() {
             {TOPICS.map((topic) => {
               const Icon = topic.icon;
               return (
-                <Link
-                  key={topic.id}
-                  href={`/services/${topic.id}`}
-                  data-testid={`button-topic-${topic.id}`}
-                  className={`group flex flex-col items-center justify-center gap-3 p-6 md:p-8 rounded-3xl border-2 ${topic.borderColor} bg-card ${topic.hoverColor} transition-all cursor-pointer aspect-square no-underline`}
-                >
-                  <div
-                    className={`w-16 h-16 md:w-20 md:h-20 rounded-2xl ${topic.color} flex items-center justify-center transition-transform group-hover:scale-110`}
+                <div key={topic.id} className="relative group/tile">
+                  <Link
+                    href={`/services/${topic.id}`}
+                    data-testid={`button-topic-${topic.id}`}
+                    className={`group flex flex-col items-center justify-center gap-3 p-6 md:p-8 rounded-3xl border-2 ${topic.borderColor} bg-card ${topic.hoverColor} transition-all cursor-pointer aspect-square no-underline w-full`}
                   >
-                    <Icon className="w-8 h-8 md:w-10 md:h-10" strokeWidth={1.8} />
-                  </div>
-                  <span className="font-display font-bold text-base md:text-lg text-foreground text-center leading-tight">
-                    {topic.name}
-                  </span>
-                </Link>
+                    <div
+                      className={`w-16 h-16 md:w-20 md:h-20 rounded-2xl ${topic.color} flex items-center justify-center transition-transform group-hover:scale-110`}
+                    >
+                      <Icon className="w-8 h-8 md:w-10 md:h-10" strokeWidth={1.8} />
+                    </div>
+                    <span className="font-display font-bold text-base md:text-lg text-foreground text-center leading-tight">
+                      {topic.name}
+                    </span>
+                  </Link>
+                  <PinButton
+                    item={{
+                      id: `topic-${topic.id}`,
+                      type: "topic",
+                      name: topic.name,
+                      description: topic.intro,
+                      topicId: topic.id,
+                      topicName: topic.name,
+                    }}
+                    className="absolute top-2.5 right-2.5 opacity-0 group-hover/tile:opacity-100 focus:opacity-100 transition-opacity"
+                  />
+                </div>
               );
             })}
           </div>
@@ -111,9 +124,20 @@ export default function Services() {
                   <div
                     key={service.id}
                     data-testid={`card-service-${service.id}`}
-                    className="bg-card border border-border rounded-2xl p-6 flex flex-col justify-between"
+                    className="relative bg-card border border-border rounded-2xl p-6 flex flex-col justify-between"
                   >
-                    <div>
+                    <PinButton
+                      item={{
+                        id: `service-${service.id}`,
+                        type: "service",
+                        name: service.name,
+                        description: service.description,
+                        phone: service.phone ?? undefined,
+                        url: service.officialLink ?? undefined,
+                      }}
+                      className="absolute top-4 right-4"
+                    />
+                    <div className="pr-10">
                       <span className="inline-block px-3 py-1 rounded-full bg-muted text-muted-foreground text-xs font-semibold mb-3 uppercase tracking-wide">
                         {CATEGORY_LABELS[service.category as Category]}
                       </span>

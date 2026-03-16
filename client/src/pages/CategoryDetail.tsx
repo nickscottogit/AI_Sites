@@ -12,10 +12,11 @@ import {
   Search,
   HelpCircle,
   PlusCircle,
+  MapPin,
 } from "lucide-react";
 import { getTopicById } from "@/data/topics";
 import type { Subcategory, SubcategoryResource } from "@/data/topics";
-import { MapPin } from "lucide-react";
+import { PinButton } from "@/components/PinButton";
 
 export default function CategoryDetail() {
   const params = useParams();
@@ -214,9 +215,25 @@ export default function CategoryDetail() {
             {displayResources.map((res, idx) => (
               <div
                 key={idx}
-                className="bg-card border border-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+                className="relative bg-card border border-border rounded-2xl p-4 pr-14 flex flex-col sm:flex-row sm:items-center gap-3"
                 data-testid={`resource-${idx}`}
               >
+                <PinButton
+                  item={{
+                    id: `resource-${topicId}-${res.name.toLowerCase().replace(/\s+/g, "-")}`,
+                    type: "resource",
+                    name: res.name,
+                    description: res.description,
+                    phone: res.phone,
+                    address: res.address,
+                    url: res.url || res.links?.[0]?.url,
+                    links: res.links,
+                    topicId,
+                    topicName: topic.name,
+                    subcategoryName: selectedNestedSub?.name || selectedSub?.name,
+                  }}
+                  className="absolute top-3 right-3"
+                />
                 <div className="flex-1 min-w-0">
                   <h3 className="font-display font-bold text-foreground">
                     {res.name}
@@ -284,8 +301,23 @@ export default function CategoryDetail() {
               {communityListings.map((sub) => (
                 <div
                   key={sub.id}
-                  className="bg-card border border-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+                  className="relative bg-card border border-border rounded-2xl p-4 pr-14 flex flex-col sm:flex-row sm:items-center gap-3"
                 >
+                  <PinButton
+                    item={{
+                      id: `submission-${sub.id}`,
+                      type: "submission",
+                      name: sub.businessName,
+                      description: sub.description ?? undefined,
+                      phone: sub.phone ?? undefined,
+                      address: sub.address ?? undefined,
+                      url: sub.website ?? undefined,
+                      topicId,
+                      topicName: topic.name,
+                      subcategoryName: selectedNestedSub?.name || selectedSub?.name,
+                    }}
+                    className="absolute top-3 right-3"
+                  />
                   <div className="flex-1 min-w-0">
                     <h3 className="font-display font-bold text-foreground">{sub.businessName}</h3>
                     {sub.description && <p className="text-sm text-muted-foreground">{sub.description}</p>}
@@ -367,9 +399,22 @@ export default function CategoryDetail() {
               <div
                 key={service.id}
                 data-testid={`card-service-${service.id}`}
-                className="bg-card border border-border rounded-2xl p-5"
+                className="relative bg-card border border-border rounded-2xl p-5"
               >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+                <PinButton
+                  item={{
+                    id: `service-${service.id}`,
+                    type: "service",
+                    name: service.name,
+                    description: service.description,
+                    phone: service.phone ?? undefined,
+                    url: service.officialLink ?? undefined,
+                    topicId,
+                    topicName: topic.name,
+                  }}
+                  className="absolute top-4 right-4"
+                />
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3 pr-10">
                   <div>
                     <h3 className="font-display font-bold text-lg text-foreground mb-1">
                       {service.name}

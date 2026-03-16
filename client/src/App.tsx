@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ScrollToTop from "@/components/ScrollToTop";
 import NotFound from "@/pages/not-found";
+import { PinnedProvider } from "@/context/pinned-context";
 
 import Home from "@/pages/Home";
 import Services from "@/pages/Services";
@@ -13,6 +14,7 @@ import GetHelp from "@/pages/GetHelp";
 import Contact from "@/pages/Contact";
 import Status from "@/pages/Status";
 import SubmitBusiness from "@/pages/SubmitBusiness";
+import MySaved from "@/pages/MySaved";
 import AdminLogin from "@/pages/admin/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
 
@@ -28,6 +30,7 @@ function Router() {
         <Route path="/contact" component={Contact} />
         <Route path="/status" component={Status} />
         <Route path="/submit-business" component={SubmitBusiness} />
+        <Route path="/my-saved" component={MySaved} />
         <Route path="/admin" component={AdminLogin} />
         <Route path="/admin/dashboard" component={AdminDashboard} />
         <Route component={NotFound} />
@@ -40,8 +43,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <PinnedProvider>
+          <Toaster />
+          <Router />
+        </PinnedProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
