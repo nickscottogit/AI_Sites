@@ -10,13 +10,16 @@ export function Footer() {
             <Link href="/" className="flex items-center gap-2.5 inline-flex mb-4">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-                  <path d="M9 21h6" />
-                  <path d="M10 21V10l-1 1" />
-                  <path d="M14 21V10l1 1" />
-                  <path d="M10 10h4" />
-                  <path d="M10 10l2-7 2 7" />
-                  <circle cx="12" cy="5" r="1.5" fill="currentColor" opacity="0.4" />
-                  <path d="M7 5h2M15 5h2" />
+                  <circle cx="12" cy="12" r="8" />
+                  <circle cx="12" cy="12" r="3" />
+                  <line x1="12" y1="4" x2="12" y2="9" />
+                  <line x1="12" y1="15" x2="12" y2="20" />
+                  <line x1="4" y1="12" x2="9" y2="12" />
+                  <line x1="15" y1="12" x2="20" y2="12" />
+                  <line x1="6.34" y1="6.34" x2="9.17" y2="9.17" />
+                  <line x1="14.83" y1="14.83" x2="17.66" y2="17.66" />
+                  <line x1="6.34" y1="17.66" x2="9.17" y2="14.83" />
+                  <line x1="14.83" y1="9.17" x2="17.66" y2="6.34" />
                 </svg>
               </div>
               <span className="font-display font-bold text-xl text-foreground">Cambridge Connect</span>
