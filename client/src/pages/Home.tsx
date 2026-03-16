@@ -70,18 +70,18 @@ export default function Home() {
   return (
     <Shell>
       <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-[-20px] animate-boat-rock">
+        <div className="absolute inset-0">
           <img
             src={lighthouseImg}
             alt="Cambridge Maryland waterfront at sunset"
-            className="w-full h-full object-cover scale-110"
+            className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628]/80 via-[#0a1628]/60 to-[#0a1628]/90" />
         </div>
 
         <WaterOverlay />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20 animate-boat-content">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20 animate-boat-rock">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md text-white/90 text-sm rounded-full border border-white/20 mb-8 animate-fade-in-down">
             <MapPin className="w-4 h-4" />
             <span>A local help guide for Cambridge, MD residents</span>
