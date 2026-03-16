@@ -120,14 +120,14 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
     const dx = elCenterX - mouse.x;
     const dy = elCenterY - mouse.y;
     const dist = Math.sqrt(dx * dx + dy * dy);
-    const radius = 120;
+    const radius = 250;
     if (dist < radius && dist > 0) {
-      const force = (1 - dist / radius) * 18;
+      const force = (1 - dist / radius) * 80;
       setOffset({ x: (dx / dist) * force, y: (dy / dist) * force });
     } else {
       setOffset((prev) => ({
-        x: prev.x * 0.9,
-        y: prev.y * 0.9,
+        x: prev.x * 0.85,
+        y: prev.y * 0.85,
       }));
     }
   }, [mouse]);
