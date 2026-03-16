@@ -14,7 +14,11 @@ import {
   FileText,
   AlertTriangle,
   Heart,
-  ShoppingBag
+  ShoppingBag,
+  Bug,
+  Trophy,
+  Zap,
+  Users,
 } from "lucide-react";
 import lighthouseImg from "@assets/cambridge-lighthouse-hero.png";
 
@@ -251,6 +255,72 @@ export default function Home() {
               >
                 Take the Survey <ArrowRight className="w-4 h-4" />
               </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 bg-background">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/30 dark:to-teal-950/30 border-2 border-emerald-200 dark:border-emerald-800 p-8 md:p-10">
+            <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-200/30 dark:bg-emerald-800/20 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-24 h-24 bg-teal-200/30 dark:bg-teal-800/20 rounded-full translate-y-1/2 -translate-x-1/2" />
+
+            <div className="relative flex flex-col md:flex-row items-center gap-6">
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center">
+                  <Bug className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
+                </div>
+                <div className="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center">
+                  <Trophy className="w-8 h-8 text-amber-600 dark:text-amber-400" />
+                </div>
+              </div>
+
+              <div className="flex-1 text-center md:text-left">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+                  <Users className="w-3 h-3" />
+                  Community Contributors
+                </div>
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">
+                  Help us make this site better
+                </h2>
+                <p className="text-muted-foreground text-base mb-5">
+                  Found a broken link, a typo, or something confusing? Report it and earn points on our Bug Hunters leaderboard. Every report helps the whole community.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center gap-3">
+                  <Link
+                    href="/report-bug"
+                    data-testid="link-report-bug"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold text-base hover:bg-emerald-700 transition-colors"
+                  >
+                    <Zap className="w-4 h-4" />
+                    Report a Bug
+                  </Link>
+                  <Link
+                    href="/bug-leaderboard"
+                    data-testid="link-bug-leaderboard"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 font-bold text-base hover:bg-emerald-100 dark:hover:bg-emerald-900/30 transition-colors"
+                  >
+                    <Trophy className="w-4 h-4" />
+                    View Leaderboard
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative mt-6 pt-5 border-t border-emerald-200/60 dark:border-emerald-800/60 grid grid-cols-3 gap-4 text-center">
+              <div>
+                <p className="text-emerald-600 dark:text-emerald-400 font-bold text-lg">+10 pts</p>
+                <p className="text-xs text-muted-foreground">minor bugs</p>
+              </div>
+              <div>
+                <p className="text-emerald-600 dark:text-emerald-400 font-bold text-lg">+15 pts</p>
+                <p className="text-xs text-muted-foreground">broken features</p>
+              </div>
+              <div>
+                <p className="text-emerald-600 dark:text-emerald-400 font-bold text-lg">+25 pts</p>
+                <p className="text-xs text-muted-foreground">critical issues</p>
+              </div>
             </div>
           </div>
         </div>
