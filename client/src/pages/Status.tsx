@@ -32,7 +32,7 @@ export default function Status() {
       <div className="flex-1 flex flex-col items-center py-20 px-4">
         <div className="max-w-xl w-full">
           <div className="text-center mb-10">
-            <h1 className="font-display text-4xl font-bold text-foreground mb-4">Check Request Status</h1>
+            <h1 className="font-display text-4xl font-bold text-foreground mb-4">Track Your Request</h1>
             <p className="text-lg text-muted-foreground">
               Enter your information below to check the status of a request you previously submitted.
             </p>

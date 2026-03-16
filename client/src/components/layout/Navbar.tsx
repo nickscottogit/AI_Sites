@@ -13,9 +13,8 @@ export function Navbar() {
     { href: "/", label: "Home" },
     { href: "/services", label: "Services" },
     { href: "/calendar", label: "Events" },
-    { href: "/deals", label: "Deals & Alerts" },
-    { href: "/submit-business", label: "Submit Your Business" },
-    { href: "/status", label: "Check Status" },
+    { href: "/deals", label: "Deals" },
+    { href: "/status", label: "Track Request" },
     { href: "/contact", label: "Contact" },
   ];
 

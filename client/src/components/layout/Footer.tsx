@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Landmark, Mail, MapPin, Bug, Trophy, Tag } from "lucide-react";
+import { Landmark, Mail, MapPin, Bug, Trophy } from "lucide-react";
 
 export function Footer() {
   return (
@@ -36,18 +36,12 @@ export function Footer() {
             <p className="text-sm font-semibold text-foreground mb-3 uppercase tracking-wider">Navigate</p>
             <ul className="flex flex-col gap-2.5">
               <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link></li>
-              <li><Link href="/services" className="text-sm text-muted-foreground hover:text-primary transition-colors">Browse Services</Link></li>
-              <li><Link href="/calendar" className="text-sm text-muted-foreground hover:text-primary transition-colors">Events Calendar</Link></li>
-              <li>
-                <Link href="/deals" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-deals">
-                  <Tag className="w-3.5 h-3.5" />
-                  Deals & Alerts
-                </Link>
-              </li>
-              <li><Link href="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">Get Help Form</Link></li>
-              <li><Link href="/status" className="text-sm text-muted-foreground hover:text-primary transition-colors">Check Status</Link></li>
-              <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact Us</Link></li>
-              <li><Link href="/admin" className="text-sm text-muted-foreground hover:text-primary transition-colors">Admin Login</Link></li>
+              <li><Link href="/services" className="text-sm text-muted-foreground hover:text-primary transition-colors">Services</Link></li>
+              <li><Link href="/calendar" className="text-sm text-muted-foreground hover:text-primary transition-colors">Events</Link></li>
+              <li><Link href="/deals" className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-deals">Deals & Alerts</Link></li>
+              <li><Link href="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">Get Help</Link></li>
+              <li><Link href="/status" className="text-sm text-muted-foreground hover:text-primary transition-colors">Track Request</Link></li>
+              <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link></li>
             </ul>
           </div>
 
@@ -67,13 +61,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/submit-business" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/submit-business" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   Submit a Business
                 </Link>
               </li>
               <li>
-                <Link href="/survey" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Take the Survey
+                <Link href="/survey" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Community Survey
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" className="text-sm text-muted-foreground/60 hover:text-muted-foreground transition-colors">
+                  Admin
                 </Link>
               </li>
             </ul>
