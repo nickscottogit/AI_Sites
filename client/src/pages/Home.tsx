@@ -82,6 +82,25 @@ function BoatWaves() {
   );
 }
 
+function FloatingText({ text, className = "", baseDelay = 0 }: { text: string; className?: string; baseDelay?: number }) {
+  return (
+    <span className={`inline-flex flex-wrap justify-center ${className}`}>
+      {text.split("").map((char, i) => (
+        <span
+          key={i}
+          className="inline-block"
+          style={{
+            animation: `letter-bob ${2.5 + (i % 5) * 0.3}s ease-in-out infinite`,
+            animationDelay: `${baseDelay + i * 0.08}s`,
+          }}
+        >
+          {char === " " ? "\u00A0" : char}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function WaterOverlay() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -134,31 +153,40 @@ export default function Home() {
 
         <WaterOverlay />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20 animate-boat-rock">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md text-white/90 text-sm rounded-full border border-white/20 mb-8 animate-fade-in-down">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20">
+          <div
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md text-white/90 text-sm rounded-full border border-white/20 mb-8 animate-fade-in-down"
+            style={{ animation: "fade-in-down 0.8s ease-out forwards, letter-bob 3.5s ease-in-out 1s infinite" }}
+          >
             <MapPin className="w-4 h-4" />
             <span>A local help guide for Cambridge, MD residents</span>
           </div>
 
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-fade-in-up" data-testid="hero-heading">
-            Your Neighbor on
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-blue-400">
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight" data-testid="hero-heading">
+            <FloatingText text="Your Neighbor on" baseDelay={0} />
+            <span
+              className="block text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-blue-400"
+              style={{ animation: "letter-bob 3s ease-in-out infinite", animationDelay: "0.15s" }}
+            >
               the Choptank
             </span>
           </h1>
 
-          <p className="font-display text-xl md:text-2xl text-white font-semibold mb-3 opacity-0 animate-fade-in-up-delay">
-            Access your city, all in one place
+          <p className="font-display text-xl md:text-2xl text-white font-semibold mb-3">
+            <FloatingText text="Access your city, all in one place" baseDelay={0.5} />
           </p>
-          <p className="text-base md:text-lg text-white/75 leading-relaxed max-w-2xl mx-auto mb-10 opacity-0 animate-fade-in-up-delay">
-            Whether you need to pay a bill, find out what's happening, or connect with local support, we're here to help.
+          <p className="text-base md:text-lg text-white/75 leading-relaxed max-w-2xl mx-auto mb-10">
+            <FloatingText text="Whether you need to pay a bill, find out what's happening," baseDelay={0.2} />
+            <br className="hidden sm:block" />
+            <FloatingText text="or connect with local support, we're here to help." baseDelay={0.6} />
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 animate-fade-in-up-delay-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/get-help"
               className="group w-full sm:w-auto px-8 py-4 rounded-xl bg-white text-[#1a3a5c] font-bold text-lg flex items-center justify-center gap-2 transition-all duration-300 hover:bg-white/90 hover:scale-105 hover:shadow-xl hover:shadow-white/10"
               data-testid="hero-get-help"
+              style={{ animation: "letter-bob 3s ease-in-out infinite", animationDelay: "0s" }}
             >
               Get Help
               <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
@@ -167,6 +195,7 @@ export default function Home() {
               href="/services"
               className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-bold text-lg flex items-center justify-center gap-2 transition-all duration-300 hover:bg-white/20 hover:scale-105"
               data-testid="hero-browse-services"
+              style={{ animation: "letter-bob 3.2s ease-in-out infinite", animationDelay: "0.4s" }}
             >
               <Compass className="w-5 h-5" />
               Browse Services
