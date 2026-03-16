@@ -639,7 +639,6 @@ export const TOPICS: Topic[] = [
           { name: "Foundation Fitness of Cambridge", address: "Cambridge, MD", phone: "410-901-3013" },
           { name: "Heirloom Athletics", address: "Cambridge, MD", phone: "410-463-1619" },
           { name: "Pauline F. & W. David Robbins Family YMCA", address: "201 Talbot Ave, Cambridge, MD", phone: "410-221-0505" },
-          { name: "Powerhouse Gym", address: "Cambridge, MD", phone: "410-901-3013" },
         ],
       },
       {
