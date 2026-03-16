@@ -9,17 +9,26 @@ export function Footer() {
           <div className="max-w-md">
             <Link href="/" className="flex items-center gap-2.5 inline-flex mb-4">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-                  <circle cx="12" cy="12" r="8" />
-                  <circle cx="12" cy="12" r="3" />
-                  <line x1="12" y1="4" x2="12" y2="9" />
-                  <line x1="12" y1="15" x2="12" y2="20" />
-                  <line x1="4" y1="12" x2="9" y2="12" />
-                  <line x1="15" y1="12" x2="20" y2="12" />
-                  <line x1="6.34" y1="6.34" x2="9.17" y2="9.17" />
-                  <line x1="14.83" y1="14.83" x2="17.66" y2="17.66" />
-                  <line x1="6.34" y1="17.66" x2="9.17" y2="14.83" />
-                  <line x1="14.83" y1="9.17" x2="17.66" y2="6.34" />
+                <svg viewBox="0 0 32 32" fill="none" className="h-5 w-5">
+                  <circle cx="16" cy="16" r="12" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="16" cy="16" r="10.5" stroke="currentColor" strokeWidth="0.8" opacity="0.4" />
+                  <circle cx="16" cy="16" r="4" stroke="currentColor" strokeWidth="1.8" />
+                  <circle cx="16" cy="16" r="1.5" fill="currentColor" opacity="0.5" />
+                  {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => {
+                    const rad = (angle * Math.PI) / 180;
+                    const ix = 16 + Math.cos(rad) * 4;
+                    const iy = 16 + Math.sin(rad) * 4;
+                    const ox = 16 + Math.cos(rad) * 12;
+                    const oy = 16 + Math.sin(rad) * 12;
+                    const kx = 16 + Math.cos(rad) * 13.8;
+                    const ky = 16 + Math.sin(rad) * 13.8;
+                    return (
+                      <g key={angle}>
+                        <line x1={ix} y1={iy} x2={ox} y2={oy} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                        <circle cx={kx} cy={ky} r="1.6" fill="currentColor" opacity="0.7" />
+                      </g>
+                    );
+                  })}
                 </svg>
               </div>
               <span className="font-display font-bold text-xl text-foreground">Cambridge Connect</span>
