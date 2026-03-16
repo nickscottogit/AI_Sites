@@ -29,6 +29,59 @@ import {
 } from "lucide-react";
 import lighthouseImg from "@assets/cambridge-lighthouse-hero.png";
 
+function BoatWaves() {
+  return (
+    <div className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-20 overflow-hidden">
+      <svg className="absolute bottom-0 w-[200%] h-28 animate-wave-swell-1" viewBox="0 0 2880 120" preserveAspectRatio="none" style={{ opacity: 0.25 }}>
+        <path fill="rgba(135,206,250,0.5)">
+          <animate
+            attributeName="d"
+            values="
+              M0,70 C120,40 240,90 360,60 C480,30 600,80 720,55 C840,30 960,75 1080,50 C1200,25 1320,70 1440,50 C1560,30 1680,75 1800,55 C1920,35 2040,80 2160,60 C2280,40 2400,75 2520,50 C2640,25 2760,65 2880,50 L2880,120 L0,120 Z;
+              M0,50 C120,75 240,35 360,65 C480,85 600,40 720,70 C840,90 960,45 1080,75 C1200,55 1320,35 1440,65 C1560,85 1680,40 1800,70 C1920,50 2040,35 2160,65 C2280,85 2400,45 2520,70 C2640,50 2760,35 2880,60 L2880,120 L0,120 Z;
+              M0,60 C120,30 240,80 360,45 C480,70 600,35 720,65 C840,40 960,85 1080,55 C1200,80 1320,40 1440,70 C1560,45 1680,80 1800,50 C1920,75 2040,40 2160,70 C2280,45 2400,80 2520,55 C2640,75 2760,40 2880,55 L2880,120 L0,120 Z;
+              M0,70 C120,40 240,90 360,60 C480,30 600,80 720,55 C840,30 960,75 1080,50 C1200,25 1320,70 1440,50 C1560,30 1680,75 1800,55 C1920,35 2040,80 2160,60 C2280,40 2400,75 2520,50 C2640,25 2760,65 2880,50 L2880,120 L0,120 Z"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+        </path>
+      </svg>
+
+      <svg className="absolute bottom-0 w-[200%] h-24 animate-wave-swell-2" viewBox="0 0 2880 120" preserveAspectRatio="none" style={{ opacity: 0.35 }}>
+        <path fill="rgba(100,180,230,0.4)">
+          <animate
+            attributeName="d"
+            values="
+              M0,65 C160,85 320,45 480,70 C640,90 800,50 960,75 C1120,55 1280,85 1440,65 C1600,45 1760,80 1920,60 C2080,85 2240,50 2400,70 C2560,45 2720,80 2880,60 L2880,120 L0,120 Z;
+              M0,80 C160,50 320,85 480,55 C640,35 800,75 960,50 C1120,80 1280,45 1440,75 C1600,90 1760,55 1920,80 C2080,50 2240,85 2400,55 C2560,80 2720,45 2880,70 L2880,120 L0,120 Z;
+              M0,55 C160,80 320,40 480,75 C640,55 800,85 960,60 C1120,40 1280,75 1440,55 C1600,80 1760,45 1920,70 C2080,55 2240,40 2400,75 C2560,55 2720,85 2880,65 L2880,120 L0,120 Z;
+              M0,65 C160,85 320,45 480,70 C640,90 800,50 960,75 C1120,55 1280,85 1440,65 C1600,45 1760,80 1920,60 C2080,85 2240,50 2400,70 C2560,45 2720,80 2880,60 L2880,120 L0,120 Z"
+            dur="8s"
+            begin="0.5s"
+            repeatCount="indefinite"
+          />
+        </path>
+      </svg>
+
+      <svg className="absolute bottom-0 w-[200%] h-20 animate-wave-swell-3" viewBox="0 0 2880 120" preserveAspectRatio="none" style={{ opacity: 0.6 }}>
+        <path fill="hsl(var(--background))">
+          <animate
+            attributeName="d"
+            values="
+              M0,75 C180,55 360,90 540,65 C720,45 900,80 1080,60 C1260,40 1440,75 1620,55 C1800,80 1980,50 2160,70 C2340,50 2520,80 2700,60 L2880,65 L2880,120 L0,120 Z;
+              M0,60 C180,80 360,50 540,75 C720,55 900,40 1080,70 C1260,85 1440,55 1620,75 C1800,50 1980,80 2160,55 C2340,75 2520,45 2700,70 L2880,55 L2880,120 L0,120 Z;
+              M0,70 C180,45 360,80 540,55 C720,80 900,50 1080,75 C1260,50 1440,80 1620,60 C1800,40 1980,75 2160,55 C2340,80 2520,50 2700,65 L2880,70 L2880,120 L0,120 Z;
+              M0,75 C180,55 360,90 540,65 C720,45 900,80 1080,60 C1260,40 1440,75 1620,55 C1800,80 1980,50 2160,70 C2340,50 2520,80 2700,60 L2880,65 L2880,120 L0,120 Z"
+            dur="8s"
+            begin="1s"
+            repeatCount="indefinite"
+          />
+        </path>
+      </svg>
+    </div>
+  );
+}
+
 function WaterOverlay() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -121,6 +174,7 @@ export default function Home() {
           </div>
         </div>
 
+        <BoatWaves />
       </section>
 
       <section className="py-20 bg-background relative">

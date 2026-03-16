@@ -154,6 +154,21 @@ export default {
           "66%": { opacity: "0.6", transform: "translateX(18px) translateY(-6px)" },
           "100%": { opacity: "0.5", transform: "translateX(0) translateY(0)" },
         },
+        "wave-swell-1": {
+          "0%": { transform: "translateX(0) translateY(0)" },
+          "50%": { transform: "translateX(-25%) translateY(-3px)" },
+          "100%": { transform: "translateX(0) translateY(0)" },
+        },
+        "wave-swell-2": {
+          "0%": { transform: "translateX(-10%) translateY(0)" },
+          "50%": { transform: "translateX(-40%) translateY(-2px)" },
+          "100%": { transform: "translateX(-10%) translateY(0)" },
+        },
+        "wave-swell-3": {
+          "0%": { transform: "translateX(-5%) translateY(0)" },
+          "50%": { transform: "translateX(-30%) translateY(-4px)" },
+          "100%": { transform: "translateX(-5%) translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -171,6 +186,9 @@ export default {
         "water-shimmer-3": "water-shimmer-3 6s ease-in-out infinite",
         "caustics-1": "caustics-1 7s ease-in-out infinite",
         "caustics-2": "caustics-2 9s ease-in-out infinite",
+        "wave-swell-1": "wave-swell-1 14s ease-in-out infinite",
+        "wave-swell-2": "wave-swell-2 10s ease-in-out infinite",
+        "wave-swell-3": "wave-swell-3 12s ease-in-out infinite",
       },
     },
   },
