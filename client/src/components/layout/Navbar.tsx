@@ -12,10 +12,9 @@ export function Navbar() {
   const links = [
     { href: "/", label: "Home" },
     { href: "/services", label: "Services" },
+    { href: "/calendar", label: "Events" },
     { href: "/submit-business", label: "Submit Your Business" },
     { href: "/status", label: "Check Status" },
-    { href: "/report-bug", label: "Report a Bug 🐛" },
-    { href: "/bug-leaderboard", label: "Bug Leaderboard 🏆" },
     { href: "/contact", label: "Contact" },
   ];
 

@@ -9,7 +9,10 @@ import {
   updateBusinessSubmissionSchema,
   insertSurveyResponseSchema,
   insertBugReportSchema,
+  insertEventSchema,
+  insertEventReminderSchema,
   type InsertService,
+  type InsertEvent,
 } from "@shared/schema";
 import { z } from "zod";
 
@@ -24,6 +27,279 @@ function requireAdmin(req: any, res: any, next: any) {
     return res.status(401).json({ message: "Unauthorized" });
   }
   next();
+}
+
+async function seedEvents() {
+  const existing = await storage.getEvents();
+  if (existing.length > 0) return;
+
+  const seedEventData: InsertEvent[] = [
+    {
+      title: "Cambridge City Council Meeting",
+      description: "Regular meeting of the Cambridge City Council. Public comment period available. Agenda posted 48 hours before meeting on the city website.",
+      date: "2026-03-23",
+      startTime: "7:00 PM",
+      endTime: "9:00 PM",
+      location: "Cambridge City Hall",
+      address: "305 Gay St, Cambridge, MD 21613",
+      calendar: "city-government",
+      color: "#3B82F6",
+      organizer: "City of Cambridge",
+      cost: "Free",
+    },
+    {
+      title: "Planning & Zoning Commission",
+      description: "Monthly meeting of the Planning and Zoning Commission to review development proposals, variance requests, and zoning amendments.",
+      date: "2026-04-01",
+      startTime: "6:00 PM",
+      endTime: "8:00 PM",
+      location: "Cambridge City Hall",
+      address: "305 Gay St, Cambridge, MD 21613",
+      calendar: "city-government",
+      color: "#3B82F6",
+      organizer: "City of Cambridge",
+      cost: "Free",
+    },
+    {
+      title: "Cambridge City Council Meeting",
+      description: "Regular meeting of the Cambridge City Council. Public comment period available.",
+      date: "2026-04-13",
+      startTime: "7:00 PM",
+      endTime: "9:00 PM",
+      location: "Cambridge City Hall",
+      address: "305 Gay St, Cambridge, MD 21613",
+      calendar: "city-government",
+      color: "#3B82F6",
+      organizer: "City of Cambridge",
+      cost: "Free",
+    },
+    {
+      title: "Cambridge Farmers Market",
+      description: "Weekly farmers market featuring local produce, baked goods, crafts, and more from Dorchester County farmers and artisans.",
+      date: "2026-03-21",
+      startTime: "9:00 AM",
+      endTime: "1:00 PM",
+      location: "Long Wharf Park",
+      address: "0 High St, Cambridge, MD 21613",
+      calendar: "community",
+      color: "#10B981",
+      organizer: "Cambridge Main Street",
+      cost: "Free to attend",
+    },
+    {
+      title: "Cambridge Farmers Market",
+      description: "Weekly farmers market featuring local produce, baked goods, crafts, and more from Dorchester County farmers and artisans.",
+      date: "2026-03-28",
+      startTime: "9:00 AM",
+      endTime: "1:00 PM",
+      location: "Long Wharf Park",
+      address: "0 High St, Cambridge, MD 21613",
+      calendar: "community",
+      color: "#10B981",
+      organizer: "Cambridge Main Street",
+      cost: "Free to attend",
+    },
+    {
+      title: "Cambridge Farmers Market",
+      description: "Weekly farmers market featuring local produce, baked goods, crafts, and more from Dorchester County farmers and artisans.",
+      date: "2026-04-04",
+      startTime: "9:00 AM",
+      endTime: "1:00 PM",
+      location: "Long Wharf Park",
+      address: "0 High St, Cambridge, MD 21613",
+      calendar: "community",
+      color: "#10B981",
+      organizer: "Cambridge Main Street",
+      cost: "Free to attend",
+    },
+    {
+      title: "Dorchester County Public Library Book Sale",
+      description: "Annual spring book sale at the Dorchester County Public Library. Thousands of books, DVDs, and audiobooks at bargain prices. Proceeds benefit library programs.",
+      date: "2026-04-11",
+      startTime: "10:00 AM",
+      endTime: "4:00 PM",
+      location: "Dorchester County Public Library",
+      address: "303 Gay St, Cambridge, MD 21613",
+      calendar: "library",
+      color: "#8B5CF6",
+      organizer: "Friends of the Library",
+      cost: "Free to attend",
+    },
+    {
+      title: "Storytime for Kids (Ages 3-5)",
+      description: "Interactive storytime with songs, crafts, and activities for preschool-aged children. No registration required.",
+      date: "2026-03-25",
+      startTime: "10:30 AM",
+      endTime: "11:15 AM",
+      location: "Dorchester County Public Library",
+      address: "303 Gay St, Cambridge, MD 21613",
+      calendar: "library",
+      color: "#8B5CF6",
+      organizer: "Dorchester County Public Library",
+      cost: "Free",
+    },
+    {
+      title: "Storytime for Kids (Ages 3-5)",
+      description: "Interactive storytime with songs, crafts, and activities for preschool-aged children. No registration required.",
+      date: "2026-04-01",
+      startTime: "10:30 AM",
+      endTime: "11:15 AM",
+      location: "Dorchester County Public Library",
+      address: "303 Gay St, Cambridge, MD 21613",
+      calendar: "library",
+      color: "#8B5CF6",
+      organizer: "Dorchester County Public Library",
+      cost: "Free",
+    },
+    {
+      title: "Senior Computer Help Lab",
+      description: "Drop-in computer help session for seniors. Library staff available to help with email, online forms, and basic computer skills.",
+      date: "2026-03-27",
+      startTime: "1:00 PM",
+      endTime: "3:00 PM",
+      location: "Dorchester County Public Library",
+      address: "303 Gay St, Cambridge, MD 21613",
+      calendar: "library",
+      color: "#8B5CF6",
+      organizer: "Dorchester County Public Library",
+      cost: "Free",
+    },
+    {
+      title: "Great Marsh Park Nature Walk",
+      description: "Guided nature walk through Great Marsh Park. Learn about local wildlife, wetlands ecology, and the Chesapeake Bay watershed. Wear comfortable shoes.",
+      date: "2026-04-05",
+      startTime: "9:00 AM",
+      endTime: "11:00 AM",
+      location: "Great Marsh Park",
+      address: "Sailwinds Park, Cambridge, MD 21613",
+      calendar: "parks-rec",
+      color: "#F59E0B",
+      organizer: "Dorchester County Parks & Rec",
+      cost: "Free",
+    },
+    {
+      title: "Youth Basketball Open Gym",
+      description: "Open gym basketball for youth ages 10-17. Adult supervision provided. Bring your own water bottle.",
+      date: "2026-03-22",
+      startTime: "2:00 PM",
+      endTime: "4:00 PM",
+      location: "Maces Lane Community Center",
+      address: "Maces Ln, Cambridge, MD 21613",
+      calendar: "parks-rec",
+      color: "#F59E0B",
+      organizer: "Dorchester County Parks & Rec",
+      cost: "Free",
+    },
+    {
+      title: "Youth Basketball Open Gym",
+      description: "Open gym basketball for youth ages 10-17. Adult supervision provided. Bring your own water bottle.",
+      date: "2026-03-29",
+      startTime: "2:00 PM",
+      endTime: "4:00 PM",
+      location: "Maces Lane Community Center",
+      address: "Maces Ln, Cambridge, MD 21613",
+      calendar: "parks-rec",
+      color: "#F59E0B",
+      organizer: "Dorchester County Parks & Rec",
+      cost: "Free",
+    },
+    {
+      title: "Free Blood Pressure Screening",
+      description: "Walk-in blood pressure screening provided by the Dorchester County Health Department. No appointment needed.",
+      date: "2026-03-26",
+      startTime: "10:00 AM",
+      endTime: "12:00 PM",
+      location: "Dorchester County Health Department",
+      address: "3 Cedar St, Cambridge, MD 21613",
+      calendar: "health-safety",
+      color: "#EF4444",
+      organizer: "Dorchester County Health Dept",
+      cost: "Free",
+    },
+    {
+      title: "Community CPR & First Aid Training",
+      description: "Free CPR and basic first aid certification class for Cambridge residents. Space is limited — pre-registration required by calling the fire department.",
+      date: "2026-04-08",
+      startTime: "6:00 PM",
+      endTime: "8:30 PM",
+      location: "Cambridge Volunteer Fire Dept",
+      address: "500 Academy St, Cambridge, MD 21613",
+      calendar: "health-safety",
+      color: "#EF4444",
+      organizer: "Cambridge Volunteer Fire Dept",
+      cost: "Free",
+    },
+    {
+      title: "Narcan Training & Distribution",
+      description: "Free Narcan training and distribution event. Learn how to recognize and respond to opioid overdoses. Open to all community members.",
+      date: "2026-04-15",
+      startTime: "5:00 PM",
+      endTime: "7:00 PM",
+      location: "Dorchester County Health Department",
+      address: "3 Cedar St, Cambridge, MD 21613",
+      calendar: "health-safety",
+      color: "#EF4444",
+      organizer: "Dorchester County Health Dept",
+      cost: "Free",
+    },
+    {
+      title: "Spring Clean-Up Day",
+      description: "Annual community spring clean-up. Volunteers needed to help clean streets, parks, and public spaces. Gloves and bags provided. Meet at City Hall parking lot.",
+      date: "2026-04-18",
+      startTime: "8:00 AM",
+      endTime: "12:00 PM",
+      location: "Cambridge City Hall (parking lot)",
+      address: "305 Gay St, Cambridge, MD 21613",
+      calendar: "community",
+      color: "#10B981",
+      organizer: "Cambridge Main Street",
+      cost: "Free",
+    },
+    {
+      title: "Sailwinds Park Concert Series: Opening Night",
+      description: "Kick off the spring concert series at Sailwinds Park with live local music. Bring your lawn chairs and blankets. Food vendors on site.",
+      date: "2026-04-25",
+      startTime: "5:00 PM",
+      endTime: "8:00 PM",
+      location: "Sailwinds Park",
+      address: "200 Byrn St, Cambridge, MD 21613",
+      calendar: "community",
+      color: "#10B981",
+      organizer: "Cambridge Main Street",
+      cost: "Free",
+    },
+    {
+      title: "Public Hearing: FY2027 City Budget",
+      description: "Public hearing on the proposed FY2027 City of Cambridge budget. Residents are encouraged to attend and provide input on city spending priorities.",
+      date: "2026-04-27",
+      startTime: "7:00 PM",
+      endTime: "9:00 PM",
+      location: "Cambridge City Hall",
+      address: "305 Gay St, Cambridge, MD 21613",
+      calendar: "city-government",
+      color: "#3B82F6",
+      organizer: "City of Cambridge",
+      cost: "Free",
+    },
+    {
+      title: "Fishing Derby for Kids",
+      description: "Annual kids fishing derby at Great Marsh Park. Ages 5-15. Prizes for biggest fish, most fish, and smallest fish. Rods and bait provided.",
+      date: "2026-05-02",
+      startTime: "8:00 AM",
+      endTime: "11:00 AM",
+      location: "Great Marsh Park",
+      address: "Sailwinds Park, Cambridge, MD 21613",
+      calendar: "parks-rec",
+      color: "#F59E0B",
+      organizer: "Dorchester County Parks & Rec",
+      cost: "Free",
+    },
+  ];
+
+  for (const evt of seedEventData) {
+    await storage.createEvent(evt);
+  }
+  console.log("Database seeded with community events.");
 }
 
 async function seedDatabase() {
@@ -136,6 +412,7 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   await seedDatabase();
+  await seedEvents();
 
   // === ADMIN AUTH ===
 
@@ -379,6 +656,51 @@ export async function registerRoutes(
       const results = await storage.getSurveyResults();
       res.json(results);
     } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // === EVENTS ===
+
+  app.get("/api/events", async (req, res) => {
+    try {
+      const { startDate, endDate, calendar } = req.query as {
+        startDate?: string;
+        endDate?: string;
+        calendar?: string;
+      };
+      const result = await storage.getEvents({ startDate, endDate, calendar });
+      res.json(result);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.get("/api/events/:id", async (req, res) => {
+    try {
+      const evt = await storage.getEvent(Number(req.params.id));
+      if (!evt) return res.status(404).json({ message: "Event not found" });
+      res.json(evt);
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/event-reminders", async (req, res) => {
+    try {
+      const parsed = insertEventReminderSchema.parse(req.body);
+      const event = await storage.getEvent(parsed.eventId);
+      if (!event) {
+        return res.status(404).json({ message: "Event not found" });
+      }
+      const created = await storage.createEventReminder(parsed);
+      res.status(201).json(created);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
       console.error(err);
       res.status(500).json({ message: "Internal server error" });
     }

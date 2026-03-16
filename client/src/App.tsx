@@ -18,6 +18,7 @@ import MySaved from "@/pages/MySaved";
 import Survey from "@/pages/Survey";
 import ReportBug from "@/pages/ReportBug";
 import BugLeaderboard from "@/pages/BugLeaderboard";
+import Calendar from "@/pages/Calendar";
 import AdminLogin from "@/pages/admin/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
 
@@ -35,6 +36,7 @@ function Router() {
         <Route path="/submit-business" component={SubmitBusiness} />
         <Route path="/my-saved" component={MySaved} />
         <Route path="/survey" component={Survey} />
+        <Route path="/calendar" component={Calendar} />
         <Route path="/report-bug" component={ReportBug} />
         <Route path="/bug-leaderboard" component={BugLeaderboard} />
         <Route path="/admin" component={AdminLogin} />

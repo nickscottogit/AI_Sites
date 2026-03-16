@@ -26,6 +26,12 @@ A resident-first web app for Cambridge, Maryland that helps residents find the r
 | `/get-help` | Intake form for residents |
 | `/contact` | Contact info page |
 | `/status` | Status tracker (residents look up their submissions) |
+| `/calendar` | Community events calendar with overlay filters |
+| `/submit-business` | Public business submission form |
+| `/my-saved` | Pinned/saved items (localStorage) |
+| `/survey` | Community survey (4-step) |
+| `/report-bug` | Bug report form (gamified) |
+| `/bug-leaderboard` | Bug hunters leaderboard |
 | `/admin` | Admin login |
 | `/admin/dashboard` | Admin dashboard (protected) |
 
@@ -43,6 +49,14 @@ A resident-first web app for Cambridge, Maryland that helps residents find the r
 4. **senior-services** — Senior Services
 5. **food-basic-help** — Food & Basic Help
 
+## Event Calendar Categories
+
+1. **city-government** — City Government (blue #3B82F6)
+2. **community** — Community Events (green #10B981)
+3. **library** — Library Programs (purple #8B5CF6)
+4. **parks-rec** — Parks & Recreation (orange #F59E0B)
+5. **health-safety** — Health & Safety (red #EF4444)
+
 ## Key Files
 
 ```
@@ -54,13 +68,17 @@ client/src/
 │   ├── GetHelp.tsx           # Intake form
 │   ├── Contact.tsx           # Contact page
 │   ├── Status.tsx            # Status tracker
+│   ├── Calendar.tsx          # Community events calendar
+│   ├── SubmitBusiness.tsx    # Business submission form
+│   ├── MySaved.tsx           # Pinned items page
+│   ├── Survey.tsx            # Community survey
+│   ├── ReportBug.tsx         # Bug report form
+│   ├── BugLeaderboard.tsx    # Bug leaderboard
 │   └── admin/
 │       ├── Login.tsx         # Admin login
 │       └── Dashboard.tsx     # Admin dashboard
-├── hooks/
-│   ├── use-services.ts       # Service API hooks
-│   ├── use-requests.ts       # Request/intake hooks
-│   └── use-admin.ts          # Admin auth hooks
+├── context/
+│   └── pinned-context.tsx    # Pin/save system (localStorage)
 ├── components/layout/
 │   ├── Navbar.tsx
 │   ├── Footer.tsx
@@ -85,6 +103,15 @@ shared/
 - `GET /api/services/:id` — Single service
 - `POST /api/requests` — Submit intake form
 - `POST /api/requests/status-lookup` — Look up request status by name+phone
+- `GET /api/events` — List events (supports `?startDate=`, `?endDate=`, `?calendar=`)
+- `GET /api/events/:id` — Single event
+- `POST /api/event-reminders` — Create reminder for event (validates event exists)
+- `POST /api/business-submissions` — Submit a business
+- `GET /api/business-submissions/approved` — List approved submissions
+- `POST /api/survey` — Submit survey response
+- `GET /api/survey/results` — Get survey aggregate results
+- `POST /api/bugs` — Submit a bug report
+- `GET /api/bugs/leaderboard` — Bug hunters leaderboard
 - `GET /api/admin/me` — Check if current session is admin
 
 ### Admin Only (requires session)
@@ -92,8 +119,20 @@ shared/
 - `GET /api/requests/:id` — Single submission
 - `PATCH /api/requests/:id` — Update status/notes/etc.
 - `GET /api/requests/export` — Download CSV
+- `GET /api/business-submissions` — List all submissions
+- `PATCH /api/business-submissions/:id` — Update status
 - `POST /api/admin/login` — Login with password
 - `POST /api/admin/logout` — Logout
+
+## Database Tables
+
+- `requests` — Intake form submissions
+- `services` — Service directory entries (seeded)
+- `business_submissions` — Community business submissions
+- `survey_responses` — Survey answers (jsonb)
+- `bug_reports` — Bug reports with severity and points
+- `events` — Community events (seeded with Cambridge events)
+- `event_reminders` — Event reminder signups (email/text)
 
 ## Environment Variables
 
@@ -104,7 +143,21 @@ shared/
 ## Design
 
 - Soft civic blue palette (`--primary: 210 60% 42%`)
+- Background: neutral grey (`--background: 0 0% 93%`); cards (`--card: 0 0% 97%`)
 - Font: DM Sans (body), Outfit (headings/display)
 - Dark mode supported
 - Mobile-responsive
 - Large accessible inputs for older adults
+
+## Pin/Save System
+
+- Uses localStorage key `cambridge_pinned_items`
+- PinnedItem types: "topic", "service", "resource", "submission"
+- PinButton component with hover visibility on tiles
+
+## Notes
+
+- All resource lists must be alphabetical; use real data only
+- Housing and Maintenance topic uses id `"shelter"` — do NOT change
+- Service data uses static JSON in topics.ts (not DB)
+- Bug report points: low=10, medium=15, critical=25

@@ -1,4 +1,4 @@
-import { pgTable, text, serial, boolean, timestamp, pgEnum, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, pgEnum, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -105,6 +105,33 @@ export const bugReports = pgTable("bug_reports", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const events = pgTable("events", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  date: text("date").notNull(),
+  startTime: text("start_time").notNull(),
+  endTime: text("end_time"),
+  location: text("location"),
+  address: text("address"),
+  calendar: text("calendar").notNull(),
+  color: text("color").notNull(),
+  link: text("link"),
+  cost: text("cost"),
+  organizer: text("organizer"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const eventReminders = pgTable("event_reminders", {
+  id: serial("id").primaryKey(),
+  eventId: integer("event_id").notNull(),
+  name: text("name").notNull(),
+  email: text("email"),
+  phone: text("phone"),
+  reminderType: text("reminder_type").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // === SCHEMAS ===
 
 export const insertRequestSchema = createInsertSchema(requests).omit({
@@ -182,6 +209,41 @@ export const insertBugReportSchema = z.object({
 
 export type BugReport = typeof bugReports.$inferSelect;
 export type InsertBugReport = z.infer<typeof insertBugReportSchema>;
+
+export const insertEventSchema = createInsertSchema(events).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertEventReminderSchema = z.object({
+  eventId: z.number(),
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email().optional().or(z.literal("")),
+  phone: z.string().optional().or(z.literal("")),
+  reminderType: z.enum(["email", "text"]),
+}).refine(
+  (data) => {
+    if (data.reminderType === "email") return !!data.email;
+    if (data.reminderType === "text") return !!data.phone;
+    return false;
+  },
+  { message: "Please provide an email or phone number based on your reminder preference" }
+);
+
+export type Event = typeof events.$inferSelect;
+export type InsertEvent = z.infer<typeof insertEventSchema>;
+export type EventReminder = typeof eventReminders.$inferSelect;
+export type InsertEventReminder = z.infer<typeof insertEventReminderSchema>;
+
+export const EVENT_CALENDARS = {
+  "city-government": { label: "City Government", color: "#3B82F6" },
+  "community": { label: "Community Events", color: "#10B981" },
+  "library": { label: "Library Programs", color: "#8B5CF6" },
+  "parks-rec": { label: "Parks & Recreation", color: "#F59E0B" },
+  "health-safety": { label: "Health & Safety", color: "#EF4444" },
+} as const;
+
+export type EventCalendar = keyof typeof EVENT_CALENDARS;
 
 export type Category =
   | "bills-payments"

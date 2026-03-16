@@ -5,6 +5,8 @@ import {
   businessSubmissions,
   surveyResponses,
   bugReports,
+  events,
+  eventReminders,
   type Request,
   type InsertRequest,
   type UpdateRequest,
@@ -16,8 +18,12 @@ import {
   type SurveyResponse,
   type BugReport,
   type InsertBugReport,
+  type Event,
+  type InsertEvent,
+  type EventReminder,
+  type InsertEventReminder,
 } from "@shared/schema";
-import { eq, ilike, or, and } from "drizzle-orm";
+import { eq, ilike, or, and, gte, lte } from "drizzle-orm";
 
 export interface IStorage {
   // Requests
@@ -44,6 +50,12 @@ export interface IStorage {
   // Bug Reports
   createBugReport(report: InsertBugReport): Promise<BugReport>;
   getBugLeaderboard(): Promise<Array<{ name: string; email?: string; points: number; count: number }>>;
+  // Events
+  getEvents(filters?: { startDate?: string; endDate?: string; calendar?: string }): Promise<Event[]>;
+  getEvent(id: number): Promise<Event | undefined>;
+  createEvent(event: InsertEvent): Promise<Event>;
+  // Event Reminders
+  createEventReminder(reminder: InsertEventReminder): Promise<EventReminder>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -228,6 +240,41 @@ export class DatabaseStorage implements IStorage {
       grouped[key].count += 1;
     }
     return Object.values(grouped).sort((a, b) => b.points - a.points);
+  }
+  async getEvents(filters?: { startDate?: string; endDate?: string; calendar?: string }): Promise<Event[]> {
+    if (!filters || (!filters.startDate && !filters.endDate && !filters.calendar)) {
+      return await db.select().from(events).orderBy(events.date);
+    }
+    const conditions = [];
+    if (filters.startDate) {
+      conditions.push(gte(events.date, filters.startDate));
+    }
+    if (filters.endDate) {
+      conditions.push(lte(events.date, filters.endDate));
+    }
+    if (filters.calendar) {
+      conditions.push(eq(events.calendar, filters.calendar));
+    }
+    return await db
+      .select()
+      .from(events)
+      .where(and(...conditions))
+      .orderBy(events.date);
+  }
+
+  async getEvent(id: number): Promise<Event | undefined> {
+    const [evt] = await db.select().from(events).where(eq(events.id, id));
+    return evt;
+  }
+
+  async createEvent(event: InsertEvent): Promise<Event> {
+    const [created] = await db.insert(events).values(event).returning();
+    return created;
+  }
+
+  async createEventReminder(reminder: InsertEventReminder): Promise<EventReminder> {
+    const [created] = await db.insert(eventReminders).values(reminder).returning();
+    return created;
   }
 }
 
