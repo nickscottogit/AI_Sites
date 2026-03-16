@@ -135,14 +135,20 @@ function RepelWord({ word, mouse, baseDelay, index, total, className: extraClass
   return (
     <span
       ref={ref}
-      className={`inline-block transition-transform duration-150 ease-out ${extraClass}`}
+      className="inline-block transition-transform duration-200 ease-out"
       style={{
-        animation: `letter-bob 4s ease-in-out infinite`,
-        animationDelay: `${baseDelay + (index / total) * 1.5}s`,
         transform: `translate(${offset.x}px, ${offset.y}px)`,
       }}
     >
-      {word}
+      <span
+        className={`inline-block ${extraClass}`}
+        style={{
+          animation: `letter-bob 4s ease-in-out infinite`,
+          animationDelay: `${baseDelay + (index / total) * 1.5}s`,
+        }}
+      >
+        {word}
+      </span>
     </span>
   );
 }
