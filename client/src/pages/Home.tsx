@@ -83,18 +83,19 @@ function BoatWaves() {
 }
 
 function FloatingText({ text, className = "", baseDelay = 0 }: { text: string; className?: string; baseDelay?: number }) {
+  const words = text.split(" ");
   return (
-    <span className={`inline-flex flex-wrap justify-center ${className}`}>
-      {text.split("").map((char, i) => (
+    <span className={`inline-flex flex-wrap justify-center gap-x-[0.3em] ${className}`}>
+      {words.map((word, i) => (
         <span
           key={i}
           className="inline-block"
           style={{
-            animation: `letter-bob ${2.5 + (i % 5) * 0.3}s ease-in-out infinite`,
-            animationDelay: `${baseDelay + i * 0.08}s`,
+            animation: `letter-bob ${2.8 + (i % 4) * 0.4}s ease-in-out infinite`,
+            animationDelay: `${baseDelay + i * 0.2}s`,
           }}
         >
-          {char === " " ? "\u00A0" : char}
+          {word}
         </span>
       ))}
     </span>
