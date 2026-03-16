@@ -166,11 +166,19 @@ export default function Home() {
 
           <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight" data-testid="hero-heading">
             <FloatingText text="Your Neighbor on" baseDelay={0} />
-            <span
-              className="block text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-blue-400"
-              style={{ animation: "letter-bob 3s ease-in-out infinite", animationDelay: "0.15s" }}
-            >
-              the Choptank
+            <span className="flex flex-wrap justify-center gap-x-[0.3em]">
+              {["the", "Choptank"].map((word, i) => (
+                <span
+                  key={i}
+                  className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-blue-400"
+                  style={{
+                    animation: `letter-bob 4s ease-in-out infinite`,
+                    animationDelay: `${0.3 + (i / 2) * 1.5}s`,
+                  }}
+                >
+                  {word}
+                </span>
+              ))}
             </span>
           </h1>
 
