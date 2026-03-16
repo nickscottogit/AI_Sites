@@ -233,6 +233,29 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="py-14 bg-background">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-orange-200 p-8 md:p-10 flex flex-col md:flex-row items-center gap-6">
+            <div className="text-5xl md:text-6xl shrink-0">🏙️</div>
+            <div className="flex-1 text-center md:text-left">
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">
+                What do <em>you</em> want in Cambridge?
+              </h2>
+              <p className="text-muted-foreground text-base mb-5">
+                Take our 60-second survey and help shape what comes next for our community. No account, no spam — just your voice.
+              </p>
+              <Link
+                href="/survey"
+                data-testid="link-take-survey"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-orange-500 text-white font-bold text-base hover:bg-orange-600 transition-colors"
+              >
+                Take the Survey <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#1a3a5c] to-[#0d2137]" />
         <div className="absolute inset-0 opacity-10">

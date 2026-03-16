@@ -1,4 +1,4 @@
-import { pgTable, text, serial, boolean, timestamp, pgEnum } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, boolean, timestamp, pgEnum, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -86,6 +86,12 @@ export const businessSubmissions = pgTable("business_submissions", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const surveyResponses = pgTable("survey_responses", {
+  id: serial("id").primaryKey(),
+  answers: jsonb("answers").notNull(),
+  submittedAt: timestamp("submitted_at").defaultNow(),
+});
+
 // === SCHEMAS ===
 
 export const insertRequestSchema = createInsertSchema(requests).omit({
@@ -142,6 +148,15 @@ export type InsertService = z.infer<typeof insertServiceSchema>;
 export type BusinessSubmission = typeof businessSubmissions.$inferSelect;
 export type InsertBusinessSubmission = z.infer<typeof insertBusinessSubmissionSchema>;
 export type UpdateBusinessSubmission = z.infer<typeof updateBusinessSubmissionSchema>;
+
+export type SurveyResponse = typeof surveyResponses.$inferSelect;
+
+export const insertSurveyResponseSchema = z.object({
+  needs_more: z.array(z.string()),
+  restaurant_type: z.string(),
+  downtown_motivation: z.string(),
+  dream: z.string().optional(),
+});
 
 export type Category =
   | "bills-payments"

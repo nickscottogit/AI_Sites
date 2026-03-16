@@ -7,6 +7,7 @@ import {
   updateRequestSchema,
   insertBusinessSubmissionSchema,
   updateBusinessSubmissionSchema,
+  insertSurveyResponseSchema,
   type InsertService,
 } from "@shared/schema";
 import { z } from "zod";
@@ -352,6 +353,31 @@ export async function registerRoutes(
       if (err instanceof z.ZodError) {
         return res.status(400).json({ message: err.errors[0].message });
       }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Survey routes
+  app.post("/api/survey", async (req, res) => {
+    try {
+      const parsed = insertSurveyResponseSchema.parse(req.body);
+      const result = await storage.createSurveyResponse(parsed as Record<string, unknown>);
+      res.status(201).json(result);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.get("/api/survey/results", async (_req, res) => {
+    try {
+      const results = await storage.getSurveyResults();
+      res.json(results);
+    } catch (err) {
+      console.error(err);
       res.status(500).json({ message: "Internal server error" });
     }
   });

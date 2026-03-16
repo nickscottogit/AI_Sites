@@ -3,6 +3,7 @@ import {
   requests,
   services,
   businessSubmissions,
+  surveyResponses,
   type Request,
   type InsertRequest,
   type UpdateRequest,
@@ -11,6 +12,7 @@ import {
   type BusinessSubmission,
   type InsertBusinessSubmission,
   type UpdateBusinessSubmission,
+  type SurveyResponse,
 } from "@shared/schema";
 import { eq, ilike, or, and } from "drizzle-orm";
 
@@ -33,6 +35,9 @@ export interface IStorage {
   getApprovedBusinessSubmissions(): Promise<BusinessSubmission[]>;
   createBusinessSubmission(submission: InsertBusinessSubmission): Promise<BusinessSubmission>;
   updateBusinessSubmission(id: number, updates: UpdateBusinessSubmission): Promise<BusinessSubmission>;
+  // Survey
+  createSurveyResponse(answers: Record<string, unknown>): Promise<{ id: number; responseNumber: number }>;
+  getSurveyResults(): Promise<{ totalResponses: number; results: Record<string, Record<string, number>> }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -161,6 +166,37 @@ export class DatabaseStorage implements IStorage {
       .where(eq(businessSubmissions.id, id))
       .returning();
     return updated;
+  }
+
+  async createSurveyResponse(answers: Record<string, unknown>): Promise<{ id: number; responseNumber: number }> {
+    const [created] = await db.insert(surveyResponses).values({ answers }).returning();
+    const all = await db.select().from(surveyResponses);
+    return { id: created.id, responseNumber: all.length };
+  }
+
+  async getSurveyResults(): Promise<{ totalResponses: number; results: Record<string, Record<string, number>> }> {
+    const all = await db.select().from(surveyResponses);
+    const totals: Record<string, Record<string, number>> = {
+      needs_more: {},
+      restaurant_type: {},
+      downtown_motivation: {},
+    };
+    for (const row of all) {
+      const a = row.answers as Record<string, unknown>;
+      // needs_more is an array
+      if (Array.isArray(a.needs_more)) {
+        for (const v of a.needs_more as string[]) {
+          totals.needs_more[v] = (totals.needs_more[v] || 0) + 1;
+        }
+      }
+      if (typeof a.restaurant_type === "string" && a.restaurant_type) {
+        totals.restaurant_type[a.restaurant_type] = (totals.restaurant_type[a.restaurant_type] || 0) + 1;
+      }
+      if (typeof a.downtown_motivation === "string" && a.downtown_motivation) {
+        totals.downtown_motivation[a.downtown_motivation] = (totals.downtown_motivation[a.downtown_motivation] || 0) + 1;
+      }
+    }
+    return { totalResponses: all.length, results: totals };
   }
 }
 

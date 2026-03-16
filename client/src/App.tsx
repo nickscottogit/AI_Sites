@@ -15,6 +15,7 @@ import Contact from "@/pages/Contact";
 import Status from "@/pages/Status";
 import SubmitBusiness from "@/pages/SubmitBusiness";
 import MySaved from "@/pages/MySaved";
+import Survey from "@/pages/Survey";
 import AdminLogin from "@/pages/admin/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
 
@@ -31,6 +32,7 @@ function Router() {
         <Route path="/status" component={Status} />
         <Route path="/submit-business" component={SubmitBusiness} />
         <Route path="/my-saved" component={MySaved} />
+        <Route path="/survey" component={Survey} />
         <Route path="/admin" component={AdminLogin} />
         <Route path="/admin/dashboard" component={AdminDashboard} />
         <Route component={NotFound} />
