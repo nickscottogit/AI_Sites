@@ -25,6 +25,9 @@ import {
   type Job,
   type InsertJob,
   jobs,
+  type JobSeeker,
+  type InsertJobSeeker,
+  jobSeekers,
   type Event,
   type InsertEvent,
   type EventReminder,
@@ -73,6 +76,9 @@ export interface IStorage {
   getJobs(filters?: { type?: string; search?: string }): Promise<Job[]>;
   getJob(id: number): Promise<Job | undefined>;
   createJob(job: InsertJob): Promise<Job>;
+  // Job Seekers
+  getJobSeekers(filters?: { type?: string; search?: string }): Promise<JobSeeker[]>;
+  createJobSeeker(seeker: InsertJobSeeker): Promise<JobSeeker>;
   // Deal Subscribers
   createDealSubscriber(sub: InsertDealSubscriber & { lookupToken: string }): Promise<DealSubscriber>;
   getDealSubscriberByToken(token: string): Promise<DealSubscriber | undefined>;
@@ -339,6 +345,31 @@ export class DatabaseStorage implements IStorage {
 
   async createJob(job: InsertJob): Promise<Job> {
     const [created] = await db.insert(jobs).values(job).returning();
+    return created;
+  }
+
+  async getJobSeekers(filters?: { type?: string; search?: string }): Promise<JobSeeker[]> {
+    let query = db.select().from(jobSeekers);
+    const conditions = [];
+    conditions.push(eq(jobSeekers.status, "active"));
+    if (filters?.search) {
+      const term = `%${filters.search}%`;
+      conditions.push(
+        or(
+          ilike(jobSeekers.name, term),
+          ilike(jobSeekers.about, term),
+          ilike(jobSeekers.skills, term),
+        )!
+      );
+    }
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions)) as any;
+    }
+    return query.orderBy(jobSeekers.createdAt);
+  }
+
+  async createJobSeeker(seeker: InsertJobSeeker): Promise<JobSeeker> {
+    const [created] = await db.insert(jobSeekers).values(seeker).returning();
     return created;
   }
 

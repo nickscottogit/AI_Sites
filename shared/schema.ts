@@ -180,6 +180,22 @@ export const jobs = pgTable("jobs", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const jobSeekers = pgTable("job_seekers", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email"),
+  phone: text("phone"),
+  jobTypes: text("job_types").array().notNull(),
+  skills: text("skills"),
+  experience: text("experience"),
+  availability: text("availability"),
+  preferredLocation: text("preferred_location"),
+  desiredPay: text("desired_pay"),
+  about: text("about").notNull(),
+  status: text("status").default("active"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const JOB_TYPES = [
   "Full-Time",
   "Part-Time",
@@ -356,6 +372,22 @@ export const insertJobSchema = z.object({
 
 export type Job = typeof jobs.$inferSelect;
 export type InsertJob = z.infer<typeof insertJobSchema>;
+
+export const insertJobSeekerSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  email: z.string().email("Please enter a valid email").optional().or(z.literal("")),
+  phone: z.string().optional().or(z.literal("")),
+  jobTypes: z.array(z.string()).min(1, "Select at least one job type"),
+  skills: z.string().optional().or(z.literal("")),
+  experience: z.string().optional().or(z.literal("")),
+  availability: z.string().optional().or(z.literal("")),
+  preferredLocation: z.string().optional().or(z.literal("")),
+  desiredPay: z.string().optional().or(z.literal("")),
+  about: z.string().min(20, "Tell us a bit more about yourself (at least 20 characters)"),
+});
+
+export type JobSeeker = typeof jobSeekers.$inferSelect;
+export type InsertJobSeeker = z.infer<typeof insertJobSeekerSchema>;
 
 export const insertEventSchema = createInsertSchema(events).omit({
   id: true,

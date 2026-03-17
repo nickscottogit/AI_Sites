@@ -11,6 +11,7 @@ import {
   insertBugReportSchema,
   insertCrimeReportSchema,
   insertJobSchema,
+  insertJobSeekerSchema,
   insertEventSchema,
   insertEventReminderSchema,
   insertDealSubscriberSchema,
@@ -773,6 +774,35 @@ export async function registerRoutes(
     try {
       const parsed = insertJobSchema.parse(req.body);
       const created = await storage.createJob(parsed);
+      res.status(201).json(created);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // === JOB SEEKERS (Looking for Work) ===
+
+  app.get("/api/job-seekers", async (req, res) => {
+    try {
+      const filters: { type?: string; search?: string } = {};
+      if (req.query.type) filters.type = req.query.type as string;
+      if (req.query.search) filters.search = req.query.search as string;
+      const seekers = await storage.getJobSeekers(filters);
+      res.json(seekers);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/job-seekers", async (req, res) => {
+    try {
+      const parsed = insertJobSeekerSchema.parse(req.body);
+      const created = await storage.createJobSeeker(parsed);
       res.status(201).json(created);
     } catch (err) {
       if (err instanceof z.ZodError) {
