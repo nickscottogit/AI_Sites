@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { Link } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 import { useServices } from "@/hooks/use-services";
@@ -6,6 +6,173 @@ import { CATEGORY_LABELS, type Category } from "@shared/schema";
 import { Search, ExternalLink, Phone, Mail, ArrowLeft } from "lucide-react";
 import { TOPICS } from "@/data/topics";
 import { PinButton } from "@/components/PinButton";
+
+function RealisticCar({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 20" fill="none" className={className}>
+      <path d="M8 14h32v2c0 1-1 2-2 2H10c-1 0-2-1-2-2v-2z" fill="hsl(var(--primary))" />
+      <path d="M6 10h36c2 0 3 1 3 2v2H3v-2c0-1 1-2 3-2z" fill="hsl(var(--primary))" opacity="0.9" />
+      <path d="M12 10l3-6h14l5 6H12z" fill="hsl(210 60% 70%)" opacity="0.5" />
+      <path d="M14 10l2.5-5h11l4 5" stroke="hsl(var(--primary))" strokeWidth="0.8" fill="none" opacity="0.6" />
+      <line x1="22" y1="4.5" x2="22" y2="10" stroke="hsl(var(--primary))" strokeWidth="0.6" opacity="0.4" />
+      <rect x="3" y="11" width="4" height="1.5" rx="0.5" fill="hsl(45 90% 65%)" opacity="0.9" />
+      <rect x="41" y="11" width="4" height="1.5" rx="0.5" fill="hsl(0 80% 55%)" opacity="0.9" />
+      <circle cx="12" cy="16" r="3" fill="hsl(0 0% 25%)" />
+      <circle cx="12" cy="16" r="1.8" fill="hsl(0 0% 40%)" />
+      <circle cx="12" cy="16" r="0.8" fill="hsl(0 0% 60%)" />
+      <circle cx="36" cy="16" r="3" fill="hsl(0 0% 25%)" />
+      <circle cx="36" cy="16" r="1.8" fill="hsl(0 0% 40%)" />
+      <circle cx="36" cy="16" r="0.8" fill="hsl(0 0% 60%)" />
+      <path d="M6 10.5h36" stroke="hsl(var(--primary))" strokeWidth="0.3" opacity="0.3" />
+    </svg>
+  );
+}
+
+function TracingCar({ children }: { children: React.ReactNode }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const carRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const car = carRef.current;
+    if (!container || !car) return;
+
+    type CardRect = { cx: number; cy: number; left: number; top: number; right: number; bottom: number; index: number };
+
+    let cardRects: CardRect[] = [];
+    let currentCard = 0;
+    let progress = 0;
+    let visitedSet = new Set<number>();
+    let animFrame = 0;
+
+    const measureCards = () => {
+      const cardEls = container.querySelectorAll("[data-testid^='button-topic-']");
+      const cRect = container.getBoundingClientRect();
+      cardRects = [];
+      cardEls.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        const pad = 6;
+        cardRects.push({
+          cx: r.left - cRect.left + r.width / 2,
+          cy: r.top - cRect.top + r.height / 2,
+          left: r.left - cRect.left - pad,
+          top: r.top - cRect.top - pad,
+          right: r.left - cRect.left + r.width + pad,
+          bottom: r.top - cRect.top + r.height + pad,
+          index: i,
+        });
+      });
+      if (cardRects.length > 0 && currentCard >= cardRects.length) currentCard = 0;
+    };
+
+    const findNearest = (fromIdx: number): number => {
+      if (visitedSet.size >= cardRects.length) visitedSet.clear();
+      const from = cardRects[fromIdx];
+      let best = -1;
+      let bestDist = Infinity;
+      for (let i = 0; i < cardRects.length; i++) {
+        if (i === fromIdx || visitedSet.has(i)) continue;
+        const dx = cardRects[i].cx - from.cx;
+        const dy = cardRects[i].cy - from.cy;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < bestDist) { bestDist = d; best = i; }
+      }
+      if (best === -1) {
+        visitedSet.clear();
+        return (fromIdx + 1) % cardRects.length;
+      }
+      return best;
+    };
+
+    const getPointOnPerimeter = (card: CardRect, t: number): { x: number; y: number } => {
+      const w = card.right - card.left;
+      const h = card.bottom - card.top;
+      const perimeter = 2 * (w + h);
+      const d = ((t % 1) + 1) % 1 * perimeter;
+
+      if (d < w) return { x: card.left + d, y: card.top };
+      if (d < w + h) return { x: card.right, y: card.top + (d - w) };
+      if (d < 2 * w + h) return { x: card.right - (d - w - h), y: card.bottom };
+      return { x: card.left, y: card.bottom - (d - 2 * w - h) };
+    };
+
+    measureCards();
+    window.addEventListener("resize", measureCards);
+
+    let transitioning = false;
+    let transFrom = { x: 0, y: 0 };
+    let transTo = { x: 0, y: 0 };
+    let transProgress = 0;
+
+    const speed = 0.004;
+    const transSpeed = 0.03;
+
+    const tick = () => {
+      if (cardRects.length === 0) {
+        animFrame = requestAnimationFrame(tick);
+        return;
+      }
+
+      let x: number, y: number, angle: number;
+
+      if (transitioning) {
+        transProgress += transSpeed;
+        if (transProgress >= 1) {
+          transitioning = false;
+          progress = 0;
+          transProgress = 1;
+        }
+        const ease = transProgress < 0.5
+          ? 2 * transProgress * transProgress
+          : 1 - Math.pow(-2 * transProgress + 2, 2) / 2;
+        x = transFrom.x + (transTo.x - transFrom.x) * ease;
+        y = transFrom.y + (transTo.y - transFrom.y) * ease;
+        angle = Math.atan2(transTo.y - transFrom.y, transTo.x - transFrom.x) * (180 / Math.PI);
+      } else {
+        progress += speed;
+        if (progress >= 1) {
+          visitedSet.add(currentCard);
+          const prevCard = currentCard;
+          currentCard = findNearest(currentCard);
+          const fromPt = getPointOnPerimeter(cardRects[prevCard], 1);
+          const toPt = getPointOnPerimeter(cardRects[currentCard], 0);
+          transFrom = fromPt;
+          transTo = toPt;
+          transProgress = 0;
+          transitioning = true;
+          progress = 0;
+        }
+        const pt = getPointOnPerimeter(cardRects[currentCard], progress);
+        const pt2 = getPointOnPerimeter(cardRects[currentCard], progress + 0.01);
+        x = pt.x;
+        y = pt.y;
+        angle = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * (180 / Math.PI);
+      }
+
+      car.style.transform = `translate(${x - 20}px, ${y - 8}px) rotate(${angle}deg)`;
+      animFrame = requestAnimationFrame(tick);
+    };
+
+    animFrame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(animFrame);
+      window.removeEventListener("resize", measureCards);
+    };
+  }, []);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <div
+        ref={carRef}
+        className="absolute z-20 pointer-events-none"
+        style={{ willChange: "transform" }}
+      >
+        <RealisticCar className="w-10 h-5 drop-shadow-lg" />
+      </div>
+      {children}
+    </div>
+  );
+}
 
 export default function Services() {
   const { data: services, isLoading } = useServices();
@@ -55,6 +222,7 @@ export default function Services() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         {!isSearching ? (
+          <TracingCar>
           <div
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5"
             data-testid="topic-grid"
@@ -92,6 +260,7 @@ export default function Services() {
               );
             })}
           </div>
+          </TracingCar>
         ) : (
           <div>
             <button

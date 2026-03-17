@@ -228,109 +228,6 @@ function Windmill({ side }: { side: "left" | "right" }) {
   );
 }
 
-function TracingCar({ children }: { children: React.ReactNode }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const carRef = useRef<HTMLDivElement>(null);
-  const progress = useRef(0);
-  const animFrame = useRef<number>(0);
-  const cards = useRef<DOMRect[]>([]);
-  const pathPoints = useRef<{ x: number; y: number; angle: number }[]>([]);
-
-  useEffect(() => {
-    const buildPath = () => {
-      const container = containerRef.current;
-      if (!container) return;
-      const cardEls = container.querySelectorAll("[data-testid^='feature-card-']");
-      const containerRect = container.getBoundingClientRect();
-      const pts: { x: number; y: number; angle: number }[] = [];
-
-      cardEls.forEach((card) => {
-        const r = card.getBoundingClientRect();
-        const left = r.left - containerRect.left;
-        const top = r.top - containerRect.top;
-        const right = left + r.width;
-        const bottom = top + r.height;
-        const pad = 4;
-
-        pts.push({ x: left - pad, y: top - pad, angle: 0 });
-        pts.push({ x: right + pad, y: top - pad, angle: 0 });
-        pts.push({ x: right + pad, y: bottom + pad, angle: 90 });
-        pts.push({ x: left - pad, y: bottom + pad, angle: 180 });
-      });
-
-      if (pts.length === 0) return;
-
-      const segments: { x: number; y: number; angle: number }[] = [];
-      for (let c = 0; c < cardEls.length; c++) {
-        const base = c * 4;
-        const tl = pts[base];
-        const tr = pts[base + 1];
-        const br = pts[base + 2];
-        const bl = pts[base + 3];
-        const steps = 40;
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          segments.push({ x: tl.x + (tr.x - tl.x) * t, y: tl.y, angle: 0 });
-        }
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          segments.push({ x: tr.x, y: tr.y + (br.y - tr.y) * t, angle: 90 });
-        }
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          segments.push({ x: br.x + (bl.x - br.x) * t, y: br.y, angle: 180 });
-        }
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          segments.push({ x: bl.x, y: bl.y + (tl.y - bl.y) * t, angle: 270 });
-        }
-      }
-
-      pathPoints.current = segments;
-    };
-
-    buildPath();
-    window.addEventListener("resize", buildPath);
-
-    const tick = () => {
-      const car = carRef.current;
-      if (!car || pathPoints.current.length === 0) {
-        animFrame.current = requestAnimationFrame(tick);
-        return;
-      }
-
-      progress.current = (progress.current + 0.3) % pathPoints.current.length;
-      const idx = Math.floor(progress.current);
-      const pt = pathPoints.current[idx];
-      const nextPt = pathPoints.current[(idx + 1) % pathPoints.current.length];
-
-      const angle = Math.atan2(nextPt.y - pt.y, nextPt.x - pt.x) * (180 / Math.PI);
-
-      car.style.transform = `translate(${pt.x - 12}px, ${pt.y - 12}px) rotate(${angle}deg)`;
-      animFrame.current = requestAnimationFrame(tick);
-    };
-
-    animFrame.current = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(animFrame.current);
-      window.removeEventListener("resize", buildPath);
-    };
-  }, []);
-
-  return (
-    <div ref={containerRef} className="relative">
-      <div
-        ref={carRef}
-        className="absolute z-20 pointer-events-none"
-        style={{ willChange: "transform" }}
-      >
-        <Car className="w-6 h-6 text-primary drop-shadow-md" />
-      </div>
-      {children}
-    </div>
-  );
-}
-
 function WaterOverlay() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -464,7 +361,6 @@ export default function Home() {
             </p>
           </div>
 
-          <TracingCar>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
               {
@@ -536,7 +432,6 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          </TracingCar>
         </div>
       </section>
 
