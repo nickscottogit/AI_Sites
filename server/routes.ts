@@ -9,6 +9,7 @@ import {
   updateBusinessSubmissionSchema,
   insertSurveyResponseSchema,
   insertBugReportSchema,
+  insertCrimeReportSchema,
   insertEventSchema,
   insertEventReminderSchema,
   insertDealSubscriberSchema,
@@ -715,6 +716,22 @@ export async function registerRoutes(
     try {
       const parsed = insertBugReportSchema.parse(req.body);
       const created = await storage.createBugReport(parsed);
+      res.status(201).json(created);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // === CRIME REPORTS ===
+
+  app.post("/api/crime-reports", async (req, res) => {
+    try {
+      const parsed = insertCrimeReportSchema.parse(req.body);
+      const created = await storage.createCrimeReport(parsed);
       res.status(201).json(created);
     } catch (err) {
       if (err instanceof z.ZodError) {

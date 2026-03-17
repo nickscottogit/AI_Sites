@@ -5,6 +5,7 @@ import {
   businessSubmissions,
   surveyResponses,
   bugReports,
+  crimeReports,
   events,
   eventReminders,
   dealSubscribers,
@@ -19,6 +20,8 @@ import {
   type SurveyResponse,
   type BugReport,
   type InsertBugReport,
+  type CrimeReport,
+  type InsertCrimeReport,
   type Event,
   type InsertEvent,
   type EventReminder,
@@ -60,6 +63,9 @@ export interface IStorage {
   createEvent(event: InsertEvent): Promise<Event>;
   // Event Reminders
   createEventReminder(reminder: InsertEventReminder): Promise<EventReminder>;
+  // Crime Reports
+  createCrimeReport(report: InsertCrimeReport): Promise<CrimeReport>;
+  getCrimeReports(): Promise<CrimeReport[]>;
   // Deal Subscribers
   createDealSubscriber(sub: InsertDealSubscriber & { lookupToken: string }): Promise<DealSubscriber>;
   getDealSubscriberByToken(token: string): Promise<DealSubscriber | undefined>;
@@ -285,6 +291,15 @@ export class DatabaseStorage implements IStorage {
   async createEventReminder(reminder: InsertEventReminder): Promise<EventReminder> {
     const [created] = await db.insert(eventReminders).values(reminder).returning();
     return created;
+  }
+
+  async createCrimeReport(report: InsertCrimeReport): Promise<CrimeReport> {
+    const [created] = await db.insert(crimeReports).values(report).returning();
+    return created;
+  }
+
+  async getCrimeReports(): Promise<CrimeReport[]> {
+    return db.select().from(crimeReports).orderBy(crimeReports.createdAt);
   }
 
   async createDealSubscriber(sub: InsertDealSubscriber & { lookupToken: string }): Promise<DealSubscriber> {

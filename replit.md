@@ -31,6 +31,7 @@ A resident-first web app for Cambridge, Maryland that helps residents find the r
 | `/my-saved` | Pinned/saved items (localStorage) |
 | `/survey` | Community survey (4-step) |
 | `/deals` | Deal/promotion alert subscription service |
+| `/report-crime` | Non-emergency crime report form |
 | `/report-bug` | Bug report form (gamified) |
 | `/bug-leaderboard` | Bug hunters leaderboard |
 | `/admin` | Admin login |

@@ -105,6 +105,25 @@ export const bugReports = pgTable("bug_reports", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const crimeReports = pgTable("crime_reports", {
+  id: serial("id").primaryKey(),
+  reporterName: text("reporter_name"),
+  reporterEmail: text("reporter_email"),
+  reporterPhone: text("reporter_phone"),
+  anonymous: boolean("anonymous").default(false),
+  crimeType: text("crime_type").notNull(),
+  description: text("description").notNull(),
+  location: text("location"),
+  dateOccurred: text("date_occurred"),
+  timeOccurred: text("time_occurred"),
+  suspectsDescription: text("suspects_description"),
+  vehicleDescription: text("vehicle_description"),
+  witnessInfo: text("witness_info"),
+  evidenceNotes: text("evidence_notes"),
+  status: text("status").default("submitted"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const events = pgTable("events", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
@@ -261,6 +280,39 @@ export const insertBugReportSchema = z.object({
 
 export type BugReport = typeof bugReports.$inferSelect;
 export type InsertBugReport = z.infer<typeof insertBugReportSchema>;
+
+export const CRIME_TYPES = [
+  "Theft / Larceny",
+  "Burglary / Break-in",
+  "Vandalism / Property Damage",
+  "Assault",
+  "Fraud / Scam",
+  "Drug Activity",
+  "Harassment / Threats",
+  "Vehicle Theft / Break-in",
+  "Trespassing",
+  "Suspicious Activity",
+  "Other",
+] as const;
+
+export const insertCrimeReportSchema = z.object({
+  reporterName: z.string().optional().or(z.literal("")),
+  reporterEmail: z.string().email("Please enter a valid email").optional().or(z.literal("")),
+  reporterPhone: z.string().optional().or(z.literal("")),
+  anonymous: z.boolean().default(false),
+  crimeType: z.string().min(1, "Please select a crime type"),
+  description: z.string().min(20, "Please provide at least 20 characters describing what happened"),
+  location: z.string().optional().or(z.literal("")),
+  dateOccurred: z.string().optional().or(z.literal("")),
+  timeOccurred: z.string().optional().or(z.literal("")),
+  suspectsDescription: z.string().optional().or(z.literal("")),
+  vehicleDescription: z.string().optional().or(z.literal("")),
+  witnessInfo: z.string().optional().or(z.literal("")),
+  evidenceNotes: z.string().optional().or(z.literal("")),
+});
+
+export type CrimeReport = typeof crimeReports.$inferSelect;
+export type InsertCrimeReport = z.infer<typeof insertCrimeReportSchema>;
 
 export const insertEventSchema = createInsertSchema(events).omit({
   id: true,

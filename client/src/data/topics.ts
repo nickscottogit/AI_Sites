@@ -11,6 +11,7 @@ import {
   HeartPulse,
   Sparkles,
   GraduationCap,
+  Shield,
 } from "lucide-react";
 import type { Category } from "@shared/schema";
 
@@ -813,6 +814,96 @@ export const TOPICS: Topic[] = [
     ],
     searchTerms: ["education", "school", "college", "tutoring", "training", "learning"],
     categories: [] as Category[],
+  },
+  {
+    id: "safety",
+    name: "Safety & Crime",
+    icon: Shield,
+    color: "bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400",
+    borderColor: "border-red-200 dark:border-red-800",
+    hoverColor: "hover:bg-red-50 dark:hover:bg-red-900/20",
+    intro: "Report crimes, safety concerns, and access local law enforcement resources.",
+    subcategories: [
+      {
+        id: "report-crime",
+        name: "Report a Crime",
+        description: "File a non-emergency crime report or tip",
+        searchTerms: ["crime", "report", "theft", "vandalism", "assault", "robbery", "burglary"],
+        resources: [
+          {
+            name: "Cambridge Police Department",
+            description: "Non-emergency police line for reporting crimes",
+            phone: "410-228-3333",
+            address: "631 Race St, Cambridge, MD 21613",
+          },
+          {
+            name: "Report a Crime Online",
+            description: "Submit a non-emergency crime report through Cambridge Connect",
+            url: "/report-crime",
+            linkLabel: "File a Report",
+          },
+          {
+            name: "Maryland Crime Stoppers",
+            description: "Submit anonymous tips about crimes",
+            phone: "1-866-7LOCKUP",
+            url: "https://www.metrocrimestoppers.org",
+            linkLabel: "Submit Tip",
+          },
+        ],
+      },
+      {
+        id: "emergency",
+        name: "Emergency Services",
+        description: "Emergency contacts and 911 information",
+        searchTerms: ["emergency", "911", "fire", "ambulance", "ems"],
+        resources: [
+          {
+            name: "Emergency — Call 911",
+            description: "For immediate life-threatening emergencies, always call 911",
+          },
+          {
+            name: "Dorchester County Sheriff's Office",
+            description: "County law enforcement",
+            phone: "410-228-1044",
+            address: "829 Fieldcrest Rd, Cambridge, MD 21613",
+          },
+          {
+            name: "Cambridge Fire Department",
+            description: "Local fire and rescue services",
+            phone: "410-228-3344",
+          },
+        ],
+      },
+      {
+        id: "safety-concerns",
+        name: "Safety Concerns",
+        description: "Report neighborhood safety issues and concerns",
+        searchTerms: ["safety", "suspicious", "noise", "harassment", "domestic", "drug"],
+        resources: [
+          {
+            name: "Report Suspicious Activity",
+            description: "Contact Cambridge PD to report suspicious behavior",
+            phone: "410-228-3333",
+          },
+          {
+            name: "Domestic Violence Hotline",
+            description: "24/7 confidential support for domestic violence",
+            phone: "1-800-799-7233",
+            url: "https://www.thehotline.org",
+            linkLabel: "Get Help",
+          },
+          {
+            name: "For All Seasons",
+            description: "Local behavioral health and rape crisis center serving Dorchester County",
+            phone: "410-822-1018",
+            url: "https://www.forallseasonsinc.org",
+            linkLabel: "Visit",
+          },
+        ],
+      },
+    ],
+    searchTerms: ["crime", "police", "safety", "emergency", "report", "911", "sheriff", "theft", "vandalism"],
+    categories: ["report-issue"] as Category[],
   },
 ];
 
