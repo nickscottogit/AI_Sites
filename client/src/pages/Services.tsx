@@ -103,9 +103,10 @@ function TracingCar({ children }: { children: React.ReactNode }) {
     let transFrom = { x: 0, y: 0 };
     let transTo = { x: 0, y: 0 };
     let transProgress = 0;
+    let transDuration = 0;
 
     const speed = 0.0015;
-    const transSpeed = 0.012;
+    const averagePerimeterLength = 600; // Typical card perimeter in pixels
 
     const tick = () => {
       if (cardRects.length === 0) {
@@ -116,7 +117,7 @@ function TracingCar({ children }: { children: React.ReactNode }) {
       let x: number, y: number, angle: number;
 
       if (transitioning) {
-        transProgress += transSpeed;
+        transProgress += 1 / transDuration;
         if (transProgress >= 1) {
           transitioning = false;
           progress = 0;
@@ -138,6 +139,18 @@ function TracingCar({ children }: { children: React.ReactNode }) {
           const toPt = getPointOnPerimeter(cardRects[currentCard], 0);
           transFrom = fromPt;
           transTo = toPt;
+          
+          // Calculate distance between tiles
+          const dx = toPt.x - fromPt.x;
+          const dy = toPt.y - fromPt.y;
+          const transDistance = Math.sqrt(dx * dx + dy * dy);
+          
+          // Calculate how long the transition should take to maintain constant velocity
+          // speed * averagePerimeterLength gives pixels per frame on the perimeter
+          // transDuration = transDistance / (pixels per frame)
+          const pixelsPerFrame = speed * averagePerimeterLength;
+          transDuration = Math.max(transDistance / pixelsPerFrame, 1); // At least 1 frame
+          
           transProgress = 0;
           transitioning = true;
           progress = 0;
