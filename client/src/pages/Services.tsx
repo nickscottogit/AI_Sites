@@ -104,8 +104,8 @@ function TracingCar({ children }: { children: React.ReactNode }) {
     let transTo = { x: 0, y: 0 };
     let transProgress = 0;
 
-    const speed = 0.004;
-    const transSpeed = 0.03;
+    const speed = 0.0015;
+    const transSpeed = 0.012;
 
     const tick = () => {
       if (cardRects.length === 0) {
