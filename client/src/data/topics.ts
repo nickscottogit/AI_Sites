@@ -212,7 +212,7 @@ export const TOPICS: Topic[] = [
           {
             name: "Pay Your Cambridge City Bills",
             description: "Pay water, sewer, and other city bills online",
-            url: "https://www.choosecambridge.com",
+            url: "https://wipp.edmundsgovtech.cloud/account/summary",
             linkLabel: "Pay Online",
           },
         ],
