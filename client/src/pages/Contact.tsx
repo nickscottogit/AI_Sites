@@ -21,8 +21,8 @@ export default function Contact() {
               </div>
               <h3 className="font-bold text-lg mb-2">Email Us</h3>
               <p className="text-muted-foreground mb-4">For general questions about this platform.</p>
-              <a href="mailto:help@cambridgehelpdesk.org" className="text-primary font-semibold hover:underline">
-                help@cambridgehelpdesk.org
+              <a href="mailto:help@cambridgeconnect.org" className="text-primary font-semibold hover:underline">
+                help@cambridgeconnect.org
               </a>
             </div>
             
