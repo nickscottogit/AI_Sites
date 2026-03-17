@@ -22,6 +22,9 @@ import {
   type InsertBugReport,
   type CrimeReport,
   type InsertCrimeReport,
+  type Job,
+  type InsertJob,
+  jobs,
   type Event,
   type InsertEvent,
   type EventReminder,
@@ -66,6 +69,10 @@ export interface IStorage {
   // Crime Reports
   createCrimeReport(report: InsertCrimeReport): Promise<CrimeReport>;
   getCrimeReports(): Promise<CrimeReport[]>;
+  // Jobs
+  getJobs(filters?: { type?: string; search?: string }): Promise<Job[]>;
+  getJob(id: number): Promise<Job | undefined>;
+  createJob(job: InsertJob): Promise<Job>;
   // Deal Subscribers
   createDealSubscriber(sub: InsertDealSubscriber & { lookupToken: string }): Promise<DealSubscriber>;
   getDealSubscriberByToken(token: string): Promise<DealSubscriber | undefined>;
@@ -300,6 +307,39 @@ export class DatabaseStorage implements IStorage {
 
   async getCrimeReports(): Promise<CrimeReport[]> {
     return db.select().from(crimeReports).orderBy(crimeReports.createdAt);
+  }
+
+  async getJobs(filters?: { type?: string; search?: string }): Promise<Job[]> {
+    let query = db.select().from(jobs);
+    const conditions = [];
+    conditions.push(eq(jobs.status, "active"));
+    if (filters?.type) {
+      conditions.push(eq(jobs.type, filters.type));
+    }
+    if (filters?.search) {
+      const term = `%${filters.search}%`;
+      conditions.push(
+        or(
+          ilike(jobs.title, term),
+          ilike(jobs.company, term),
+          ilike(jobs.description, term),
+        )!
+      );
+    }
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions)) as any;
+    }
+    return query.orderBy(jobs.createdAt);
+  }
+
+  async getJob(id: number): Promise<Job | undefined> {
+    const [job] = await db.select().from(jobs).where(eq(jobs.id, id));
+    return job;
+  }
+
+  async createJob(job: InsertJob): Promise<Job> {
+    const [created] = await db.insert(jobs).values(job).returning();
+    return created;
   }
 
   async createDealSubscriber(sub: InsertDealSubscriber & { lookupToken: string }): Promise<DealSubscriber> {

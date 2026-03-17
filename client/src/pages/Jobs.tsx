@@ -1,0 +1,492 @@
+import { useState } from "react";
+import { Shell } from "@/components/layout/Shell";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { insertJobSchema, JOB_TYPES, type Job } from "@shared/schema";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Briefcase, Plus, Search, MapPin, DollarSign, Clock, Building2, Mail, Phone,
+  ChevronDown, ChevronUp, X, CheckCircle2, Filter,
+} from "lucide-react";
+
+function JobCard({ job }: { job: Job }) {
+  const [expanded, setExpanded] = useState(false);
+  const postedDate = job.createdAt ? new Date(job.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+
+  return (
+    <div className="bg-card border border-border rounded-2xl p-5 hover:border-primary/30 transition-colors" data-testid={`card-job-${job.id}`}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap mb-1">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary" data-testid={`badge-type-${job.id}`}>
+              {job.type}
+            </span>
+            {job.pay && (
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                <DollarSign className="w-3 h-3" />
+                {job.pay}
+              </span>
+            )}
+          </div>
+          <h3 className="font-display font-bold text-lg text-foreground" data-testid={`text-title-${job.id}`}>{job.title}</h3>
+          <div className="flex items-center gap-3 mt-1 flex-wrap">
+            <span className="flex items-center gap-1 text-sm text-muted-foreground">
+              <Building2 className="w-3.5 h-3.5" />
+              {job.company}
+            </span>
+            {job.location && (
+              <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                <MapPin className="w-3.5 h-3.5" />
+                {job.location}
+              </span>
+            )}
+          </div>
+        </div>
+        <span className="text-xs text-muted-foreground whitespace-nowrap">{postedDate}</span>
+      </div>
+
+      <p className={`mt-3 text-sm text-muted-foreground ${expanded ? "" : "line-clamp-2"}`}>
+        {job.description}
+      </p>
+
+      {expanded && (
+        <div className="mt-4 space-y-3">
+          {job.requirements && (
+            <div>
+              <h4 className="text-sm font-semibold text-foreground mb-1">Requirements</h4>
+              <p className="text-sm text-muted-foreground whitespace-pre-line">{job.requirements}</p>
+            </div>
+          )}
+          <div className="flex flex-wrap gap-3 pt-2 border-t border-border">
+            <span className="text-sm font-medium text-foreground">Contact: {job.contactName}</span>
+            {job.contactEmail && (
+              <a href={`mailto:${job.contactEmail}`} className="flex items-center gap-1 text-sm text-primary hover:underline" data-testid={`link-email-${job.id}`}>
+                <Mail className="w-3.5 h-3.5" /> {job.contactEmail}
+              </a>
+            )}
+            {job.contactPhone && (
+              <a href={`tel:${job.contactPhone}`} className="flex items-center gap-1 text-sm text-primary hover:underline" data-testid={`link-phone-${job.id}`}>
+                <Phone className="w-3.5 h-3.5" /> {job.contactPhone}
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+
+      <button
+        onClick={() => setExpanded(!expanded)}
+        className="mt-3 flex items-center gap-1 text-sm text-primary hover:underline font-medium"
+        data-testid={`button-expand-${job.id}`}
+      >
+        {expanded ? (
+          <>Show less <ChevronUp className="w-4 h-4" /></>
+        ) : (
+          <>View details <ChevronDown className="w-4 h-4" /></>
+        )}
+      </button>
+    </div>
+  );
+}
+
+function PostJobForm({ onClose }: { onClose: () => void }) {
+  const form = useForm({
+    resolver: zodResolver(insertJobSchema),
+    defaultValues: {
+      title: "",
+      company: "",
+      type: "",
+      description: "",
+      location: "",
+      pay: "",
+      contactName: "",
+      contactEmail: "",
+      contactPhone: "",
+      requirements: "",
+    },
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: any) => {
+      const res = await apiRequest("POST", "/api/jobs", data);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/jobs"] });
+      onClose();
+    },
+  });
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+      <div className="bg-card border border-border rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 relative">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 p-2 rounded-xl hover:bg-accent transition-colors"
+          data-testid="button-close-form"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        <h2 className="font-display text-2xl font-bold text-foreground mb-1" data-testid="text-post-title">Post a Job or Gig</h2>
+        <p className="text-muted-foreground text-sm mb-6">Share a job opportunity with the Cambridge community.</p>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit((data) => mutation.mutate(data))} className="space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field }) => (
+                  <FormItem className="sm:col-span-2">
+                    <FormLabel>Job Title *</FormLabel>
+                    <FormControl>
+                      <input
+                        {...field}
+                        className="flex w-full rounded-xl border border-input bg-background px-4 py-3 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        placeholder="e.g. Line Cook, Lawn Care Helper, Warehouse Associate"
+                        data-testid="input-title"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="company"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Company / Posted By *</FormLabel>
+                    <FormControl>
+                      <input
+                        {...field}
+                        className="flex w-full rounded-xl border border-input bg-background px-4 py-3 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        placeholder="Business name or your name"
+                        data-testid="input-company"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="type"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Job Type *</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="rounded-xl" data-testid="select-job-type">
+                          <SelectValue placeholder="Select type" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {JOB_TYPES.map((type) => (
+                          <SelectItem key={type} value={type}>{type}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Description *</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      {...field}
+                      rows={4}
+                      placeholder="Describe the role, responsibilities, and what makes it a great opportunity..."
+                      className="rounded-xl resize-none"
+                      data-testid="input-description"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="location"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Location</FormLabel>
+                    <FormControl>
+                      <input
+                        {...field}
+                        className="flex w-full rounded-xl border border-input bg-background px-4 py-3 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        placeholder="e.g. Cambridge, MD or Remote"
+                        data-testid="input-location"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="pay"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Pay / Compensation</FormLabel>
+                    <FormControl>
+                      <input
+                        {...field}
+                        className="flex w-full rounded-xl border border-input bg-background px-4 py-3 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        placeholder="e.g. $15/hr, $200 flat, Negotiable"
+                        data-testid="input-pay"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="requirements"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Requirements</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      {...field}
+                      rows={2}
+                      placeholder="Any skills, experience, or certifications needed..."
+                      className="rounded-xl resize-none"
+                      data-testid="input-requirements"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="border-t border-border pt-4">
+              <h3 className="font-display text-sm font-bold text-foreground mb-3">Contact Information</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <FormField
+                  control={form.control}
+                  name="contactName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Name *</FormLabel>
+                      <FormControl>
+                        <input
+                          {...field}
+                          className="flex w-full rounded-xl border border-input bg-background px-4 py-3 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          placeholder="Your name"
+                          data-testid="input-contact-name"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="contactEmail"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <input
+                          {...field}
+                          type="email"
+                          className="flex w-full rounded-xl border border-input bg-background px-4 py-3 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          placeholder="you@email.com"
+                          data-testid="input-contact-email"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="contactPhone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Phone</FormLabel>
+                      <FormControl>
+                        <input
+                          {...field}
+                          type="tel"
+                          className="flex w-full rounded-xl border border-input bg-background px-4 py-3 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          placeholder="(410) 555-0123"
+                          data-testid="input-contact-phone"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-3 justify-end pt-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-6 py-3 rounded-2xl border border-border text-foreground font-bold hover:bg-accent transition-colors"
+                data-testid="button-cancel"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={mutation.isPending}
+                className="px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center gap-2"
+                data-testid="button-submit-job"
+              >
+                {mutation.isPending ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
+                    Posting...
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="w-4 h-4" />
+                    Post Job
+                  </>
+                )}
+              </button>
+            </div>
+
+            {mutation.isError && (
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl p-4 text-red-800 dark:text-red-300 text-sm" data-testid="text-error">
+                Something went wrong posting your job. Please try again.
+              </div>
+            )}
+          </form>
+        </Form>
+      </div>
+    </div>
+  );
+}
+
+export default function Jobs() {
+  const [showForm, setShowForm] = useState(false);
+  const [search, setSearch] = useState("");
+  const [typeFilter, setTypeFilter] = useState("");
+
+  const queryParams = new URLSearchParams();
+  if (typeFilter) queryParams.set("type", typeFilter);
+  if (search) queryParams.set("search", search);
+  const queryString = queryParams.toString();
+
+  const { data: jobsList = [], isLoading } = useQuery<Job[]>({
+    queryKey: ["/api/jobs", queryString],
+    queryFn: async () => {
+      const res = await fetch(`/api/jobs${queryString ? `?${queryString}` : ""}`);
+      if (!res.ok) throw new Error("Failed to fetch jobs");
+      return res.json();
+    },
+  });
+
+  return (
+    <Shell>
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12 md:py-16">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground flex items-center gap-3" data-testid="text-page-title">
+              <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
+                <Briefcase className="w-6 h-6 text-primary" />
+              </div>
+              Jobs & Gigs
+            </h1>
+            <p className="text-muted-foreground mt-2">Local jobs and gig opportunities in the Cambridge area.</p>
+          </div>
+          <button
+            onClick={() => setShowForm(true)}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-colors shrink-0"
+            data-testid="button-post-job"
+          >
+            <Plus className="w-5 h-5" />
+            Post a Job
+          </button>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-3 mb-8">
+          <div className="relative flex-1">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search jobs..."
+              className="w-full pl-10 pr-4 py-3 rounded-2xl border border-input bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              data-testid="input-search"
+            />
+          </div>
+          <div className="relative">
+            <Filter className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+            <select
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+              className="pl-10 pr-8 py-3 rounded-2xl border border-input bg-background text-sm appearance-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              data-testid="select-filter-type"
+            >
+              <option value="">All Types</option>
+              {JOB_TYPES.map((type) => (
+                <option key={type} value={type}>{type}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {isLoading ? (
+          <div className="space-y-4">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="bg-card border border-border rounded-2xl p-5 animate-pulse">
+                <div className="h-4 w-20 bg-muted rounded mb-2" />
+                <div className="h-5 w-2/3 bg-muted rounded mb-2" />
+                <div className="h-3 w-1/3 bg-muted rounded" />
+              </div>
+            ))}
+          </div>
+        ) : jobsList.length === 0 ? (
+          <div className="text-center py-16">
+            <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
+              <Briefcase className="w-8 h-8 text-muted-foreground" />
+            </div>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2" data-testid="text-no-jobs">No jobs posted yet</h2>
+            <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+              Be the first to post a job or gig opportunity for the Cambridge community.
+            </p>
+            <button
+              onClick={() => setShowForm(true)}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-colors"
+              data-testid="button-post-first"
+            >
+              <Plus className="w-5 h-5" />
+              Post the First Job
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-4" data-testid="list-jobs">
+            {jobsList.map((job) => (
+              <JobCard key={job.id} job={job} />
+            ))}
+          </div>
+        )}
+
+        {showForm && <PostJobForm onClose={() => setShowForm(false)} />}
+      </div>
+    </Shell>
+  );
+}

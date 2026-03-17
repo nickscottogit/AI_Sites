@@ -32,6 +32,7 @@ A resident-first web app for Cambridge, Maryland that helps residents find the r
 | `/survey` | Community survey (4-step) |
 | `/deals` | Deal/promotion alert subscription service |
 | `/report-crime` | Non-emergency crime report form |
+| `/jobs` | Jobs & gigs board — browse and post local opportunities |
 | `/report-bug` | Bug report form (gamified) |
 | `/bug-leaderboard` | Bug hunters leaderboard |
 | `/admin` | Admin login |

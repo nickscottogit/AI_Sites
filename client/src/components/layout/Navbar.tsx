@@ -14,6 +14,7 @@ export function Navbar() {
     { href: "/services", label: "Services" },
     { href: "/calendar", label: "Events" },
     { href: "/deals", label: "Deals" },
+    { href: "/jobs", label: "Jobs" },
     { href: "/status", label: "Track Request" },
     { href: "/contact", label: "Contact" },
   ];

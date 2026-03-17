@@ -10,6 +10,7 @@ import {
   insertSurveyResponseSchema,
   insertBugReportSchema,
   insertCrimeReportSchema,
+  insertJobSchema,
   insertEventSchema,
   insertEventReminderSchema,
   insertDealSubscriberSchema,
@@ -732,6 +733,46 @@ export async function registerRoutes(
     try {
       const parsed = insertCrimeReportSchema.parse(req.body);
       const created = await storage.createCrimeReport(parsed);
+      res.status(201).json(created);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // === JOBS / GIGS ===
+
+  app.get("/api/jobs", async (req, res) => {
+    try {
+      const filters: { type?: string; search?: string } = {};
+      if (req.query.type) filters.type = req.query.type as string;
+      if (req.query.search) filters.search = req.query.search as string;
+      const jobsList = await storage.getJobs(filters);
+      res.json(jobsList);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.get("/api/jobs/:id", async (req, res) => {
+    try {
+      const job = await storage.getJob(parseInt(req.params.id));
+      if (!job) return res.status(404).json({ message: "Job not found" });
+      res.json(job);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/jobs", async (req, res) => {
+    try {
+      const parsed = insertJobSchema.parse(req.body);
+      const created = await storage.createJob(parsed);
       res.status(201).json(created);
     } catch (err) {
       if (err instanceof z.ZodError) {

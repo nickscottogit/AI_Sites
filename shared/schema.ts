@@ -163,6 +163,33 @@ export const dealSubscribers = pgTable("deal_subscribers", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const jobs = pgTable("jobs", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  company: text("company").notNull(),
+  type: text("type").notNull(),
+  description: text("description").notNull(),
+  location: text("location"),
+  pay: text("pay"),
+  contactName: text("contact_name").notNull(),
+  contactEmail: text("contact_email"),
+  contactPhone: text("contact_phone"),
+  requirements: text("requirements"),
+  tags: text("tags").array(),
+  status: text("status").default("active"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const JOB_TYPES = [
+  "Full-Time",
+  "Part-Time",
+  "Contract",
+  "Gig / One-Time",
+  "Seasonal",
+  "Internship",
+  "Volunteer",
+] as const;
+
 export const DEAL_CATEGORIES = {
   "restaurants": { label: "Restaurants & Dining", emoji: "🍽️", desc: "Local restaurant specials, happy hours, and new menu items" },
   "shopping": { label: "Shopping & Retail", emoji: "🛍️", desc: "Sales, discounts, and new arrivals at local stores" },
@@ -313,6 +340,22 @@ export const insertCrimeReportSchema = z.object({
 
 export type CrimeReport = typeof crimeReports.$inferSelect;
 export type InsertCrimeReport = z.infer<typeof insertCrimeReportSchema>;
+
+export const insertJobSchema = z.object({
+  title: z.string().min(3, "Job title must be at least 3 characters"),
+  company: z.string().min(2, "Company or poster name is required"),
+  type: z.string().min(1, "Please select a job type"),
+  description: z.string().min(20, "Please describe the job in at least 20 characters"),
+  location: z.string().optional().or(z.literal("")),
+  pay: z.string().optional().or(z.literal("")),
+  contactName: z.string().min(2, "Contact name is required"),
+  contactEmail: z.string().email("Please enter a valid email").optional().or(z.literal("")),
+  contactPhone: z.string().optional().or(z.literal("")),
+  requirements: z.string().optional().or(z.literal("")),
+});
+
+export type Job = typeof jobs.$inferSelect;
+export type InsertJob = z.infer<typeof insertJobSchema>;
 
 export const insertEventSchema = createInsertSchema(events).omit({
   id: true,
