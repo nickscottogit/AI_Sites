@@ -287,13 +287,34 @@ export default function Home() {
         <Windmill side="right" />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md text-white/90 text-sm rounded-full border border-white/20 mb-8 animate-fade-in-down"
-            style={{ animation: "fade-in-down 0.8s ease-out forwards, letter-bob 3.5s ease-in-out 1s infinite" }}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const q = (e.currentTarget.querySelector('input') as HTMLInputElement)?.value;
+              if (q.trim()) {
+                window.location.href = `/services?search=${encodeURIComponent(q)}`;
+              }
+            }}
+            className="w-full max-w-xl animate-fade-in-down mb-8"
+            style={{ animation: "fade-in-down 0.8s ease-out forwards" }}
           >
-            <MapPin className="w-4 h-4" />
-            <span>A local help guide for Cambridge, MD residents</span>
-          </div>
+            <div className="relative flex items-center">
+              <Search className="absolute left-4 w-5 h-5 text-white/60 pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Search resources, services, help..."
+                className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/10 backdrop-blur-md border-2 border-white/30 text-white placeholder-white/50 text-base focus:outline-none focus:border-white/60 focus:bg-white/15 transition-all"
+                data-testid="hero-search"
+              />
+              <button
+                type="submit"
+                className="absolute right-2 px-4 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white/90 text-sm font-bold transition-colors"
+                data-testid="hero-search-button"
+              >
+                Search
+              </button>
+            </div>
+          </form>
 
           <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight" data-testid="hero-heading">
             <FloatingText text="Your Neighbor on" baseDelay={0} mouse={mouse} />
