@@ -375,30 +375,30 @@ export default function CategoryDetail() {
           />
         </div>
 
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-display text-xl font-bold text-foreground">
+            {selectedSub
+              ? selectedSub.name
+              : searchQuery.trim()
+                ? `Results for "${searchQuery}"`
+                : "All resources"}
+          </h2>
+          {(selectedSub || searchQuery.trim()) && (
+            <button
+              onClick={() => {
+                setActiveSubcategory(null);
+                setSearchQuery("");
+              }}
+              className="text-sm text-primary font-medium hover:underline"
+              data-testid="button-show-all"
+            >
+              Show all
+            </button>
+          )}
+        </div>
+
         {(!displayResources || displayResources.length === 0) && (
           <>
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-xl font-bold text-foreground">
-                {selectedSub
-                  ? selectedSub.name
-                  : searchQuery.trim()
-                    ? `Results for "${searchQuery}"`
-                    : "All resources"}
-              </h2>
-              {(selectedSub || searchQuery.trim()) && (
-                <button
-                  onClick={() => {
-                    setActiveSubcategory(null);
-                    setSearchQuery("");
-                  }}
-                  className="text-sm text-primary font-medium hover:underline"
-                  data-testid="button-show-all"
-                >
-                  Show all
-                </button>
-              )}
-            </div>
-
             {isLoading ? (
               <div className="space-y-4">
                 {[1, 2, 3].map((i) => (
