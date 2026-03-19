@@ -182,40 +182,26 @@ export default function CategoryDetail() {
           </button>
         )}
 
-        <div
-          className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10"
-          data-testid="subcategory-grid"
-        >
-          {displaySubcategories.map((sub) => (
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-display text-xl font-bold text-foreground">
+            {selectedSub
+              ? selectedSub.name
+              : searchQuery.trim()
+                ? `Results for "${searchQuery}"`
+                : "All resources"}
+          </h2>
+          {(selectedSub || searchQuery.trim()) && (
             <button
-              key={sub.id}
               onClick={() => {
-                if (selectedSub?.subcategories) {
-                  setActiveNestedSubcategory(
-                    activeNestedSubcategory === sub.id ? null : sub.id
-                  );
-                } else {
-                  setActiveSubcategory(
-                    activeSubcategory === sub.id ? null : sub.id
-                  );
-                }
+                setActiveSubcategory(null);
                 setSearchQuery("");
               }}
-              data-testid={`button-sub-${sub.id}`}
-              className={`text-left p-4 rounded-2xl border-2 transition-all ${
-                (selectedSub?.subcategories ? activeNestedSubcategory : activeSubcategory) === sub.id
-                  ? `${topic.borderColor} bg-card shadow-sm`
-                  : "border-border bg-card hover:border-muted-foreground/20"
-              }`}
+              className="text-sm text-primary font-medium hover:underline"
+              data-testid="button-show-all"
             >
-              <h3 className="font-display font-bold text-sm md:text-base text-foreground mb-1">
-                {sub.name}
-              </h3>
-              <p className="text-xs md:text-sm text-muted-foreground leading-snug">
-                {sub.description}
-              </p>
+              Show all
             </button>
-          ))}
+          )}
         </div>
 
         {displayResources && displayResources.length > 0 && (
@@ -298,6 +284,42 @@ export default function CategoryDetail() {
           </div>
         )}
 
+        <div
+          className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10"
+          data-testid="subcategory-grid"
+        >
+          {displaySubcategories.map((sub) => (
+            <button
+              key={sub.id}
+              onClick={() => {
+                if (selectedSub?.subcategories) {
+                  setActiveNestedSubcategory(
+                    activeNestedSubcategory === sub.id ? null : sub.id
+                  );
+                } else {
+                  setActiveSubcategory(
+                    activeSubcategory === sub.id ? null : sub.id
+                  );
+                }
+                setSearchQuery("");
+              }}
+              data-testid={`button-sub-${sub.id}`}
+              className={`text-left p-4 rounded-2xl border-2 transition-all ${
+                (selectedSub?.subcategories ? activeNestedSubcategory : activeSubcategory) === sub.id
+                  ? `${topic.borderColor} bg-card shadow-sm`
+                  : "border-border bg-card hover:border-muted-foreground/20"
+              }`}
+            >
+              <h3 className="font-display font-bold text-sm md:text-base text-foreground mb-1">
+                {sub.name}
+              </h3>
+              <p className="text-xs md:text-sm text-muted-foreground leading-snug">
+                {sub.description}
+              </p>
+            </button>
+          ))}
+        </div>
+
         {/* Community-submitted approved businesses for current subcategory */}
         {(() => {
           const currentSubId = activeNestedSubcategory || activeSubcategory;
@@ -373,28 +395,6 @@ export default function CategoryDetail() {
             data-testid="input-topic-search"
             className="block w-full pl-11 pr-4 py-2.5 rounded-xl border-2 border-border bg-card text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none text-sm"
           />
-        </div>
-
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-xl font-bold text-foreground">
-            {selectedSub
-              ? selectedSub.name
-              : searchQuery.trim()
-                ? `Results for "${searchQuery}"`
-                : "All resources"}
-          </h2>
-          {(selectedSub || searchQuery.trim()) && (
-            <button
-              onClick={() => {
-                setActiveSubcategory(null);
-                setSearchQuery("");
-              }}
-              className="text-sm text-primary font-medium hover:underline"
-              data-testid="button-show-all"
-            >
-              Show all
-            </button>
-          )}
         </div>
 
         {(!displayResources || displayResources.length === 0) && (
