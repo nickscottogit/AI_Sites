@@ -302,7 +302,7 @@ export default function Home() {
               <Search className="absolute left-4 w-5 h-5 text-white/60 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Search resources, services, help..."
+                placeholder="A local help guide for Cambridge, MD residents"
                 className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/10 backdrop-blur-md border-2 border-white/30 text-white placeholder-white/50 text-base focus:outline-none focus:border-white/60 focus:bg-white/15 transition-all"
                 data-testid="hero-search"
               />
