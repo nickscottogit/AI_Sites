@@ -338,7 +338,7 @@ export default function Home() {
               style={{ animation: "letter-bob 3.2s ease-in-out infinite", animationDelay: "0.4s" }}
             >
               <Compass className="w-5 h-5" />
-              Browse Services
+              Browse Resources
             </Link>
           </div>
         </div>
