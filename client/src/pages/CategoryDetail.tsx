@@ -182,6 +182,15 @@ export default function CategoryDetail() {
           </button>
         )}
 
+        <div className="mb-8">
+          <h2 className="font-display text-2xl font-bold text-foreground mb-2">
+            {selectedSub?.name || topic.name}
+          </h2>
+          <p className="text-muted-foreground">
+            {selectedSub?.description || `Explore ${topic.name.toLowerCase()} options`}
+          </p>
+        </div>
+
         <div
           className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10"
           data-testid="subcategory-grid"
