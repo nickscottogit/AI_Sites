@@ -256,19 +256,7 @@ function WaterOverlay() {
 
 export default function Home() {
   const heroRef = useRef<HTMLElement>(null);
-  const featuresRef = useRef<HTMLElement>(null);
   const mouse = useMousePosition(heroRef);
-
-  const handleQuickLinkClick = (href: string) => {
-    // Scroll to features section first
-    if (featuresRef.current) {
-      featuresRef.current.scrollIntoView({ behavior: "smooth" });
-    }
-    // Then navigate after a brief delay to let scroll animation play
-    setTimeout(() => {
-      window.location.href = href;
-    }, 300);
-  };
 
   const quickLinks = [
     { icon: Droplets, label: "Pay Your Water Bill", href: "/services/water", color: "text-blue-500" },
@@ -379,7 +367,7 @@ export default function Home() {
         <BoatWaves />
       </section>
 
-      <section ref={featuresRef} className="py-20 bg-background relative">
+      <section className="py-20 bg-background relative">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wider mb-3">
@@ -485,10 +473,10 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
             {quickLinks.map((item) => (
-              <button
+              <Link
                 key={item.label}
-                onClick={() => handleQuickLinkClick(item.href)}
-                className="group flex items-center gap-4 bg-card border border-border rounded-xl px-5 py-4 transition-all duration-200 hover:shadow-md hover:border-primary/30 hover:bg-primary/[0.02] cursor-pointer text-left"
+                href={item.href}
+                className="group flex items-center gap-4 bg-card border border-border rounded-xl px-5 py-4 transition-all duration-200 hover:shadow-md hover:border-primary/30 hover:bg-primary/[0.02]"
                 data-testid={`quick-link-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
               >
                 <div className={`w-10 h-10 rounded-lg bg-muted flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 ${item.color}`}>
@@ -496,7 +484,7 @@ export default function Home() {
                 </div>
                 <span className="font-display font-semibold text-foreground text-base">{item.label}</span>
                 <ChevronRight className="w-4 h-4 text-muted-foreground ml-auto transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary" />
-              </button>
+              </Link>
             ))}
           </div>
 
