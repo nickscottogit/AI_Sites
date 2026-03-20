@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { useParams, Link } from "wouter";
 import { Shell } from "@/components/layout/Shell";
 import { useServices } from "@/hooks/use-services";
@@ -31,6 +31,20 @@ export default function CategoryDetail() {
     null
   );
   const [searchQuery, setSearchQuery] = useState("");
+  const resourceListRef = useRef<HTMLDivElement>(null);
+
+  // Scroll to resources when a subcategory is selected
+  useEffect(() => {
+    if ((activeSubcategory || activeNestedSubcategory) && resourceListRef.current) {
+      const navHeight = 80; // Approximate navbar height
+      const elementTop = resourceListRef.current.getBoundingClientRect().top + window.scrollY;
+      const offsetTop = elementTop - navHeight - 50; // Center on screen with padding
+      window.scrollTo({
+        top: offsetTop,
+        behavior: "smooth",
+      });
+    }
+  }, [activeSubcategory, activeNestedSubcategory]);
 
   if (!topic) {
     return (
@@ -208,7 +222,7 @@ export default function CategoryDetail() {
         </div>
 
         {displayResources && displayResources.length > 0 && (
-          <div className="mb-10 space-y-3" data-testid="resource-list">
+          <div ref={resourceListRef} className="mb-10 space-y-3" data-testid="resource-list">
             <h2 className="font-display text-lg font-bold text-foreground mb-3">
               {selectedNestedSub?.name || selectedSub?.name}
             </h2>
