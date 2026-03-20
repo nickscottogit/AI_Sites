@@ -362,27 +362,38 @@ export default function CategoryDetail() {
           />
         </div>
 
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-xl font-bold text-foreground">
-            {selectedSub
-              ? selectedSub.name
-              : searchQuery.trim()
+        {!selectedSub && (
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="font-display text-xl font-bold text-foreground">
+              {searchQuery.trim()
                 ? `Results for "${searchQuery}"`
                 : "All resources"}
-          </h2>
-          {(selectedSub || searchQuery.trim()) && (
-            <button
-              onClick={() => {
-                setActiveSubcategory(null);
-                setSearchQuery("");
-              }}
-              className="text-sm text-primary font-medium hover:underline"
-              data-testid="button-show-all"
-            >
-              Show all
-            </button>
-          )}
-        </div>
+            </h2>
+            {searchQuery.trim() && (
+              <button
+                onClick={() => {
+                  setSearchQuery("");
+                }}
+                className="text-sm text-primary font-medium hover:underline"
+                data-testid="button-show-all"
+              >
+                Show all
+              </button>
+            )}
+          </div>
+        )}
+        {(selectedSub || searchQuery.trim()) && (
+          <button
+            onClick={() => {
+              setActiveSubcategory(null);
+              setSearchQuery("");
+            }}
+            className="text-sm text-primary font-medium hover:underline mb-4"
+            data-testid="button-show-all"
+          >
+            Show all
+          </button>
+        )}
 
         {isLoading ? (
           <div className="space-y-4">
