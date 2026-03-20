@@ -246,6 +246,27 @@ export const TOPICS: Topic[] = [
         name: "Water Assistance",
         description: "Programs to help cover water costs",
         searchTerms: ["assistance", "low-income", "hardship", "relief"],
+        resources: [
+          {
+            name: "Maryland Water Assistance Program",
+            description: "Low-income assistance for water and sewer bills",
+            url: "https://mde.maryland.gov/programs/water/water_supply/pages/index.aspx",
+            linkLabel: "Learn More",
+          },
+          {
+            name: "Dorchester County Social Services",
+            description: "Emergency assistance programs for utility bills",
+            phone: "(410) 228-3000",
+            url: "https://dss.maryland.gov/Pages/index.aspx",
+            linkLabel: "Contact",
+          },
+          {
+            name: "Community Action Partnership",
+            description: "Utility bill assistance for eligible residents",
+            url: "https://www.capmd.org/",
+            linkLabel: "Apply",
+          },
+        ],
       },
     ],
     searchTerms: ["water", "sewer"],
