@@ -395,89 +395,91 @@ export default function CategoryDetail() {
           </button>
         )}
 
-        {isLoading ? (
-          <div className="space-y-4">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="h-32 bg-card rounded-2xl border border-border animate-pulse"
-              />
-            ))}
-          </div>
-        ) : relatedServices.length > 0 ? (
-          <div className="space-y-4">
-            {relatedServices.map((service) => (
-              <div
-                key={service.id}
-                data-testid={`card-service-${service.id}`}
-                className="relative bg-card border border-border rounded-2xl p-5"
-              >
-                <PinButton
-                  item={{
-                    id: `service-${service.id}`,
-                    type: "service",
-                    name: service.name,
-                    description: service.description,
-                    phone: service.phone ?? undefined,
-                    url: service.officialLink ?? undefined,
-                    topicId,
-                    topicName: topic.name,
-                  }}
-                  className="absolute top-4 right-4"
+        {!displayResources || displayResources.length === 0 ? (
+          isLoading ? (
+            <div className="space-y-4">
+              {[1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="h-32 bg-card rounded-2xl border border-border animate-pulse"
                 />
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3 pr-10">
-                  <div>
-                    <h3 className="font-display font-bold text-lg text-foreground mb-1">
-                      {service.name}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {service.description}
-                    </p>
+              ))}
+            </div>
+          ) : relatedServices.length > 0 ? (
+            <div className="space-y-4">
+              {relatedServices.map((service) => (
+                <div
+                  key={service.id}
+                  data-testid={`card-service-${service.id}`}
+                  className="relative bg-card border border-border rounded-2xl p-5"
+                >
+                  <PinButton
+                    item={{
+                      id: `service-${service.id}`,
+                      type: "service",
+                      name: service.name,
+                      description: service.description,
+                      phone: service.phone ?? undefined,
+                      url: service.officialLink ?? undefined,
+                      topicId,
+                      topicName: topic.name,
+                    }}
+                    className="absolute top-4 right-4"
+                  />
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3 pr-10">
+                    <div>
+                      <h3 className="font-display font-bold text-lg text-foreground mb-1">
+                        {service.name}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
+                    {service.officialLink && (
+                      <a
+                        href={service.officialLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-testid={`link-official-${service.id}`}
+                        className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium transition-colors"
+                      >
+                        Visit <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
-                  {service.officialLink && (
-                    <a
-                      href={service.officialLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid={`link-official-${service.id}`}
-                      className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm font-medium transition-colors"
-                    >
-                      Visit <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
+                  <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-border/50">
+                    {service.phone && (
+                      <a
+                        href={`tel:${service.phone}`}
+                        className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
+                      >
+                        <Phone className="w-4 h-4" /> {service.phone}
+                      </a>
+                    )}
+                    {service.email && (
+                      <a
+                        href={`mailto:${service.email}`}
+                        className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
+                      >
+                        <Mail className="w-4 h-4" /> {service.email}
+                      </a>
+                    )}
+                  </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-border/50">
-                  {service.phone && (
-                    <a
-                      href={`tel:${service.phone}`}
-                      className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
-                    >
-                      <Phone className="w-4 h-4" /> {service.phone}
-                    </a>
-                  )}
-                  {service.email && (
-                    <a
-                      href={`mailto:${service.email}`}
-                      className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
-                    >
-                      <Mail className="w-4 h-4" /> {service.email}
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-12 bg-card rounded-2xl border border-border border-dashed">
-            <Search className="w-10 h-10 text-muted-foreground/30 mx-auto mb-3" />
-            <p className="font-display font-bold text-foreground mb-1">
-              No resources found
-            </p>
-            <p className="text-sm text-muted-foreground">
-              Try a different subcategory or search term.
-            </p>
-          </div>
-        )}
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 bg-card rounded-2xl border border-border border-dashed">
+              <Search className="w-10 h-10 text-muted-foreground/30 mx-auto mb-3" />
+              <p className="font-display font-bold text-foreground mb-1">
+                No resources found
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Try a different subcategory or search term.
+              </p>
+            </div>
+          )
+        ) : null}
 
         <div className="mt-10 flex flex-col sm:flex-row gap-4">
           <Link
