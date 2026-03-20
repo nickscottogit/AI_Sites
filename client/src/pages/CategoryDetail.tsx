@@ -210,7 +210,7 @@ export default function CategoryDetail() {
         {displayResources && displayResources.length > 0 && (
           <div className="mb-10 space-y-3" data-testid="resource-list">
             <h2 className="font-display text-lg font-bold text-foreground mb-3">
-              {selectedNestedSub?.name || selectedSub?.name} — Quick Links
+              {selectedNestedSub?.name || selectedSub?.name}
             </h2>
             {displayResources.map((res, idx) => (
               <div

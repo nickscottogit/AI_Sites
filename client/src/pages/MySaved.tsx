@@ -13,7 +13,7 @@ import {
 
 const TYPE_LABELS: Record<string, string> = {
   topic: "Topics",
-  resource: "Quick Links",
+  resource: "Resources",
   service: "Services",
   submission: "Community Additions",
 };

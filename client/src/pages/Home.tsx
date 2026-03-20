@@ -464,7 +464,7 @@ export default function Home() {
               Jump Right In
             </div>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
-              Popular Quick Links
+              Popular Resources
             </h2>
             <p className="text-muted-foreground text-lg max-w-xl mx-auto">
               The things Cambridge residents ask about most — one click away.
