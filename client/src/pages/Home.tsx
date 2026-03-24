@@ -28,7 +28,7 @@ import {
   ChevronRight,
   Car,
 } from "lucide-react";
-import lighthouseImg from "@assets/cambridge-lighthouse-hero.png";
+import lighthouseImg from "@assets/cambridge-md-hero.png";
 
 function BoatWaves() {
   return (
