@@ -681,6 +681,37 @@ export const TOPICS: Topic[] = [
     categories: [] as Category[],
   },
   {
+    id: "mental-health-relationships",
+    name: "Mental Health and Relationships",
+    icon: Users,
+    color: "bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400",
+    borderColor: "border-violet-200 dark:border-violet-800",
+    hoverColor: "hover:bg-violet-50 dark:hover:bg-violet-900/20",
+    intro: "Counseling, support groups, and relationship resources in Cambridge.",
+    subcategories: [
+      {
+        id: "counseling",
+        name: "Counseling",
+        description: "Therapists, counselors, and mental health services",
+        searchTerms: ["counseling", "therapy", "therapist", "mental health", "behavioral health"],
+      },
+      {
+        id: "support-groups",
+        name: "Support Groups",
+        description: "Peer support and recovery groups",
+        searchTerms: ["support group", "group", "recovery", "peer support"],
+      },
+      {
+        id: "relationships",
+        name: "Relationships",
+        description: "Relationship guidance and family support",
+        searchTerms: ["relationship", "family", "marriage", "couples", "domestic"],
+      },
+    ],
+    searchTerms: ["mental health", "relationships", "counseling", "therapy", "support"],
+    categories: [] as Category[],
+  },
+  {
     id: "beauty",
     name: "Beauty & Self-Care",
     icon: Sparkles,
