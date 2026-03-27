@@ -397,6 +397,33 @@ export const TOPICS: Topic[] = [
     categories: [] as Category[],
   },
   {
+    id: "missing-money",
+    name: "Missing Money",
+    icon: DollarSign,
+    color: "bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400",
+    borderColor: "border-yellow-200 dark:border-yellow-800",
+    hoverColor: "hover:bg-yellow-50 dark:hover:bg-yellow-900/20",
+    intro: "Search for unclaimed property, dormant accounts, and funds in your name.",
+    subcategories: [
+      {
+        id: "unclaimed-property",
+        name: "Unclaimed Property",
+        description: "Find and claim missing money owed to you",
+        searchTerms: ["missing money", "unclaimed property", "dormant", "abandoned account"],
+        resources: [
+          {
+            name: "MissingMoney.com",
+            description: "Search the National Association of State Treasurers database to find unclaimed property, dormant bank accounts, stocks, tax refunds, insurance proceeds, and other funds that may be owed to you. Free service to search for and claim your missing money.",
+            url: "https://www.missingmoney.com",
+            linkLabel: "Search for Your Missing Money",
+          },
+        ],
+      },
+    ],
+    searchTerms: ["missing money", "unclaimed property", "dormant", "abandoned"],
+    categories: [] as Category[],
+  },
+  {
     id: "community",
     name: "Community & Events",
     icon: Users,
