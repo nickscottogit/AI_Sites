@@ -796,6 +796,12 @@ export const TOPICS: Topic[] = [
                 url: "https://www.healthgrades.com/physician/dr-tamy-buckel-yxdp2",
               },
               {
+                name: "Ann Lawson, MMS, PA-C",
+                specialty: "Dermatology",
+                address: "Medical Arts Building, 100 Bramble St, Cambridge, MD 21613",
+                url: "https://www.shoredermatology.net/staff",
+              },
+              {
                 name: "Edgar Peithman",
                 specialty: "Dermatology",
                 address: "Medical Arts Building, 100 Bramble St, Cambridge, MD 21613",
