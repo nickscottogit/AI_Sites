@@ -662,6 +662,11 @@ export const TOPICS: Topic[] = [
                 url: "https://www.myprivia.com/rosehillfamilyphysicians/providers/laura-bland",
               },
               {
+                name: "Dr. Jordan Burnette",
+                address: "503 Muir St Ste A Cambridge MD 21613",
+                url: "https://www.choptankhealth.org/providers",
+              },
+              {
                 name: "Dr. Caleb Consenstein",
                 address: "503 Muir St Ste A Cambridge MD 21613",
                 url: "https://www.choptankhealth.org/providers",
@@ -682,9 +687,24 @@ export const TOPICS: Topic[] = [
                 url: "https://shariffmedicalgroup.com/our-providers/",
               },
               {
+                name: "Dr. Michael Fadden",
+                address: "525 Glenburn Ave Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-michael-fadden-2v97m",
+              },
+              {
+                name: "Dr. Christine Galan",
+                address: "300 Sunburst Hwy Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-christine-galan-yw933",
+              },
+              {
                 name: "Dr. Gregory Holmes",
                 address: "503 Muir St Ste A Cambridge MD 21613",
                 url: "https://www.choptankhealth.org/providers",
+              },
+              {
+                name: "Allie Hutchison (PA)",
+                address: "321 Dorchester Ave Ste 1 Cambridge MD 21613",
+                url: "https://www.myprivia.com/rosehillfamilyphysicians/providers",
               },
               {
                 name: "Dr. Davindra Jailall",
@@ -692,14 +712,29 @@ export const TOPICS: Topic[] = [
                 url: "https://shariffmedicalgroup.com/our-providers/",
               },
               {
+                name: "McKayla Kelly (PA)",
+                address: "503 Muir St Ste A Cambridge MD 21613",
+                url: "https://www.choptankhealth.org/providers",
+              },
+              {
                 name: "Edward Luschinski (NP)",
-                address: "100 Bramble Street Suite 2 Cambridge MD 21613",
+                address: "100 Bramble St Ste 2 Cambridge MD 21613",
                 url: "https://www.dorchesterhealthandwellness.com/",
+              },
+              {
+                name: "Dr. Lois Lucente Narr",
+                address: "100 Bramble St Ste 3 Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-lois-narr-2k48j",
               },
               {
                 name: "Dr. Mark Malkus",
                 address: "1000 Goodwill Ave Cambridge MD 21613",
                 url: "https://www.healthgrades.com/physician/dr-mark-malkus-2w8qr",
+              },
+              {
+                name: "Dr. Michael Moskewicz",
+                address: "830 Chesapeake Dr Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-michael-moskewicz-38r9b",
               },
               {
                 name: "Dr. Eugene Newmier",
@@ -718,8 +753,18 @@ export const TOPICS: Topic[] = [
               },
               {
                 name: "Dr. Casey Scott",
-                address: "3 Cedar St Cambridge MD 21613",
+                address: "627 Race St Cambridge MD 21613",
                 url: "https://www.healthgrades.com/physician/dr-casey-scott-x764p",
+              },
+              {
+                name: "Dr. Richard Snow",
+                address: "503 Muir St Ste A Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-richard-snow-y8v3m",
+              },
+              {
+                name: "Dr. Peter Smithson",
+                address: "300 Sunburst Hwy Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-peter-smithson-ymxcl",
               },
               {
                 name: "Dr. Noman Thanwy",
@@ -730,6 +775,11 @@ export const TOPICS: Topic[] = [
                 name: "Dr. Eric Widmaier",
                 address: "715 Cambridge Marketplace Blvd Cambridge MD 21613",
                 url: "https://www.umms.org/shore",
+              },
+              {
+                name: "Dr. Karen Moffett",
+                address: "830 Chesapeake Dr Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-karen-moffett-2bmvx",
               },
             ],
           },
