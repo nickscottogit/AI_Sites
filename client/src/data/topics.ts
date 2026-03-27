@@ -799,6 +799,7 @@ export const TOPICS: Topic[] = [
                 name: "Ann Lawson, MMS, PA-C",
                 specialty: "Dermatology",
                 address: "Medical Arts Building, 100 Bramble St, Cambridge, MD 21613",
+                phone: "(410) 228-8106",
                 url: "https://www.shoredermatology.net/staff",
               },
               {
