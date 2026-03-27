@@ -784,6 +784,20 @@ export const TOPICS: Topic[] = [
             ],
           },
           {
+            id: "dermatology",
+            name: "Dermatology",
+            description: "Skin care specialists",
+            searchTerms: ["dermatology", "dermatologist", "skin", "acne"],
+            resources: [
+              {
+                name: "Dr. Tamy Buckel",
+                specialty: "Dermatology",
+                address: "100 Bramble St Ste 1 Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-tamy-buckel-yxdp2",
+              },
+            ],
+          },
+          {
             id: "podiatry",
             name: "Podiatry",
             description: "Foot and ankle care specialists",
