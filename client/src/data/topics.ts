@@ -783,6 +783,26 @@ export const TOPICS: Topic[] = [
               },
             ],
           },
+          {
+            id: "podiatry",
+            name: "Podiatry",
+            description: "Foot and ankle care specialists",
+            searchTerms: ["podiatry", "podiatrist", "foot", "ankle"],
+            resources: [
+              {
+                name: "Dr. Leona Odemena",
+                specialty: "Podiatry",
+                address: "100 Bramble St Lowr Level Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-leona-odemena-yq7p6",
+              },
+              {
+                name: "Dr. Stephen Wilkinson",
+                specialty: "Podiatry",
+                address: "300 Aurora St Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-stephen-wilkinson-24y6g",
+              },
+            ],
+          },
         ],
       },
       {
