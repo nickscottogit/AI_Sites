@@ -392,23 +392,10 @@ export const TOPICS: Topic[] = [
         description: "Debt Settlement, Balance Transfers, Grants, and more",
         searchTerms: ["debt", "credit", "settlement", "repair", "grant", "balance transfer"],
       },
-    ],
-    searchTerms: ["financial", "income", "money", "loan", "tax"],
-    categories: [] as Category[],
-  },
-  {
-    id: "missing-money",
-    name: "Missing Money",
-    icon: DollarSign,
-    color: "bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400",
-    borderColor: "border-yellow-200 dark:border-yellow-800",
-    hoverColor: "hover:bg-yellow-50 dark:hover:bg-yellow-900/20",
-    intro: "Search for unclaimed property, dormant accounts, and funds in your name.",
-    subcategories: [
       {
-        id: "unclaimed-property",
-        name: "Unclaimed Property",
-        description: "Find and claim missing money owed to you",
+        id: "missing-money",
+        name: "Missing Money",
+        description: "Find unclaimed property and dormant accounts owed to you",
         searchTerms: ["missing money", "unclaimed property", "dormant", "abandoned account"],
         resources: [
           {
@@ -420,7 +407,7 @@ export const TOPICS: Topic[] = [
         ],
       },
     ],
-    searchTerms: ["missing money", "unclaimed property", "dormant", "abandoned"],
+    searchTerms: ["financial", "income", "money", "loan", "tax"],
     categories: [] as Category[],
   },
   {
