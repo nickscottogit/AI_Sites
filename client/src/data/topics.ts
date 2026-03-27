@@ -795,6 +795,13 @@ export const TOPICS: Topic[] = [
                 address: "100 Bramble St Ste 1 Cambridge MD 21613",
                 url: "https://www.healthgrades.com/physician/dr-tamy-buckel-yxdp2",
               },
+              {
+                name: "Edgar Peithman",
+                specialty: "Dermatology",
+                address: "Medical Arts Building, 100 Bramble St, Cambridge, MD 21613",
+                phone: "(410) 228-8106",
+                url: "https://www.shoredermatology.net/staff",
+              },
             ],
           },
           {
