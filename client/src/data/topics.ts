@@ -644,6 +644,96 @@ export const TOPICS: Topic[] = [
         name: "Doctors",
         description: "Primary care, specialists, and clinics",
         searchTerms: ["doctor", "physician", "clinic", "medical", "healthcare"],
+        subcategories: [
+          {
+            id: "family-medicine",
+            name: "Family Medicine",
+            description: "Family medicine physicians and primary care providers",
+            searchTerms: ["family medicine", "primary care", "physician"],
+            resources: [
+              {
+                name: "Dr. Gregory Holmes",
+                address: "503 Muir St Ste A Cambridge MD 21613",
+                url: "https://www.choptankhealth.org/providers",
+              },
+              {
+                name: "Dr. Eugene Newmier",
+                address: "321 Dorchester Ave Ste 1 Cambridge MD 21613",
+                url: "https://www.myprivia.com/rosehillfamilyphysicians/providers/dr-eugene-newmier",
+              },
+              {
+                name: "Dr. Adebowale Prest",
+                address: "321 Dorchester Ave Ste 1 Cambridge MD 21613",
+                url: "https://www.myprivia.com/rosehillfamilyphysicians/providers/adebowale-prest-md",
+              },
+              {
+                name: "Dr. Jeevan Errabolu",
+                address: "503 Byrn St Cambridge MD 21613",
+                url: "https://shariffmedicalgroup.com/our-providers/",
+              },
+              {
+                name: "Dr. Sara Coulbourn",
+                address: "300 Dorchester Ave Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-sara-coulbourn-y2p7p",
+              },
+              {
+                name: "Dr. Christina Drostin",
+                address: "503 Muir St Ste A Cambridge MD 21613",
+                url: "https://www.choptankhealth.org/providers",
+              },
+              {
+                name: "Dr. Eric Widmaier",
+                address: "715 Cambridge Marketplace Blvd Cambridge MD 21613",
+                url: "https://www.umms.org/shore",
+              },
+              {
+                name: "Dr. Davindra Jailall",
+                address: "105 Aurora St Cambridge MD 21613",
+                url: "https://shariffmedicalgroup.com/our-providers/",
+              },
+              {
+                name: "Dr. Noman Thanwy",
+                address: "105 Aurora St Cambridge MD 21613",
+                url: "https://shariffmedicalgroup.com/our-providers/",
+              },
+              {
+                name: "Dr. Eunice Asare",
+                address: "503 Muir St Ste A Cambridge MD 21613",
+                url: "https://www.choptankhealth.org/providers",
+              },
+              {
+                name: "Dr. Russell Schilling",
+                address: "503 Muir St Ste A Cambridge MD 21613",
+                url: "https://www.choptankhealth.org/providers",
+              },
+              {
+                name: "Dr. Caleb Consenstein",
+                address: "503 Muir St Ste A Cambridge MD 21613",
+                url: "https://www.choptankhealth.org/providers",
+              },
+              {
+                name: "Dr. Casey Scott",
+                address: "3 Cedar St Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-casey-scott-x764p",
+              },
+              {
+                name: "Dr. Mark Malkus",
+                address: "1000 Goodwill Ave Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-mark-malkus-2w8qr",
+              },
+              {
+                name: "Edward Luschinski (NP)",
+                address: "100 Bramble Street Suite 2 Cambridge MD 21613",
+                url: "https://www.dorchesterhealthandwellness.com/",
+              },
+              {
+                name: "Laura A. Bland (NP)",
+                address: "321 Dorchester Ave Ste 1 Cambridge MD 21613",
+                url: "https://www.myprivia.com/rosehillfamilyphysicians/providers/laura-bland",
+              },
+            ],
+          },
+        ],
       },
       {
         id: "dentists",
