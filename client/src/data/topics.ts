@@ -960,9 +960,9 @@ export const TOPICS: Topic[] = [
         description: "Gyms, recreation centers, and fitness programs",
         searchTerms: ["gym", "fitness", "exercise", "recreation", "workout"],
         resources: [
-          { name: "Five Fold Fitness", address: "Cambridge, MD", phone: "410-989-2025" },
-          { name: "Foundation Fitness of Cambridge", address: "Cambridge, MD", phone: "410-901-3013" },
-          { name: "Heirloom Athletics", address: "Cambridge, MD", phone: "410-463-1619" },
+          { name: "Five Fold Fitness", address: "807 Woods Rd #117 Cambridge MD 21613", url: "https://www.fivefoldfitness.com/" },
+          { name: "Foundation Fitness of Cambridge", address: "702 Cambridge Marketplace Blvd Cambridge MD 21613", url: "https://foundfitpt.com/gyms/cambridge/" },
+          { name: "Heirloom Athletics", address: "419 Academy St Cambridge MD 21613", url: "https://www.heirloomathletics.com/" },
           { name: "Pauline F. & W. David Robbins Family YMCA", address: "201 Talbot Ave, Cambridge, MD", phone: "410-221-0505" },
         ],
       },
