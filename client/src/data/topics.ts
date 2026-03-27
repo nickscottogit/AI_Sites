@@ -737,6 +737,11 @@ export const TOPICS: Topic[] = [
                 url: "https://www.healthgrades.com/physician/dr-michael-moskewicz-38r9b",
               },
               {
+                name: "Dr. Karen Moffett",
+                address: "830 Chesapeake Dr Cambridge MD 21613",
+                url: "https://www.healthgrades.com/physician/dr-karen-moffett-2bmvx",
+              },
+              {
                 name: "Dr. Eugene Newmier",
                 address: "321 Dorchester Ave Ste 1 Cambridge MD 21613",
                 url: "https://www.myprivia.com/rosehillfamilyphysicians/providers/dr-eugene-newmier",
@@ -775,11 +780,6 @@ export const TOPICS: Topic[] = [
                 name: "Dr. Eric Widmaier",
                 address: "715 Cambridge Marketplace Blvd Cambridge MD 21613",
                 url: "https://www.umms.org/shore",
-              },
-              {
-                name: "Dr. Karen Moffett",
-                address: "830 Chesapeake Dr Cambridge MD 21613",
-                url: "https://www.healthgrades.com/physician/dr-karen-moffett-2bmvx",
               },
             ],
           },
