@@ -812,9 +812,9 @@ export default function Jobs() {
               <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
                 <Briefcase className="w-6 h-6 text-primary" />
               </div>
-              Jobs & Gigs
+              Jobs & Volunteering
             </h1>
-            <p className="text-muted-foreground mt-2">Local jobs, gigs, and people looking for work in Cambridge.</p>
+            <p className="text-muted-foreground mt-2">Local jobs, volunteering opportunities, and people looking for work in Cambridge.</p>
           </div>
           <div className="flex gap-2">
             {tab === "listings" ? (

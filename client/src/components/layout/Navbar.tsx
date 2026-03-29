@@ -14,7 +14,7 @@ export function Navbar() {
     { href: "/services", label: "Resources" },
     { href: "/calendar", label: "Events" },
     { href: "/deals", label: "Deals" },
-    { href: "/jobs", label: "Jobs" },
+    { href: "/jobs", label: "Jobs & Volunteering" },
     { href: "/status", label: "Track Request" },
     { href: "/contact", label: "Contact" },
   ];
