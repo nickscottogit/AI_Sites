@@ -28,7 +28,7 @@ import {
   ChevronRight,
   Car,
 } from "lucide-react";
-import lighthouseImg from "@assets/choptank-river-lighthouse-on-the-waterfront-in-cambridge-maryl_1774840435110.jpg";
+import lighthouseImg from "@assets/cambridge-md-hero.png";
 
 function BoatWaves() {
   return (
@@ -209,6 +209,24 @@ function FloatingText({ text, className = "", baseDelay = 0, mouse }: {
   );
 }
 
+function Windmill({ side }: { side: "left" | "right" }) {
+  return (
+    <div className={`absolute top-1/2 -translate-y-1/2 z-10 pointer-events-none hidden lg:block ${side === "left" ? "left-8" : "right-8"}`}>
+      <svg width="60" height="160" viewBox="0 0 60 160" className="drop-shadow-lg">
+        <line x1="30" y1="80" x2="30" y2="158" stroke="rgba(255,255,255,0.4)" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="30" cy="80" r="4" fill="rgba(255,255,255,0.6)" />
+        <g className="origin-center animate-spin-slow" style={{ transformOrigin: "30px 80px" }}>
+          <line x1="30" y1="80" x2="30" y2="25" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="30,25 24,30 30,80" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
+          <line x1="30" y1="80" x2="77" y2="107" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="77,107 72,100 30,80" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
+          <line x1="30" y1="80" x2="-17" y2="107" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="-17,107 -12,100 30,80" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
+        </g>
+      </svg>
+    </div>
+  );
+}
 
 function WaterOverlay() {
   return (
@@ -265,6 +283,8 @@ export default function Home() {
 
         <WaterOverlay />
 
+        <Windmill side="left" />
+        <Windmill side="right" />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20">
           <form
