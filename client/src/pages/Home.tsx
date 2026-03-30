@@ -28,7 +28,7 @@ import {
   ChevronRight,
   Car,
 } from "lucide-react";
-import lighthouseImg from "@assets/cambridge-md-hero-turbines.png";
+import lighthouseImg from "@assets/choptank-river-lighthouse-on-the-waterfront-in-cambridge-maryl_1774840435110.jpg";
 
 function BoatWaves() {
   return (
