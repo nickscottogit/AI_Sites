@@ -312,8 +312,8 @@ export default function Home() {
 
         <WaterOverlay />
 
-        <Windmill id="wt1" left="18%" bottom="14%" scale={1.5} />
-        <Windmill id="wt2" right="22%" bottom="5%" scale={1.3} />
+        <Windmill id="wt1" left="8%" bottom="14%" scale={1.5} />
+        <Windmill id="wt2" right="12%" bottom="5%" scale={1.3} />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20">
           <form
