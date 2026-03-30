@@ -97,7 +97,7 @@ export function HeroSearch() {
   }, []);
 
   return (
-    <div ref={wrapperRef} className="relative w-full max-w-xl animate-fade-in-down mb-8" style={{ animation: "fade-in-down 0.8s ease-out forwards" }}>
+    <div ref={wrapperRef} className="relative z-50 w-full max-w-xl animate-fade-in-down mb-8" style={{ animation: "fade-in-down 0.8s ease-out forwards" }}>
       <div className="relative flex items-center">
         <Search className="absolute left-4 w-5 h-5 text-white/60 pointer-events-none" />
         <input
