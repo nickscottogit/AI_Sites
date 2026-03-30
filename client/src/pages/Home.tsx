@@ -28,7 +28,7 @@ import {
   ChevronRight,
   Car,
 } from "lucide-react";
-import lighthouseImg from "@assets/cambridge-md-hero.png";
+import lighthouseImg from "@assets/cambridge-md-hero-turbines.png";
 
 function BoatWaves() {
   return (
@@ -209,53 +209,6 @@ function FloatingText({ text, className = "", baseDelay = 0, mouse }: {
   );
 }
 
-function Windmill({ id, left, right, bottom, scale = 1 }: { id: string; left?: string; right?: string; bottom: string; scale?: number }) {
-  const posStyle: Record<string, string> = {};
-  if (left) posStyle.left = left;
-  if (right) posStyle.right = right;
-
-  return (
-    <div
-      className="absolute z-30 pointer-events-none hidden md:block"
-      style={{ ...posStyle, bottom, transform: `scale(${scale})`, transformOrigin: "bottom center" }}
-    >
-      <svg width="100" height="220" viewBox="-5 0 100 220" className="drop-shadow-xl" style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.3))", overflow: "visible" }}>
-        <defs>
-          <linearGradient id={`tower-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="rgba(220,225,230,0.9)" />
-            <stop offset="100%" stopColor="rgba(180,190,200,0.7)" />
-          </linearGradient>
-          <linearGradient id={`blade-${id}`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="rgba(240,243,245,0.95)" />
-            <stop offset="100%" stopColor="rgba(200,210,220,0.8)" />
-          </linearGradient>
-          <linearGradient id={`water-base-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="rgba(180,190,200,0.6)" />
-            <stop offset="100%" stopColor="rgba(100,140,170,0.3)" />
-          </linearGradient>
-        </defs>
-
-        <rect x="32" y="195" width="26" height="25" rx="3" fill={`url(#water-base-${id})`} />
-        <ellipse cx="45" cy="218" rx="18" ry="3" fill="rgba(100,160,200,0.25)" />
-
-        <path d="M42,70 L40,195 L50,195 L48,70 Z" fill={`url(#tower-${id})`} />
-        <line x1="41" y1="100" x2="41" y2="195" stroke="rgba(255,255,255,0.15)" strokeWidth="0.5" />
-
-        <rect x="36" y="62" width="18" height="14" rx="4" fill="rgba(210,215,220,0.9)" stroke="rgba(180,190,200,0.5)" strokeWidth="0.5" />
-        <rect x="36" y="66" width="18" height="6" rx="2" fill="rgba(195,200,210,0.7)" />
-
-        <circle cx="45" cy="69" r="4" fill="rgba(230,235,240,0.95)" stroke="rgba(180,190,200,0.6)" strokeWidth="1" />
-        <circle cx="45" cy="69" r="2" fill="rgba(200,210,220,0.8)" />
-
-        <g className="origin-center animate-spin-slow" style={{ transformOrigin: "45px 69px", animationDuration: "15s" }}>
-          <path d="M45,69 L44,68 L43.5,14 L45,10 L46.5,14 L46,68 Z" fill={`url(#blade-${id})`} stroke="rgba(200,210,220,0.5)" strokeWidth="0.3" />
-          <path d="M45,69 L46,68.5 L93,90 L95,93 L92,93 L46.5,70 Z" fill={`url(#blade-${id})`} stroke="rgba(200,210,220,0.5)" strokeWidth="0.3" />
-          <path d="M45,69 L44,70 L-3,93 L-5,93 L-3,90 L43.5,68.5 Z" fill={`url(#blade-${id})`} stroke="rgba(200,210,220,0.5)" strokeWidth="0.3" />
-        </g>
-      </svg>
-    </div>
-  );
-}
 
 function WaterOverlay() {
   return (
@@ -312,8 +265,6 @@ export default function Home() {
 
         <WaterOverlay />
 
-        <Windmill id="wt1" left="5%" bottom="16%" scale={1.8} />
-        <Windmill id="wt2" right="9%" bottom="6%" scale={1.6} />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center py-20">
           <form
