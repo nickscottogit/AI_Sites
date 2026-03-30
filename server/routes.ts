@@ -21,6 +21,7 @@ import {
 } from "@shared/schema";
 import crypto from "crypto";
 import { z } from "zod";
+import { addFeatureRequest } from "./googleSheets";
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "cambridge2024";
 
@@ -895,6 +896,20 @@ export async function registerRoutes(
     } catch (err) {
       console.error(err);
       res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/feature-request", async (req, res) => {
+    try {
+      const { query } = req.body;
+      if (!query || typeof query !== "string" || !query.trim()) {
+        return res.status(400).json({ message: "Search query is required" });
+      }
+      const result = await addFeatureRequest(query.trim());
+      res.json({ message: "Request submitted successfully", spreadsheetId: result.spreadsheetId });
+    } catch (err) {
+      console.error("Feature request error:", err);
+      res.status(500).json({ message: "Failed to submit request. Please try again later." });
     }
   });
 
