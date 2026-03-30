@@ -209,19 +209,48 @@ function FloatingText({ text, className = "", baseDelay = 0, mouse }: {
   );
 }
 
-function Windmill({ side }: { side: "left" | "right" }) {
+function Windmill({ side, scale = 1, offsetX = 0 }: { side: "left" | "right"; scale?: number; offsetX?: number }) {
+  const posClass = side === "left"
+    ? "left-[15%]"
+    : "right-[15%]";
+
   return (
-    <div className={`absolute top-1/2 -translate-y-1/2 z-10 pointer-events-none hidden lg:block ${side === "left" ? "left-8" : "right-8"}`}>
-      <svg width="60" height="160" viewBox="0 0 60 160" className="drop-shadow-lg">
-        <line x1="30" y1="80" x2="30" y2="158" stroke="rgba(255,255,255,0.4)" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="30" cy="80" r="4" fill="rgba(255,255,255,0.6)" />
-        <g className="origin-center animate-spin-slow" style={{ transformOrigin: "30px 80px" }}>
-          <line x1="30" y1="80" x2="30" y2="25" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
-          <polygon points="30,25 24,30 30,80" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
-          <line x1="30" y1="80" x2="77" y2="107" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
-          <polygon points="77,107 72,100 30,80" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
-          <line x1="30" y1="80" x2="-17" y2="107" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
-          <polygon points="-17,107 -12,100 30,80" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
+    <div
+      className={`absolute bottom-[4%] z-30 pointer-events-none hidden md:block ${posClass}`}
+      style={{ transform: `translateX(${offsetX}px) scale(${scale})`, transformOrigin: "bottom center" }}
+    >
+      <svg width="100" height="220" viewBox="-5 0 100 220" className="drop-shadow-xl" style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.3))", overflow: "visible" }}>
+        <defs>
+          <linearGradient id={`tower-${side}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="rgba(220,225,230,0.9)" />
+            <stop offset="100%" stopColor="rgba(180,190,200,0.7)" />
+          </linearGradient>
+          <linearGradient id={`blade-${side}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="rgba(240,243,245,0.95)" />
+            <stop offset="100%" stopColor="rgba(200,210,220,0.8)" />
+          </linearGradient>
+          <linearGradient id={`water-base-${side}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="rgba(180,190,200,0.6)" />
+            <stop offset="100%" stopColor="rgba(100,140,170,0.3)" />
+          </linearGradient>
+        </defs>
+
+        <rect x="32" y="195" width="26" height="25" rx="3" fill={`url(#water-base-${side})`} />
+        <ellipse cx="45" cy="218" rx="18" ry="3" fill="rgba(100,160,200,0.25)" />
+
+        <path d="M42,70 L40,195 L50,195 L48,70 Z" fill={`url(#tower-${side})`} />
+        <line x1="41" y1="100" x2="41" y2="195" stroke="rgba(255,255,255,0.15)" strokeWidth="0.5" />
+
+        <rect x="36" y="62" width="18" height="14" rx="4" fill="rgba(210,215,220,0.9)" stroke="rgba(180,190,200,0.5)" strokeWidth="0.5" />
+        <rect x="36" y="66" width="18" height="6" rx="2" fill="rgba(195,200,210,0.7)" />
+
+        <circle cx="45" cy="69" r="4" fill="rgba(230,235,240,0.95)" stroke="rgba(180,190,200,0.6)" strokeWidth="1" />
+        <circle cx="45" cy="69" r="2" fill="rgba(200,210,220,0.8)" />
+
+        <g className="origin-center animate-spin-slow" style={{ transformOrigin: "45px 69px", animationDuration: "15s" }}>
+          <path d="M45,69 L44,68 L43.5,14 L45,10 L46.5,14 L46,68 Z" fill={`url(#blade-${side})`} stroke="rgba(200,210,220,0.5)" strokeWidth="0.3" />
+          <path d="M45,69 L46,68.5 L93,90 L95,93 L92,93 L46.5,70 Z" fill={`url(#blade-${side})`} stroke="rgba(200,210,220,0.5)" strokeWidth="0.3" />
+          <path d="M45,69 L44,70 L-3,93 L-5,93 L-3,90 L43.5,68.5 Z" fill={`url(#blade-${side})`} stroke="rgba(200,210,220,0.5)" strokeWidth="0.3" />
         </g>
       </svg>
     </div>
