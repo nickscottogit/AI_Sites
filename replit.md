@@ -33,6 +33,7 @@ A resident-first web app for Cambridge, Maryland that helps residents find the r
 | `/deals` | Deal/promotion alert subscription service |
 | `/report-crime` | Non-emergency crime report form |
 | `/jobs` | Jobs & gigs board — browse and post local opportunities |
+| `/request` | Feature/content request form (→ Google Sheets) |
 | `/report-bug` | Bug report form (gamified) |
 | `/bug-leaderboard` | Bug hunters leaderboard |
 | `/admin` | Admin login |
@@ -118,6 +119,7 @@ shared/
 - `POST /api/deals/lookup` — Look up subscription by email or phone
 - `GET /api/deals/manage/:token` — Get subscription by management token
 - `PATCH /api/deals/manage/:token` — Update subscription (categories, active status)
+- `POST /api/feature-request` — Submit content/feature request (→ Google Sheets)
 - `POST /api/bugs` — Submit a bug report
 - `GET /api/bugs/leaderboard` — Bug hunters leaderboard
 - `GET /api/admin/me` — Check if current session is admin
@@ -163,6 +165,15 @@ shared/
 - Uses localStorage key `cambridge_pinned_items`
 - PinnedItem types: "topic", "service", "resource", "submission"
 - PinButton component with hover visibility on tiles
+
+## Google Sheets Integration
+
+- Connection: Replit Google Sheets connector (conn_google-sheet_01KMYFG0VX48F3RMC75FRVN8KP)
+- Sheet name: "Cambridge Connect - Requests"
+- Columns: Timestamp | Name | Email | Request Type | Description | Search Term | Status
+- Backend file: `server/googleSheets.ts`
+- HeroSearch has a persistent "Can't find it? Request it" link → `/request` page
+- The dropdown also shows a request link at the bottom of every search
 
 ## Notes
 

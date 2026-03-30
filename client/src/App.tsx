@@ -22,6 +22,7 @@ import Calendar from "@/pages/Calendar";
 import Deals from "@/pages/Deals";
 import ReportCrime from "@/pages/ReportCrime";
 import Jobs from "@/pages/Jobs";
+import RequestFeature from "@/pages/RequestFeature";
 import AdminLogin from "@/pages/admin/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
 
@@ -44,6 +45,7 @@ function Router() {
         <Route path="/report-bug" component={ReportBug} />
         <Route path="/report-crime" component={ReportCrime} />
         <Route path="/jobs" component={Jobs} />
+        <Route path="/request" component={RequestFeature} />
         <Route path="/bug-leaderboard" component={BugLeaderboard} />
         <Route path="/admin" component={AdminLogin} />
         <Route path="/admin/dashboard" component={AdminDashboard} />

@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useLocation } from "wouter";
-import { Search, ArrowRight, Lightbulb, MapPin, Folder, FileText, Layout, Loader2, CheckCircle2 } from "lucide-react";
+import { useLocation, Link } from "wouter";
+import { Search, ArrowRight, MapPin, Folder, FileText, Layout, Lightbulb } from "lucide-react";
 import { search, type SearchResult } from "@/lib/searchIndex";
-import { apiRequest } from "@/lib/queryClient";
 
 const TYPE_ICONS: Record<string, typeof Search> = {
   topic: Folder,
@@ -23,7 +22,6 @@ export function HeroSearch() {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(-1);
-  const [requestState, setRequestState] = useState<"idle" | "submitting" | "submitted" | "error">("idle");
   const [, navigate] = useLocation();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -34,7 +32,6 @@ export function HeroSearch() {
   const handleSearch = useCallback((value: string) => {
     setQuery(value);
     setSelectedIndex(-1);
-    setRequestState("idle");
 
     if (value.trim().length >= 2) {
       const searchResults = search(value);
@@ -52,17 +49,6 @@ export function HeroSearch() {
     navigate(result.path);
   }, [navigate]);
 
-  const handleSubmitRequest = useCallback(async () => {
-    if (requestState !== "idle" || !query.trim()) return;
-    setRequestState("submitting");
-    try {
-      await apiRequest("POST", "/api/feature-request", { query: query.trim() });
-      setRequestState("submitted");
-    } catch {
-      setRequestState("error");
-    }
-  }, [query, requestState]);
-
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (!isOpen) return;
 
@@ -77,14 +63,12 @@ export function HeroSearch() {
       e.preventDefault();
       if (hasResults && selectedIndex >= 0 && selectedIndex < results.length) {
         handleSelect(results[selectedIndex]);
-      } else if (showNoResults) {
-        handleSubmitRequest();
       }
     } else if (e.key === "Escape") {
       setIsOpen(false);
       inputRef.current?.blur();
     }
-  }, [isOpen, hasResults, selectedIndex, results, showNoResults, handleSelect, handleSubmitRequest]);
+  }, [isOpen, hasResults, selectedIndex, results, handleSelect]);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -126,8 +110,19 @@ export function HeroSearch() {
         </button>
       </div>
 
+      <div className="flex justify-end mt-2">
+        <Link
+          href={query.trim() ? `/request?q=${encodeURIComponent(query.trim())}` : "/request"}
+          className="inline-flex items-center gap-1.5 text-white/70 hover:text-white text-sm font-medium transition-colors"
+          data-testid="link-request-feature"
+        >
+          <Lightbulb className="w-3.5 h-3.5" />
+          Can't find it? Request it
+        </Link>
+      </div>
+
       {isOpen && (hasResults || showNoResults) && (
-        <div className="absolute top-full left-0 right-0 mt-2 rounded-xl bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden z-50" data-testid="search-dropdown">
+        <div className="absolute top-[calc(100%-1.5rem)] left-0 right-0 mt-2 rounded-xl bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden z-50" data-testid="search-dropdown">
           {hasResults && (
             <ul className="py-2 max-h-80 overflow-y-auto">
               {results.map((result, index) => {
@@ -163,43 +158,20 @@ export function HeroSearch() {
             </ul>
           )}
 
-          {showNoResults && (
-            <div className="p-5 text-center">
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <Search className="w-5 h-5 text-gray-400" />
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-300">
-                  No results found for "<span className="font-bold">{query}</span>"
-                </p>
-              </div>
-              {requestState === "submitted" ? (
-                <div className="flex items-center justify-center gap-2 text-green-600 dark:text-green-400" data-testid="text-request-success">
-                  <CheckCircle2 className="w-5 h-5" />
-                  <p className="text-sm font-medium">
-                    Thanks! We've noted your request.
-                  </p>
-                </div>
-              ) : requestState === "error" ? (
-                <div className="flex items-center justify-center gap-2 text-amber-600 dark:text-amber-400" data-testid="text-request-error">
-                  <CheckCircle2 className="w-5 h-5" />
-                  <p className="text-sm font-medium">
-                    Thanks for letting us know! We'll look into adding this.
-                  </p>
-                </div>
-              ) : (
-                <button
-                  onClick={handleSubmitRequest}
-                  disabled={requestState === "submitting"}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-sm font-semibold transition-colors disabled:opacity-50"
-                  data-testid="button-request-feature"
-                >
-                  {requestState === "submitting" ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Lightbulb className="w-4 h-4" />
-                  )}
-                  I'd like this to be available in the future
-                </button>
-              )}
+          {(hasResults || showNoResults) && (
+            <div className="border-t border-gray-200 dark:border-gray-700 px-4 py-3">
+              <Link
+                href={`/request?q=${encodeURIComponent(query.trim())}`}
+                className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 font-semibold transition-colors"
+                data-testid="link-request-from-dropdown"
+              >
+                <Lightbulb className="w-4 h-4" />
+                {showNoResults
+                  ? `Request "${query.trim()}" be added`
+                  : "Not what you need? Request something"
+                }
+                <ArrowRight className="w-3.5 h-3.5 ml-auto" />
+              </Link>
             </div>
           )}
         </div>

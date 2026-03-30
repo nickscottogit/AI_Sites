@@ -1,3 +1,4 @@
+// Google Sheets integration (Replit connector: google-sheet)
 import { google } from 'googleapis';
 
 let connectionSettings: any;
@@ -36,75 +37,89 @@ async function getAccessToken() {
   return accessToken;
 }
 
-export async function getUncachableGoogleSheetClient() {
+async function getAuthClient() {
   const accessToken = await getAccessToken();
-
   const oauth2Client = new google.auth.OAuth2();
-  oauth2Client.setCredentials({
-    access_token: accessToken
-  });
-
-  return google.sheets({ version: 'v4', auth: oauth2Client });
+  oauth2Client.setCredentials({ access_token: accessToken });
+  return oauth2Client;
 }
 
-let featureRequestSheetId: string | null = null;
+export async function getUncachableGoogleSheetClient() {
+  const auth = await getAuthClient();
+  return google.sheets({ version: 'v4', auth });
+}
+
+const SHEET_NAME = 'Cambridge Connect - Requests';
+const TAB_NAME = 'Requests';
+const HEADERS = ['Timestamp', 'Name', 'Email', 'Request Type', 'Description', 'Search Term', 'Status'];
+
+let sheetId: string | null = null;
 
 async function getOrCreateSheet(): Promise<string> {
-  if (featureRequestSheetId) return featureRequestSheetId;
+  if (sheetId) return sheetId;
 
-  const sheets = await getUncachableGoogleSheetClient();
-  const drive = google.drive({ version: 'v3', auth: (sheets as any)._options.auth });
+  const auth = await getAuthClient();
+  const sheets = google.sheets({ version: 'v4', auth });
+  const drive = google.drive({ version: 'v3', auth });
 
   const searchResult = await drive.files.list({
-    q: "name = 'Cambridge Connect - Feature Requests' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
+    q: `name = '${SHEET_NAME}' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false`,
     fields: 'files(id)',
   });
 
   if (searchResult.data.files && searchResult.data.files.length > 0) {
-    featureRequestSheetId = searchResult.data.files[0].id!;
-    return featureRequestSheetId;
+    sheetId = searchResult.data.files[0].id!;
+    return sheetId;
   }
 
   const createResult = await sheets.spreadsheets.create({
     requestBody: {
-      properties: { title: 'Cambridge Connect - Feature Requests' },
+      properties: { title: SHEET_NAME },
       sheets: [{
-        properties: { title: 'Requests' },
+        properties: { title: TAB_NAME },
         data: [{
           startRow: 0,
           startColumn: 0,
           rowData: [{
-            values: [
-              { userEnteredValue: { stringValue: 'Timestamp' } },
-              { userEnteredValue: { stringValue: 'Search Query' } },
-              { userEnteredValue: { stringValue: 'Status' } },
-            ]
+            values: HEADERS.map(h => ({ userEnteredValue: { stringValue: h } }))
           }]
         }]
       }]
     }
   });
 
-  featureRequestSheetId = createResult.data.spreadsheetId!;
-  return featureRequestSheetId;
+  sheetId = createResult.data.spreadsheetId!;
+  return sheetId;
 }
 
-export async function addFeatureRequest(searchQuery: string): Promise<{ success: boolean; spreadsheetId: string }> {
-  const sheetId = await getOrCreateSheet();
+export interface FeatureRequestData {
+  name: string;
+  email: string;
+  requestType: string;
+  description: string;
+  searchTerm?: string;
+}
+
+export async function addFeatureRequest(data: FeatureRequestData): Promise<{ success: boolean; spreadsheetId: string }> {
+  const sid = await getOrCreateSheet();
   const sheets = await getUncachableGoogleSheetClient();
 
   await sheets.spreadsheets.values.append({
-    spreadsheetId: sheetId,
-    range: 'Requests!A:C',
+    spreadsheetId: sid,
+    range: `${TAB_NAME}!A:G`,
     valueInputOption: 'USER_ENTERED',
     requestBody: {
       values: [[
         new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }),
-        searchQuery,
+        data.name,
+        data.email,
+        data.requestType,
+        data.description,
+        data.searchTerm || '',
         'New',
       ]]
     }
   });
 
-  return { success: true, spreadsheetId: sheetId };
+  return { success: true, spreadsheetId: sid };
 }

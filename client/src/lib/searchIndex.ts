@@ -26,6 +26,7 @@ const STATIC_PAGES: IndexEntry[] = [
   { type: "page", label: "Report a Bug", description: "Report an issue with the website", path: "/bugs", keywords: ["bug", "report", "issue", "problem", "error", "fix"] },
   { type: "page", label: "Submit a Business", description: "Add your business to the Cambridge directory", path: "/submit-business", keywords: ["business", "submit", "add", "directory", "listing", "register"] },
   { type: "page", label: "Community Survey", description: "Share your feedback about Cambridge", path: "/survey", keywords: ["survey", "feedback", "opinion", "community"] },
+  { type: "page", label: "Request Content or Feature", description: "Request a resource, service, or feature be added", path: "/request", keywords: ["request", "suggest", "missing", "add", "feature", "content", "want", "need", "wish"] },
 ];
 
 function buildResourceEntry(
