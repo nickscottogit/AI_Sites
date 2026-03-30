@@ -51,7 +51,6 @@ export async function getUncachableGoogleSheetClient() {
 
 const SHEET_NAME = 'Cambridge Connect - Requests';
 const TAB_NAME = 'Requests';
-const HEADERS = ['Timestamp', 'Name', 'Email', 'Request Type', 'Description', 'Search Term', 'Status'];
 
 let sheetId: string | null = null;
 
@@ -81,7 +80,10 @@ async function getOrCreateSheet(): Promise<string> {
           startRow: 0,
           startColumn: 0,
           rowData: [{
-            values: HEADERS.map(h => ({ userEnteredValue: { stringValue: h } }))
+            values: [
+              { userEnteredValue: { stringValue: 'Date' } },
+              { userEnteredValue: { stringValue: 'Request' } },
+            ]
           }]
         }]
       }]
@@ -92,31 +94,19 @@ async function getOrCreateSheet(): Promise<string> {
   return sheetId;
 }
 
-export interface FeatureRequestData {
-  name: string;
-  email: string;
-  requestType: string;
-  description: string;
-  searchTerm?: string;
-}
-
-export async function addFeatureRequest(data: FeatureRequestData): Promise<{ success: boolean; spreadsheetId: string }> {
+export async function addFeatureRequest(request: string): Promise<{ success: boolean; spreadsheetId: string }> {
   const sid = await getOrCreateSheet();
-  const sheets = await getUncachableGoogleSheetClient();
+  const auth = await getAuthClient();
+  const sheets = google.sheets({ version: 'v4', auth });
 
   await sheets.spreadsheets.values.append({
     spreadsheetId: sid,
-    range: `${TAB_NAME}!A:G`,
+    range: `${TAB_NAME}!A:B`,
     valueInputOption: 'USER_ENTERED',
     requestBody: {
       values: [[
         new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }),
-        data.name,
-        data.email,
-        data.requestType,
-        data.description,
-        data.searchTerm || '',
-        'New',
+        request,
       ]]
     }
   });

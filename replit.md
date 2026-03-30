@@ -170,7 +170,7 @@ shared/
 
 - Connection: Replit Google Sheets connector (conn_google-sheet_01KMYFG0VX48F3RMC75FRVN8KP)
 - Sheet name: "Cambridge Connect - Requests"
-- Columns: Timestamp | Name | Email | Request Type | Description | Search Term | Status
+- Columns: Date | Request
 - Backend file: `server/googleSheets.ts`
 - HeroSearch has a persistent "Can't find it? Request it" link → `/request` page
 - The dropdown also shows a request link at the bottom of every search

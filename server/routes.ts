@@ -901,17 +901,11 @@ export async function registerRoutes(
 
   app.post("/api/feature-request", async (req, res) => {
     try {
-      const { name, email, requestType, description, searchTerm } = req.body;
-      if (!name || !email || !requestType || !description) {
-        return res.status(400).json({ message: "Name, email, request type, and description are required" });
+      const { request } = req.body;
+      if (!request || typeof request !== "string" || !request.trim()) {
+        return res.status(400).json({ message: "Request is required" });
       }
-      const result = await addFeatureRequest({
-        name: String(name).trim(),
-        email: String(email).trim(),
-        requestType: String(requestType).trim(),
-        description: String(description).trim(),
-        searchTerm: searchTerm ? String(searchTerm).trim() : undefined,
-      });
+      const result = await addFeatureRequest(request.trim());
       res.json({ message: "Request submitted successfully", spreadsheetId: result.spreadsheetId });
     } catch (err) {
       console.error("Feature request error:", err);
