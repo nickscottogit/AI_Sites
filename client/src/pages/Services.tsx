@@ -6,62 +6,17 @@ import { CATEGORY_LABELS, type Category } from "@shared/schema";
 import { Search, ExternalLink, Phone, Mail, ArrowLeft } from "lucide-react";
 import { TOPICS } from "@/data/topics";
 import { PinButton } from "@/components/PinButton";
+import truckImg from "@assets/image_1775189468626.png";
 
 function RealisticCar({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 56 24" fill="none" className={className}>
-      {/* Truck bed sides and back */}
-      <rect x="20" y="9" width="34" height="6" fill="hsl(var(--primary))" opacity="0.9" />
-      <rect x="52" y="9" width="2" height="6" fill="hsl(var(--primary))" opacity="0.95" />
-      <path d="M20 15h34v2c0 0.8-0.6 1.5-1.5 1.5H21.5c-0.9 0-1.5-0.7-1.5-1.5v-2z" fill="hsl(var(--primary))" opacity="0.85" />
-      
-      {/* Cab body */}
-      <rect x="6" y="10" width="14" height="5" fill="hsl(var(--primary))" opacity="0.95" rx="1" />
-      
-      {/* Cab roof */}
-      <path d="M8 10L10 6h10l2 4H8z" fill="hsl(var(--primary))" opacity="0.85" />
-      
-      {/* Windshield */}
-      <rect x="9" y="7" width="8" height="3.5" fill="hsl(210 70% 80%)" opacity="0.7" rx="0.5" />
-      <line x1="13" y1="7" x2="13" y2="10.5" stroke="hsl(var(--primary))" strokeWidth="0.3" opacity="0.4" />
-      
-      {/* Side window */}
-      <rect x="17" y="9" width="3" height="2.5" fill="hsl(210 70% 80%)" opacity="0.6" rx="0.3" />
-      
-      {/* Bumper */}
-      <rect x="4" y="15" width="2" height="1" fill="hsl(0 0% 30%)" />
-      
-      {/* Bumper guards */}
-      <rect x="4.5" y="14.8" width="1" height="0.4" fill="hsl(30 70% 50%)" opacity="0.8" />
-      
-      {/* Headlights */}
-      <circle cx="5" cy="11.5" r="0.8" fill="hsl(45 90% 65%)" opacity="0.9" />
-      <circle cx="5" cy="13.5" r="0.8" fill="hsl(45 90% 65%)" opacity="0.85" />
-      
-      {/* Grille */}
-      <rect x="4.8" y="11.8" width="1.4" height="1.4" fill="none" stroke="hsl(0 0% 40%)" strokeWidth="0.2" opacity="0.5" />
-      <line x1="5.2" y1="12.2" x2="6.2" y2="12.2" stroke="hsl(0 0% 40%)" strokeWidth="0.15" opacity="0.4" />
-      <line x1="5.2" y1="12.6" x2="6.2" y2="12.6" stroke="hsl(0 0% 40%)" strokeWidth="0.15" opacity="0.4" />
-      
-      {/* Side mirror */}
-      <rect x="18.5" y="9.5" width="1.5" height="1" fill="hsl(210 70% 50%)" opacity="0.8" rx="0.2" />
-      
-      {/* Front wheel */}
-      <circle cx="11" cy="17" r="2.8" fill="hsl(0 0% 20%)" />
-      <circle cx="11" cy="17" r="1.7" fill="hsl(0 0% 35%)" />
-      <circle cx="11" cy="17" r="0.9" fill="hsl(0 0% 55%)" />
-      <circle cx="11" cy="17" r="0.4" fill="hsl(0 0% 30%)" />
-      
-      {/* Back wheel */}
-      <circle cx="42" cy="17" r="2.8" fill="hsl(0 0% 20%)" />
-      <circle cx="42" cy="17" r="1.7" fill="hsl(0 0% 35%)" />
-      <circle cx="42" cy="17" r="0.9" fill="hsl(0 0% 55%)" />
-      <circle cx="42" cy="17" r="0.4" fill="hsl(0 0% 30%)" />
-      
-      {/* Brake lights on truck bed */}
-      <rect x="51" y="10.5" width="1.2" height="1.2" fill="hsl(0 80% 50%)" opacity="0.9" rx="0.2" />
-      <rect x="51" y="12.5" width="1.2" height="1.2" fill="hsl(0 80% 50%)" opacity="0.9" rx="0.2" />
-    </svg>
+    <img
+      src={truckImg}
+      alt="Pickup truck"
+      className={className}
+      style={{ objectFit: "contain" }}
+      draggable={false}
+    />
   );
 }
 
@@ -199,7 +154,7 @@ function TracingCar({ children }: { children: React.ReactNode }) {
         angle = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * (180 / Math.PI);
       }
 
-      car.style.transform = `translate(${x - 20}px, ${y - 8}px) rotate(${angle}deg)`;
+      car.style.transform = `translate(${x - 32}px, ${y - 16}px) rotate(${angle}deg)`;
       animFrame = requestAnimationFrame(tick);
     };
 
@@ -217,7 +172,7 @@ function TracingCar({ children }: { children: React.ReactNode }) {
         className="absolute z-20 pointer-events-none"
         style={{ willChange: "transform" }}
       >
-        <RealisticCar className="w-10 h-5 drop-shadow-lg" />
+        <RealisticCar className="w-16 h-8 drop-shadow-lg" />
       </div>
       {children}
     </div>
