@@ -9,7 +9,7 @@ import { PinButton } from "@/components/PinButton";
 
 function RealisticCar({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 28" fill="none" className={className}>
+    <svg viewBox="0 0 64 28" fill="none" className={className} style={{ transform: "scaleX(-1)" }}>
       <path d="M4 18h56v2H4z" fill="hsl(var(--primary))" opacity="0.15" />
       <path d="M22 18h38c2 0 3-1 3-3v-3c0-1-.5-2-1.5-2H22v8z" fill="hsl(var(--primary))" opacity="0.85" />
       <path d="M22 10h39.5c1 0 1.5 1 1.5 2v1H22v-3z" fill="hsl(var(--primary))" opacity="0.7" />
