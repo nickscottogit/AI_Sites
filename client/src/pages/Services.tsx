@@ -9,34 +9,58 @@ import { PinButton } from "@/components/PinButton";
 
 function RealisticCar({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 20" fill="none" className={className}>
-      {/* Truck bed (larger cargo area) */}
-      <path d="M18 14h28v2c0 1-1 2-2 2H20c-1 0-2-1-2-2v-2z" fill="hsl(var(--primary))" />
-      <path d="M18 10h28c1 0 2 1 2 1v3H18v-3c0-1 1-1 2-1z" fill="hsl(var(--primary))" opacity="0.85" />
+    <svg viewBox="0 0 56 24" fill="none" className={className}>
+      {/* Truck bed sides and back */}
+      <rect x="20" y="9" width="34" height="6" fill="hsl(var(--primary))" opacity="0.9" />
+      <rect x="52" y="9" width="2" height="6" fill="hsl(var(--primary))" opacity="0.95" />
+      <path d="M20 15h34v2c0 0.8-0.6 1.5-1.5 1.5H21.5c-0.9 0-1.5-0.7-1.5-1.5v-2z" fill="hsl(var(--primary))" opacity="0.85" />
       
-      {/* Cab (front cabin - smaller) */}
-      <path d="M6 14h12v2c0 1-1 2-2 2H8c-1 0-2-1-2-2v-2z" fill="hsl(var(--primary))" opacity="0.95" />
-      <path d="M6 10h12c1 0 2 1 2 2v1H6v-2c0-1 1-1 2-1z" fill="hsl(var(--primary))" opacity="0.9" />
-      <path d="M8 10l1.5-4h8l1 4H8z" fill="hsl(210 60% 70%)" opacity="0.5" />
+      {/* Cab body */}
+      <rect x="6" y="10" width="14" height="5" fill="hsl(var(--primary))" opacity="0.95" rx="1" />
       
-      {/* Windows */}
-      <rect x="8" y="7" width="3.5" height="3" rx="0.4" fill="hsl(210 70% 85%)" opacity="0.8" />
-      <line x1="9.75" y1="7" x2="9.75" y2="10" stroke="hsl(var(--primary))" strokeWidth="0.4" opacity="0.4" />
+      {/* Cab roof */}
+      <path d="M8 10L10 6h10l2 4H8z" fill="hsl(var(--primary))" opacity="0.85" />
+      
+      {/* Windshield */}
+      <rect x="9" y="7" width="8" height="3.5" fill="hsl(210 70% 80%)" opacity="0.7" rx="0.5" />
+      <line x1="13" y1="7" x2="13" y2="10.5" stroke="hsl(var(--primary))" strokeWidth="0.3" opacity="0.4" />
+      
+      {/* Side window */}
+      <rect x="17" y="9" width="3" height="2.5" fill="hsl(210 70% 80%)" opacity="0.6" rx="0.3" />
+      
+      {/* Bumper */}
+      <rect x="4" y="15" width="2" height="1" fill="hsl(0 0% 30%)" />
+      
+      {/* Bumper guards */}
+      <rect x="4.5" y="14.8" width="1" height="0.4" fill="hsl(30 70% 50%)" opacity="0.8" />
       
       {/* Headlights */}
-      <rect x="5" y="11" width="1.2" height="1.2" rx="0.3" fill="hsl(45 90% 65%)" opacity="0.9" />
+      <circle cx="5" cy="11.5" r="0.8" fill="hsl(45 90% 65%)" opacity="0.9" />
+      <circle cx="5" cy="13.5" r="0.8" fill="hsl(45 90% 65%)" opacity="0.85" />
+      
+      {/* Grille */}
+      <rect x="4.8" y="11.8" width="1.4" height="1.4" fill="none" stroke="hsl(0 0% 40%)" strokeWidth="0.2" opacity="0.5" />
+      <line x1="5.2" y1="12.2" x2="6.2" y2="12.2" stroke="hsl(0 0% 40%)" strokeWidth="0.15" opacity="0.4" />
+      <line x1="5.2" y1="12.6" x2="6.2" y2="12.6" stroke="hsl(0 0% 40%)" strokeWidth="0.15" opacity="0.4" />
+      
+      {/* Side mirror */}
+      <rect x="18.5" y="9.5" width="1.5" height="1" fill="hsl(210 70% 50%)" opacity="0.8" rx="0.2" />
+      
+      {/* Front wheel */}
+      <circle cx="11" cy="17" r="2.8" fill="hsl(0 0% 20%)" />
+      <circle cx="11" cy="17" r="1.7" fill="hsl(0 0% 35%)" />
+      <circle cx="11" cy="17" r="0.9" fill="hsl(0 0% 55%)" />
+      <circle cx="11" cy="17" r="0.4" fill="hsl(0 0% 30%)" />
+      
+      {/* Back wheel */}
+      <circle cx="42" cy="17" r="2.8" fill="hsl(0 0% 20%)" />
+      <circle cx="42" cy="17" r="1.7" fill="hsl(0 0% 35%)" />
+      <circle cx="42" cy="17" r="0.9" fill="hsl(0 0% 55%)" />
+      <circle cx="42" cy="17" r="0.4" fill="hsl(0 0% 30%)" />
       
       {/* Brake lights on truck bed */}
-      <rect x="46" y="11" width="1.2" height="1.2" rx="0.3" fill="hsl(0 80% 55%)" opacity="0.9" />
-      
-      {/* Wheels */}
-      <circle cx="10" cy="16" r="3" fill="hsl(0 0% 25%)" />
-      <circle cx="10" cy="16" r="1.8" fill="hsl(0 0% 40%)" />
-      <circle cx="10" cy="16" r="0.8" fill="hsl(0 0% 60%)" />
-      
-      <circle cx="38" cy="16" r="3" fill="hsl(0 0% 25%)" />
-      <circle cx="38" cy="16" r="1.8" fill="hsl(0 0% 40%)" />
-      <circle cx="38" cy="16" r="0.8" fill="hsl(0 0% 60%)" />
+      <rect x="51" y="10.5" width="1.2" height="1.2" fill="hsl(0 80% 50%)" opacity="0.9" rx="0.2" />
+      <rect x="51" y="12.5" width="1.2" height="1.2" fill="hsl(0 80% 50%)" opacity="0.9" rx="0.2" />
     </svg>
   );
 }
