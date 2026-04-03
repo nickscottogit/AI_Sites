@@ -10,20 +10,33 @@ import { PinButton } from "@/components/PinButton";
 function RealisticCar({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 20" fill="none" className={className}>
-      <path d="M8 14h32v2c0 1-1 2-2 2H10c-1 0-2-1-2-2v-2z" fill="hsl(var(--primary))" />
-      <path d="M6 10h36c2 0 3 1 3 2v2H3v-2c0-1 1-2 3-2z" fill="hsl(var(--primary))" opacity="0.9" />
-      <path d="M12 10l3-6h14l5 6H12z" fill="hsl(210 60% 70%)" opacity="0.5" />
-      <path d="M14 10l2.5-5h11l4 5" stroke="hsl(var(--primary))" strokeWidth="0.8" fill="none" opacity="0.6" />
-      <line x1="22" y1="4.5" x2="22" y2="10" stroke="hsl(var(--primary))" strokeWidth="0.6" opacity="0.4" />
-      <rect x="3" y="11" width="4" height="1.5" rx="0.5" fill="hsl(45 90% 65%)" opacity="0.9" />
-      <rect x="41" y="11" width="4" height="1.5" rx="0.5" fill="hsl(0 80% 55%)" opacity="0.9" />
-      <circle cx="12" cy="16" r="3" fill="hsl(0 0% 25%)" />
-      <circle cx="12" cy="16" r="1.8" fill="hsl(0 0% 40%)" />
-      <circle cx="12" cy="16" r="0.8" fill="hsl(0 0% 60%)" />
-      <circle cx="36" cy="16" r="3" fill="hsl(0 0% 25%)" />
-      <circle cx="36" cy="16" r="1.8" fill="hsl(0 0% 40%)" />
-      <circle cx="36" cy="16" r="0.8" fill="hsl(0 0% 60%)" />
-      <path d="M6 10.5h36" stroke="hsl(var(--primary))" strokeWidth="0.3" opacity="0.3" />
+      {/* Truck bed (larger cargo area) */}
+      <path d="M18 14h28v2c0 1-1 2-2 2H20c-1 0-2-1-2-2v-2z" fill="hsl(var(--primary))" />
+      <path d="M18 10h28c1 0 2 1 2 1v3H18v-3c0-1 1-1 2-1z" fill="hsl(var(--primary))" opacity="0.85" />
+      
+      {/* Cab (front cabin - smaller) */}
+      <path d="M6 14h12v2c0 1-1 2-2 2H8c-1 0-2-1-2-2v-2z" fill="hsl(var(--primary))" opacity="0.95" />
+      <path d="M6 10h12c1 0 2 1 2 2v1H6v-2c0-1 1-1 2-1z" fill="hsl(var(--primary))" opacity="0.9" />
+      <path d="M8 10l1.5-4h8l1 4H8z" fill="hsl(210 60% 70%)" opacity="0.5" />
+      
+      {/* Windows */}
+      <rect x="8" y="7" width="3.5" height="3" rx="0.4" fill="hsl(210 70% 85%)" opacity="0.8" />
+      <line x1="9.75" y1="7" x2="9.75" y2="10" stroke="hsl(var(--primary))" strokeWidth="0.4" opacity="0.4" />
+      
+      {/* Headlights */}
+      <rect x="5" y="11" width="1.2" height="1.2" rx="0.3" fill="hsl(45 90% 65%)" opacity="0.9" />
+      
+      {/* Brake lights on truck bed */}
+      <rect x="46" y="11" width="1.2" height="1.2" rx="0.3" fill="hsl(0 80% 55%)" opacity="0.9" />
+      
+      {/* Wheels */}
+      <circle cx="10" cy="16" r="3" fill="hsl(0 0% 25%)" />
+      <circle cx="10" cy="16" r="1.8" fill="hsl(0 0% 40%)" />
+      <circle cx="10" cy="16" r="0.8" fill="hsl(0 0% 60%)" />
+      
+      <circle cx="38" cy="16" r="3" fill="hsl(0 0% 25%)" />
+      <circle cx="38" cy="16" r="1.8" fill="hsl(0 0% 40%)" />
+      <circle cx="38" cy="16" r="0.8" fill="hsl(0 0% 60%)" />
     </svg>
   );
 }
