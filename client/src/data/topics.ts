@@ -7,7 +7,7 @@ import {
   Users,
   Shirt,
   Zap,
-  Car,
+  Truck,
   HeartPulse,
   Sparkles,
   GraduationCap,
@@ -597,7 +597,7 @@ export const TOPICS: Topic[] = [
   {
     id: "vehicle",
     name: "Motor Vehicle / Transportation",
-    icon: Car,
+    icon: Truck,
     color: "bg-slate-100 text-slate-600 dark:bg-slate-900/30 dark:text-slate-400",
     borderColor: "border-slate-200 dark:border-slate-800",
     hoverColor: "hover:bg-slate-50 dark:hover:bg-slate-900/20",
