@@ -76,6 +76,8 @@ export interface IStorage {
   getJobs(filters?: { type?: string; search?: string }): Promise<Job[]>;
   getJob(id: number): Promise<Job | undefined>;
   createJob(job: InsertJob): Promise<Job>;
+  getJobByRssGuid(guid: string): Promise<Job | undefined>;
+  createRssJob(job: { title: string; company: string; type: string; description: string; location: string; contactName: string; rssGuid: string; sourceUrl: string; createdAt: Date }): Promise<Job>;
   // Job Seekers
   getJobSeekers(filters?: { type?: string; search?: string }): Promise<JobSeeker[]>;
   createJobSeeker(seeker: InsertJobSeeker): Promise<JobSeeker>;
@@ -344,6 +346,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createJob(job: InsertJob): Promise<Job> {
+    const [created] = await db.insert(jobs).values(job).returning();
+    return created;
+  }
+
+  async getJobByRssGuid(guid: string): Promise<Job | undefined> {
+    const [job] = await db.select().from(jobs).where(eq(jobs.rssGuid, guid));
+    return job;
+  }
+
+  async createRssJob(job: { title: string; company: string; type: string; description: string; location: string; contactName: string; rssGuid: string; sourceUrl: string; createdAt: Date }): Promise<Job> {
     const [created] = await db.insert(jobs).values(job).returning();
     return created;
   }

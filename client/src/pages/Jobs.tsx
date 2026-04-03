@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import {
   Briefcase, Plus, Search, MapPin, DollarSign, Building2, Mail, Phone,
   ChevronDown, ChevronUp, X, CheckCircle2, Filter, User, Clock, Wrench,
-  HandHelping,
+  HandHelping, ExternalLink,
 } from "lucide-react";
 
 function JobCard({ job }: { job: Job }) {
@@ -72,6 +72,11 @@ function JobCard({ job }: { job: Job }) {
             {job.contactPhone && (
               <a href={`tel:${job.contactPhone}`} className="flex items-center gap-1 text-sm text-primary hover:underline" data-testid={`link-phone-${job.id}`}>
                 <Phone className="w-3.5 h-3.5" /> {job.contactPhone}
+              </a>
+            )}
+            {job.sourceUrl && (
+              <a href={job.sourceUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-sm text-primary hover:underline font-medium" data-testid={`link-source-${job.id}`}>
+                <ExternalLink className="w-3.5 h-3.5" /> View on City Website
               </a>
             )}
           </div>

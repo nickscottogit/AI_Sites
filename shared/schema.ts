@@ -177,6 +177,8 @@ export const jobs = pgTable("jobs", {
   requirements: text("requirements"),
   tags: text("tags").array(),
   status: text("status").default("active"),
+  rssGuid: text("rss_guid"),
+  sourceUrl: text("source_url"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

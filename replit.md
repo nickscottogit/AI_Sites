@@ -175,6 +175,15 @@ shared/
 - HeroSearch has a persistent "Can't find it? Request it" link → `/request` page
 - The dropdown also shows a request link at the bottom of every search
 
+## RSS Job Feed Integration
+
+- Feed URL: `https://www.choosecambridge.com/RSSFeed.aspx?CommunityJobs=False&ModID=66&CID=All-0`
+- Polls every 30 minutes for new City of Cambridge job postings
+- Uses `rss_guid` column on jobs table to prevent duplicate imports
+- RSS jobs have `source_url` linking back to the city website
+- Backend file: `server/rssFetcher.ts`
+- Started automatically on server boot
+
 ## Notes
 
 - All resource lists must be alphabetical; use real data only
