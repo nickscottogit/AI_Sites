@@ -424,6 +424,20 @@ export const TOPICS: Topic[] = [
         name: "Local Groups & Clubs",
         description: "Clubs, civic groups, and social organizations",
         searchTerms: ["group", "club", "civic", "social", "organization"],
+        resources: [
+          {
+            name: "Wednesday Morning Artists",
+            description: "Local arts group",
+            url: "https://www.facebook.com/WednesdayMorningArtists",
+            linkLabel: "Visit Facebook",
+          },
+          {
+            name: "Dorchester Arts",
+            description: "Arts and cultural organization",
+            url: "https://dorchesterarts.org/",
+            linkLabel: "Visit Website",
+          },
+        ],
       },
       {
         id: "community-events",
