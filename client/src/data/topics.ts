@@ -268,6 +268,20 @@ export const TOPICS: Topic[] = [
           },
         ],
       },
+      {
+        id: "garbage-trash",
+        name: "Garbage & Trash",
+        description: "Garbage pickup schedules and trash services",
+        searchTerms: ["garbage", "trash", "pickup", "collection", "waste"],
+        resources: [
+          {
+            name: "Cambridge Garbage Pickup Schedule",
+            description: "City garbage pickup schedule by street",
+            url: "https://www.choosecambridge.com/DocumentCenter/View/122/Garbage-Pick-Up-Schedule-by-Street-PDF?bidId=",
+            linkLabel: "View Schedule",
+          },
+        ],
+      },
     ],
     searchTerms: ["water", "sewer"],
     categories: ["bills-payments"] as Category[],
@@ -316,6 +330,14 @@ export const TOPICS: Topic[] = [
         name: "Home Repair",
         description: "Home repair programs and building permits",
         searchTerms: ["repair", "building", "permit", "construction", "renovation"],
+        resources: [
+          {
+            name: "Cambridge Building Permits & Forms",
+            description: "Building permits, zoning, and city forms",
+            url: "https://www.choosecambridge.com/DocumentCenter/View/122/Garbage-Pick-Up-Schedule-by-Street-PDF?bidId=",
+            linkLabel: "View Forms",
+          },
+        ],
       },
     ],
     searchTerms: ["housing", "shelter", "rent", "home", "buy", "sell"],
