@@ -86,6 +86,9 @@ export interface IStorage {
   getDealSubscriberByToken(token: string): Promise<DealSubscriber | undefined>;
   getDealSubscriberByEmail(email: string): Promise<DealSubscriber | undefined>;
   getDealSubscriberByPhone(phone: string): Promise<DealSubscriber | undefined>;
+  // Newsletter
+  createNewsletterSubscriber(email: string): Promise<NewsletterSubscriber>;
+  getNewsletterSubscriberByEmail(email: string): Promise<NewsletterSubscriber | undefined>;
   updateDealSubscriber(id: number, updates: UpdateDealSubscriber): Promise<DealSubscriber>;
 }
 
@@ -409,6 +412,17 @@ export class DatabaseStorage implements IStorage {
 
   async getDealSubscriberByPhone(phone: string): Promise<DealSubscriber | undefined> {
     const [sub] = await db.select().from(dealSubscribers).where(eq(dealSubscribers.phone, phone));
+    return sub;
+  }
+
+  async createNewsletterSubscriber(email: string): Promise<NewsletterSubscriber> {
+    const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    const [sub] = await db.insert(newsletterSubscribers).values({ email, unsubscribeToken: token }).returning();
+    return sub;
+  }
+
+  async getNewsletterSubscriberByEmail(email: string): Promise<NewsletterSubscriber | undefined> {
+    const [sub] = await db.select().from(newsletterSubscribers).where(eq(newsletterSubscribers.email, email));
     return sub;
   }
 

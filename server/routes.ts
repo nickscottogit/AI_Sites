@@ -16,6 +16,7 @@ import {
   insertEventReminderSchema,
   insertDealSubscriberSchema,
   updateDealSubscriberSchema,
+  insertNewsletterSubscriberSchema,
   type InsertService,
   type InsertEvent,
 } from "@shared/schema";
@@ -910,6 +911,28 @@ export async function registerRoutes(
     } catch (err) {
       console.error("Feature request error:", err);
       res.status(500).json({ message: "Failed to submit request. Please try again later." });
+    }
+  });
+
+  app.post("/api/newsletter/subscribe", async (req, res) => {
+    try {
+      const parsed = insertNewsletterSubscriberSchema.parse(req.body);
+      const existing = await storage.getNewsletterSubscriberByEmail(parsed.email);
+      if (existing && existing.active) {
+        return res.status(400).json({ message: "Email already subscribed" });
+      }
+      if (existing && !existing.active) {
+        res.json({ message: "Welcome back! Reactivated your subscription." });
+        return;
+      }
+      await storage.createNewsletterSubscriber(parsed.email);
+      res.json({ message: "Successfully subscribed to our newsletter" });
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      console.error("Newsletter subscribe error:", err);
+      res.status(500).json({ message: "Failed to subscribe. Please try again." });
     }
   });
 

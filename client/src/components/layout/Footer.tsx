@@ -1,5 +1,66 @@
 import { Link } from "wouter";
 import { Mail, MapPin, Bug, Trophy } from "lucide-react";
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+
+function NewsletterSignup() {
+  const [email, setEmail] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  const mutation = useMutation({
+    mutationFn: async (data: { email: string }) => {
+      const res = await apiRequest("POST", "/api/newsletter/subscribe", data);
+      return res.json();
+    },
+    onSuccess: () => {
+      setSuccess(true);
+      setEmail("");
+      setTimeout(() => setSuccess(false), 4000);
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      mutation.mutate({ email: email.trim() });
+    }
+  };
+
+  return (
+    <div className="bg-primary/5 border border-primary/10 rounded-xl p-5">
+      <h3 className="font-display font-bold text-sm text-foreground mb-2">No Fluff. Local. Happy.</h3>
+      <p className="text-xs text-muted-foreground mb-4">Subscribe to news & events in Cambridge. Easy to cancel anytime.</p>
+      {success ? (
+        <div className="text-sm text-green-600 dark:text-green-400 font-medium">✓ Welcome to the newsletter!</div>
+      ) : (
+        <form onSubmit={handleSubmit} className="flex gap-2">
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="your@email.com"
+            className="flex-1 px-3 py-2 rounded-lg border border-input bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            data-testid="input-newsletter-email"
+          />
+          <button
+            type="submit"
+            disabled={mutation.isPending || !email.trim()}
+            className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 disabled:opacity-50 transition-colors"
+            data-testid="button-subscribe-newsletter"
+          >
+            {mutation.isPending ? "..." : "Join"}
+          </button>
+        </form>
+      )}
+      {mutation.isError && (
+        <p className="text-xs text-red-600 dark:text-red-400 mt-2">
+          {mutation.error instanceof Error ? mutation.error.message : "Error subscribing"}
+        </p>
+      )}
+    </div>
+  );
+}
 
 export function Footer() {
   return (
@@ -46,6 +107,7 @@ export function Footer() {
                 <span>Cambridge, MD</span>
               </div>
             </div>
+            <NewsletterSignup />
             <div className="mt-4 p-3 bg-muted rounded-lg text-sm text-muted-foreground font-medium">
               This is a local help guide, not an official city government website.
             </div>

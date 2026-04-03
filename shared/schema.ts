@@ -163,6 +163,14 @@ export const dealSubscribers = pgTable("deal_subscribers", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const newsletterSubscribers = pgTable("newsletter_subscribers", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  active: boolean("active").default(true),
+  unsubscribeToken: text("unsubscribe_token").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const jobs = pgTable("jobs", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
@@ -293,6 +301,13 @@ export const updateDealSubscriberSchema = z.object({
 export type DealSubscriber = typeof dealSubscribers.$inferSelect;
 export type InsertDealSubscriber = z.infer<typeof insertDealSubscriberSchema>;
 export type UpdateDealSubscriber = z.infer<typeof updateDealSubscriberSchema>;
+
+export const insertNewsletterSubscriberSchema = z.object({
+  email: z.string().email("Please enter a valid email address"),
+});
+
+export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
+export type InsertNewsletterSubscriber = z.infer<typeof insertNewsletterSubscriberSchema>;
 
 export type Request = typeof requests.$inferSelect;
 export type InsertRequest = z.infer<typeof insertRequestSchema>;
