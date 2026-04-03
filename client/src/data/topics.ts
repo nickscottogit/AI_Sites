@@ -327,7 +327,7 @@ export const TOPICS: Topic[] = [
       },
       {
         id: "home-repair",
-        name: "Home Repair",
+        name: "Home Repair & Renovation",
         description: "Home repair programs and building permits",
         searchTerms: ["repair", "building", "permit", "construction", "renovation"],
         resources: [
