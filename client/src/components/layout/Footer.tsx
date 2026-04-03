@@ -29,7 +29,7 @@ function NewsletterSignup() {
 
   return (
     <div className="bg-primary/5 border border-primary/10 rounded-xl p-5">
-      <h3 className="font-display font-bold text-sm text-foreground mb-2">No Fluff. Local. Happy.</h3>
+      <h3 className="font-display font-bold text-sm text-foreground mb-2">No Fluff. Local. Happy. News.</h3>
       <p className="text-xs text-muted-foreground mb-4">Subscribe to news & events in Cambridge. Easy to cancel anytime.</p>
       {success ? (
         <div className="text-sm text-green-600 dark:text-green-400 font-medium">✓ Welcome to the newsletter!</div>
