@@ -6,17 +6,36 @@ import { CATEGORY_LABELS, type Category } from "@shared/schema";
 import { Search, ExternalLink, Phone, Mail, ArrowLeft } from "lucide-react";
 import { TOPICS } from "@/data/topics";
 import { PinButton } from "@/components/PinButton";
-import truckImg from "@assets/image_1775189468626.png";
 
 function RealisticCar({ className = "" }: { className?: string }) {
   return (
-    <img
-      src={truckImg}
-      alt="Pickup truck"
-      className={className}
-      style={{ objectFit: "contain" }}
-      draggable={false}
-    />
+    <svg viewBox="0 0 64 28" fill="none" className={className}>
+      <path d="M4 18h56v2H4z" fill="hsl(var(--primary))" opacity="0.15" />
+      <path d="M22 18h38c2 0 3-1 3-3v-3c0-1-.5-2-1.5-2H22v8z" fill="hsl(var(--primary))" opacity="0.85" />
+      <path d="M22 10h39.5c1 0 1.5 1 1.5 2v1H22v-3z" fill="hsl(var(--primary))" opacity="0.7" />
+      <rect x="56" y="11" width="5" height="7" rx="1" fill="hsl(var(--primary))" opacity="0.9" />
+      <path d="M6 18h16v-8c0-1 1-2 2-2h10v-3c0-1-1-2-2-2H18c-1 0-2 .5-2.5 1.5L8 14c-1.5 2-2 3-2 4z" fill="hsl(var(--primary))" />
+      <path d="M11 8h14v6H9l2-6z" fill="hsl(210 60% 75%)" opacity="0.6" />
+      <line x1="18" y1="8" x2="18" y2="14" stroke="hsl(var(--primary))" strokeWidth="0.6" opacity="0.5" />
+      <path d="M9 14l2-6" stroke="hsl(var(--primary))" strokeWidth="0.5" opacity="0.4" />
+      <rect x="4" y="14" width="2.5" height="1.5" rx="0.5" fill="hsl(45 90% 65%)" />
+      <rect x="58" y="12" width="2" height="1" rx="0.3" fill="hsl(0 70% 55%)" />
+      <rect x="58" y="14" width="2" height="1" rx="0.3" fill="hsl(0 70% 55%)" />
+      <rect x="22" y="10" width="0.8" height="8" fill="hsl(var(--primary))" opacity="0.5" />
+      <circle cx="14" cy="20" r="3.5" fill="hsl(0 0% 18%)" />
+      <circle cx="14" cy="20" r="2.2" fill="hsl(0 0% 38%)" />
+      <circle cx="14" cy="20" r="1.2" fill="hsl(0 0% 55%)" />
+      <circle cx="14" cy="20" r="0.5" fill="hsl(0 0% 30%)" />
+      <circle cx="50" cy="20" r="3.5" fill="hsl(0 0% 18%)" />
+      <circle cx="50" cy="20" r="2.2" fill="hsl(0 0% 38%)" />
+      <circle cx="50" cy="20" r="1.2" fill="hsl(0 0% 55%)" />
+      <circle cx="50" cy="20" r="0.5" fill="hsl(0 0% 30%)" />
+      <path d="M6 14h4" stroke="hsl(0 0% 35%)" strokeWidth="0.8" />
+      <line x1="6" y1="15" x2="7" y2="15" stroke="hsl(0 0% 40%)" strokeWidth="0.3" />
+      <line x1="6" y1="15.5" x2="7" y2="15.5" stroke="hsl(0 0% 40%)" strokeWidth="0.3" />
+      <rect x="22" y="15" width="2" height="0.5" rx="0.2" fill="hsl(var(--primary))" opacity="0.3" />
+      <path d="M6 17.5h4M54 17.5h7" stroke="hsl(var(--primary))" strokeWidth="0.4" opacity="0.3" />
+    </svg>
   );
 }
 
@@ -154,7 +173,7 @@ function TracingCar({ children }: { children: React.ReactNode }) {
         angle = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * (180 / Math.PI);
       }
 
-      car.style.transform = `translate(${x - 32}px, ${y - 16}px) rotate(${angle}deg)`;
+      car.style.transform = `translate(${x - 24}px, ${y - 12}px) rotate(${angle}deg)`;
       animFrame = requestAnimationFrame(tick);
     };
 
@@ -172,7 +191,7 @@ function TracingCar({ children }: { children: React.ReactNode }) {
         className="absolute z-20 pointer-events-none"
         style={{ willChange: "transform" }}
       >
-        <RealisticCar className="w-16 h-8 drop-shadow-lg" />
+        <RealisticCar className="w-12 h-6 drop-shadow-lg" />
       </div>
       {children}
     </div>
