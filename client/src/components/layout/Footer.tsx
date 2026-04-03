@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Mail, MapPin, Bug, Trophy } from "lucide-react";
+import { Mail, MapPin, Bug, Trophy, Sparkles, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -28,11 +28,19 @@ function NewsletterSignup() {
   };
 
   return (
-    <div className="bg-primary/5 border border-primary/10 rounded-xl p-5">
-      <h3 className="font-display font-bold text-sm text-foreground mb-2">No Fluff. Local. Happy. News.</h3>
-      <p className="text-xs text-muted-foreground mb-4">Subscribe to news & events in Cambridge. Easy to cancel anytime.</p>
+    <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-emerald-50 dark:from-primary/20 dark:via-primary/10 dark:to-emerald-950/20 border border-primary/20 dark:border-primary/30 rounded-xl p-5 shadow-sm">
+      <div className="flex items-start gap-2 mb-3">
+        <Sparkles className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+        <div>
+          <h3 className="font-display font-bold text-sm text-foreground">No Fluff. Local. Happy. News.</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">Get the good stuff from Cambridge 🎉</p>
+        </div>
+      </div>
       {success ? (
-        <div className="text-sm text-green-600 dark:text-green-400 font-medium">✓ Welcome to the newsletter!</div>
+        <div className="flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/30 rounded-lg px-3 py-2.5">
+          <CheckCircle2 className="w-4 h-4" />
+          Welcome! Check your inbox 📧
+        </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex gap-2">
           <input
@@ -40,13 +48,13 @@ function NewsletterSignup() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="your@email.com"
-            className="flex-1 px-3 py-2 rounded-lg border border-input bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex-1 px-3 py-2.5 rounded-lg border border-primary/20 bg-white dark:bg-slate-900 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 placeholder-muted-foreground"
             data-testid="input-newsletter-email"
           />
           <button
             type="submit"
             disabled={mutation.isPending || !email.trim()}
-            className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 disabled:opacity-50 transition-colors"
+            className="px-4 py-2.5 rounded-lg bg-gradient-to-r from-primary to-primary/80 text-primary-foreground text-sm font-bold hover:from-primary/95 hover:to-primary/75 disabled:opacity-50 transition-all shadow-sm hover:shadow-md"
             data-testid="button-subscribe-newsletter"
           >
             {mutation.isPending ? "..." : "Join"}
@@ -54,7 +62,7 @@ function NewsletterSignup() {
         </form>
       )}
       {mutation.isError && (
-        <p className="text-xs text-red-600 dark:text-red-400 mt-2">
+        <p className="text-xs text-red-600 dark:text-red-400 mt-2.5 font-medium">
           {mutation.error instanceof Error ? mutation.error.message : "Error subscribing"}
         </p>
       )}
