@@ -488,6 +488,19 @@ export const TOPICS: Topic[] = [
         name: "Volunteer Opportunities",
         description: "Ways to give back and help your community",
         searchTerms: ["volunteer", "donate", "help", "give back"],
+        resources: [
+          {
+            name: "Shore Rivers",
+            description: "Environmental conservation and volunteer opportunities in the Chesapeake Bay region",
+            address: "114 South Washington Street, Ste. 301, Easton, MD 21601",
+            phone: "443-385-0511",
+            url: "https://www.shorerivers.org/",
+            linkLabel: "Visit Website",
+            links: [
+              { label: "Email", url: "mailto:info@shorerivers.org" },
+            ],
+          },
+        ],
       },
       {
         id: "support-groups",
