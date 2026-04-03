@@ -334,7 +334,7 @@ export const TOPICS: Topic[] = [
           {
             name: "Cambridge Building Permits & Forms",
             description: "Building permits, zoning, and city forms",
-            url: "https://www.choosecambridge.com/DocumentCenter/View/122/Garbage-Pick-Up-Schedule-by-Street-PDF?bidId=",
+            url: "https://cicambridgemd.portal.opengov.com/categories/1071",
             linkLabel: "View Forms",
           },
         ],
