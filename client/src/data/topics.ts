@@ -428,14 +428,24 @@ export const TOPICS: Topic[] = [
           {
             name: "Wednesday Morning Artists",
             description: "Local arts group",
+            address: "900 Peach Blossom Avenue, Cambridge, MD",
+            phone: "",
             url: "https://www.facebook.com/WednesdayMorningArtists",
             linkLabel: "Visit Facebook",
+            links: [
+              { label: "Email", url: "mailto:wednesdaymorningartists@gmail.com" },
+            ],
           },
           {
             name: "Dorchester Arts",
             description: "Arts and cultural organization",
+            address: "321 High Street, Cambridge, MD 21613",
+            phone: "(410) 228-7782",
             url: "https://dorchesterarts.org/",
             linkLabel: "Visit Website",
+            links: [
+              { label: "Email", url: "mailto:receptionist@dorchesterarts.org" },
+            ],
           },
         ],
       },
