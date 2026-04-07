@@ -775,7 +775,11 @@ export async function registerRoutes(
   app.post("/api/jobs", async (req, res) => {
     try {
       const parsed = insertJobSchema.parse(req.body);
-      const created = await storage.createJob(parsed);
+      const jobData = {
+        ...parsed,
+        status: "active",
+      };
+      const created = await storage.createJob(jobData as any);
       res.status(201).json(created);
     } catch (err) {
       if (err instanceof z.ZodError) {
