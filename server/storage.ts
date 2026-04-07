@@ -36,7 +36,7 @@ import {
   type InsertDealSubscriber,
   type UpdateDealSubscriber,
 } from "@shared/schema";
-import { eq, ilike, or, and, gte, lte } from "drizzle-orm";
+import { eq, ilike, or, and, gte, lte, desc } from "drizzle-orm";
 
 export interface IStorage {
   // Requests
@@ -340,7 +340,7 @@ export class DatabaseStorage implements IStorage {
     if (conditions.length > 0) {
       query = query.where(and(...conditions)) as any;
     }
-    return query.orderBy(jobs.createdAt);
+    return query.orderBy(desc(jobs.createdAt));
   }
 
   async getJob(id: number): Promise<Job | undefined> {
